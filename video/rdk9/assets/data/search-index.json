@@ -991,12 +991,6 @@
       "url": "component-catalog.html"
     },
     {
-      "title": "Casting",
-      "text": "Entertainment Services · RDK layer · release develop.",
-      "category": "Components",
-      "url": "component-catalog.html"
-    },
-    {
       "title": "cimplog",
       "text": "Data Collection, Test and Diagnostic · RDK layer · release master.",
       "category": "Components",
@@ -1033,12 +1027,6 @@
       "url": "component-catalog.html"
     },
     {
-      "title": "DeviceAndDisplay",
-      "text": "Entertainment Services · RDK layer · release develop.",
-      "category": "Components",
-      "url": "component-catalog.html"
-    },
-    {
       "title": "Dobby",
       "text": "App Framework · RDK layer · release develop.",
       "category": "Components",
@@ -1057,6 +1045,138 @@
       "url": "component-catalog.html"
     },
     {
+      "title": "entservices-avinput",
+      "text": "Entertainment Services · RDK layer · release develop.",
+      "category": "Components",
+      "url": "component-catalog.html"
+    },
+    {
+      "title": "entservices-deviceinfo",
+      "text": "Entertainment Services · RDK layer · release develop.",
+      "category": "Components",
+      "url": "component-catalog.html"
+    },
+    {
+      "title": "entservices-devicesettings",
+      "text": "Entertainment Services · RDK layer · release develop.",
+      "category": "Components",
+      "url": "component-catalog.html"
+    },
+    {
+      "title": "entservices-displayinfo",
+      "text": "Entertainment Services · RDK layer · release develop.",
+      "category": "Components",
+      "url": "component-catalog.html"
+    },
+    {
+      "title": "entservices-displaysettings",
+      "text": "Entertainment Services · RDK layer · release develop.",
+      "category": "Components",
+      "url": "component-catalog.html"
+    },
+    {
+      "title": "entservices-devicediagnostics",
+      "text": "Entertainment Services · RDK layer · release develop.",
+      "category": "Components",
+      "url": "component-catalog.html"
+    },
+    {
+      "title": "entservices-framerate",
+      "text": "Entertainment Services · RDK layer · release develop.",
+      "category": "Components",
+      "url": "component-catalog.html"
+    },
+    {
+      "title": "entservices-frontpanel",
+      "text": "Entertainment Services · RDK layer · release develop.",
+      "category": "Components",
+      "url": "component-catalog.html"
+    },
+    {
+      "title": "entservices-hdcpprofile",
+      "text": "Entertainment Services · RDK layer · release develop.",
+      "category": "Components",
+      "url": "component-catalog.html"
+    },
+    {
+      "title": "entservices-hdmicecsink",
+      "text": "Entertainment Services · RDK layer · release develop.",
+      "category": "Components",
+      "url": "component-catalog.html"
+    },
+    {
+      "title": "entservices-hdmicecsource",
+      "text": "Entertainment Services · RDK layer · release develop.",
+      "category": "Components",
+      "url": "component-catalog.html"
+    },
+    {
+      "title": "entservices-powermanager",
+      "text": "Entertainment Services · RDK layer · release develop.",
+      "category": "Components",
+      "url": "component-catalog.html"
+    },
+    {
+      "title": "entservices-systemservices",
+      "text": "Entertainment Services · RDK layer · release develop.",
+      "category": "Components",
+      "url": "component-catalog.html"
+    },
+    {
+      "title": "entservices-userpreferences",
+      "text": "Entertainment Services · RDK layer · release develop.",
+      "category": "Components",
+      "url": "component-catalog.html"
+    },
+    {
+      "title": "Messagecontrol",
+      "text": "Entertainment Services · RDK layer · release develop.",
+      "category": "Components",
+      "url": "component-catalog.html"
+    },
+    {
+      "title": "entservices-monitor",
+      "text": "Entertainment Services · RDK layer · release develop.",
+      "category": "Components",
+      "url": "component-catalog.html"
+    },
+    {
+      "title": "entservices-ocicontainer",
+      "text": "Entertainment Services · RDK layer · release develop.",
+      "category": "Components",
+      "url": "component-catalog.html"
+    },
+    {
+      "title": "entservices-opencdmi",
+      "text": "Entertainment Services · RDK layer · release develop.",
+      "category": "Components",
+      "url": "component-catalog.html"
+    },
+    {
+      "title": "entservices-persistentstore",
+      "text": "Entertainment Services · RDK layer · release develop.",
+      "category": "Components",
+      "url": "component-catalog.html"
+    },
+    {
+      "title": "entservices-playerinfo",
+      "text": "Entertainment Services · RDK layer · release develop.",
+      "category": "Components",
+      "url": "component-catalog.html"
+    },
+    {
+      "title": "entservices-remotecontrol",
+      "text": "Entertainment Services · RDK layer · release develop.",
+      "category": "Components",
+      "url": "component-catalog.html"
+    },
+    {
+      "title": "entservices-resourcemanager",
+      "text": "Entertainment Services · RDK layer · release develop.",
+      "category": "Components",
+      "url": "component-catalog.html"
+    },
+    {
       "title": "FirmwareDownload",
       "text": "Entertainment Services · RDK layer · release develop.",
       "category": "Components",
@@ -1064,6 +1184,54 @@
     },
     {
       "title": "FirmwareUpdate",
+      "text": "Entertainment Services · RDK layer · release develop.",
+      "category": "Components",
+      "url": "component-catalog.html"
+    },
+    {
+      "title": "entservices-screencapture",
+      "text": "Entertainment Services · RDK layer · release develop.",
+      "category": "Components",
+      "url": "component-catalog.html"
+    },
+    {
+      "title": "entservices-sharedstorage",
+      "text": "Entertainment Services · RDK layer · release develop.",
+      "category": "Components",
+      "url": "component-catalog.html"
+    },
+    {
+      "title": "entservices-telemetry",
+      "text": "Entertainment Services · RDK layer · release develop.",
+      "category": "Components",
+      "url": "component-catalog.html"
+    },
+    {
+      "title": "entservices-usbdevice",
+      "text": "Entertainment Services · RDK layer · release develop.",
+      "category": "Components",
+      "url": "component-catalog.html"
+    },
+    {
+      "title": "entservices-usbmassstorage",
+      "text": "Entertainment Services · RDK layer · release develop.",
+      "category": "Components",
+      "url": "component-catalog.html"
+    },
+    {
+      "title": "entservices-usersettings",
+      "text": "Entertainment Services · RDK layer · release develop.",
+      "category": "Components",
+      "url": "component-catalog.html"
+    },
+    {
+      "title": "entservices-voicecontrol",
+      "text": "Entertainment Services · RDK layer · release develop.",
+      "category": "Components",
+      "url": "component-catalog.html"
+    },
+    {
+      "title": "entservices-xcast",
       "text": "Entertainment Services · RDK layer · release develop.",
       "category": "Components",
       "url": "component-catalog.html"
@@ -1094,12 +1262,6 @@
     },
     {
       "title": "Infrastructure Services",
-      "text": "Entertainment Services · RDK layer · release develop.",
-      "category": "Components",
-      "url": "component-catalog.html"
-    },
-    {
-      "title": "InputOutput",
       "text": "Entertainment Services · RDK layer · release develop.",
       "category": "Components",
       "url": "component-catalog.html"
@@ -1399,48 +1561,6 @@
       "url": "component-catalog.html"
     },
     {
-      "title": "entservices-devicediagnostics",
-      "text": "Entertainment Services · RDK layer · release develop.",
-      "category": "Components",
-      "url": "component-catalog.html"
-    },
-    {
-      "title": "entservices-devicesettings",
-      "text": "Entertainment Services · RDK layer · release develop.",
-      "category": "Components",
-      "url": "component-catalog.html"
-    },
-    {
-      "title": "entservices-framerate",
-      "text": "Entertainment Services · RDK layer · release develop.",
-      "category": "Components",
-      "url": "component-catalog.html"
-    },
-    {
-      "title": "entservices-frontpanel",
-      "text": "Entertainment Services · RDK layer · release develop.",
-      "category": "Components",
-      "url": "component-catalog.html"
-    },
-    {
-      "title": "entservices-hdcpprofile",
-      "text": "Entertainment Services · RDK layer · release develop.",
-      "category": "Components",
-      "url": "component-catalog.html"
-    },
-    {
-      "title": "entservices-hdmicecsink",
-      "text": "Entertainment Services · RDK layer · release develop.",
-      "category": "Components",
-      "url": "component-catalog.html"
-    },
-    {
-      "title": "entservices-hdmicecsource",
-      "text": "Entertainment Services · RDK layer · release develop.",
-      "category": "Components",
-      "url": "component-catalog.html"
-    },
-    {
       "title": "entservices-helpers",
       "text": "Entertainment Services · RDK layer · release develop.",
       "category": "Components",
@@ -1465,115 +1585,13 @@
       "url": "component-catalog.html"
     },
     {
-      "title": "entservices-monitor",
-      "text": "Entertainment Services · RDK layer · release develop.",
-      "category": "Components",
-      "url": "component-catalog.html"
-    },
-    {
-      "title": "entservices-ocicontainer",
-      "text": "Entertainment Services · RDK layer · release develop.",
-      "category": "Components",
-      "url": "component-catalog.html"
-    },
-    {
-      "title": "entservices-opencdmi",
-      "text": "Entertainment Services · RDK layer · release develop.",
-      "category": "Components",
-      "url": "component-catalog.html"
-    },
-    {
-      "title": "entservices-persistentstore",
-      "text": "Entertainment Services · RDK layer · release develop.",
-      "category": "Components",
-      "url": "component-catalog.html"
-    },
-    {
-      "title": "entservices-playerinfo",
-      "text": "Entertainment Services · RDK layer · release develop.",
-      "category": "Components",
-      "url": "component-catalog.html"
-    },
-    {
-      "title": "entservices-powermanager",
-      "text": "Entertainment Services · RDK layer · release develop.",
-      "category": "Components",
-      "url": "component-catalog.html"
-    },
-    {
-      "title": "entservices-remotecontrol",
-      "text": "Entertainment Services · RDK layer · release develop.",
-      "category": "Components",
-      "url": "component-catalog.html"
-    },
-    {
-      "title": "entservices-resourcemanager",
-      "text": "Entertainment Services · RDK layer · release develop.",
-      "category": "Components",
-      "url": "component-catalog.html"
-    },
-    {
-      "title": "entservices-screencapture",
-      "text": "Entertainment Services · RDK layer · release develop.",
-      "category": "Components",
-      "url": "component-catalog.html"
-    },
-    {
-      "title": "entservices-sharedstorage",
-      "text": "Entertainment Services · RDK layer · release develop.",
-      "category": "Components",
-      "url": "component-catalog.html"
-    },
-    {
       "title": "entservices-systemmode",
       "text": "Entertainment Services · RDK layer · release develop.",
       "category": "Components",
       "url": "component-catalog.html"
     },
     {
-      "title": "entservices-systemservices",
-      "text": "Entertainment Services · RDK layer · release develop.",
-      "category": "Components",
-      "url": "component-catalog.html"
-    },
-    {
-      "title": "entservices-telemetry",
-      "text": "Entertainment Services · RDK layer · release develop.",
-      "category": "Components",
-      "url": "component-catalog.html"
-    },
-    {
       "title": "entservices-tools",
-      "text": "Entertainment Services · RDK layer · release develop.",
-      "category": "Components",
-      "url": "component-catalog.html"
-    },
-    {
-      "title": "entservices-usbdevice",
-      "text": "Entertainment Services · RDK layer · release develop.",
-      "category": "Components",
-      "url": "component-catalog.html"
-    },
-    {
-      "title": "entservices-usbmassstorage",
-      "text": "Entertainment Services · RDK layer · release develop.",
-      "category": "Components",
-      "url": "component-catalog.html"
-    },
-    {
-      "title": "entservices-userpreferences",
-      "text": "Entertainment Services · RDK layer · release develop.",
-      "category": "Components",
-      "url": "component-catalog.html"
-    },
-    {
-      "title": "entservices-usersettings",
-      "text": "Entertainment Services · RDK layer · release develop.",
-      "category": "Components",
-      "url": "component-catalog.html"
-    },
-    {
-      "title": "entservices-voicecontrol",
       "text": "Entertainment Services · RDK layer · release develop.",
       "category": "Components",
       "url": "component-catalog.html"
@@ -1671,12 +1689,6 @@
     {
       "title": "memcapture",
       "text": "Device Management & Diagnostics · RDK layer · release develop.",
-      "category": "Components",
-      "url": "component-catalog.html"
-    },
-    {
-      "title": "Messagecontrol",
-      "text": "Entertainment Services · RDK layer · release develop.",
       "category": "Components",
       "url": "component-catalog.html"
     },
