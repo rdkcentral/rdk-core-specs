@@ -65,26 +65,12 @@
       "View Details": "https://github.com/rdkcentral/crashupload/blob/develop/README.md"
     },
     {
-      "name": "dca",
-      "category": "Device Management & Diagnostics",
-      "layer": "RDK",
-      "releaseTag": "rdk-next",
-      "url": "https://code.rdkcentral.com/r/plugins/gitiles/rdk/components/generic/dca/+/rdk-next/"
-    },
-    {
       "name": "dcmd",
       "category": "Device Management & Diagnostics",
       "layer": "RDK",
       "releaseTag": "develop",
       "url": "https://github.com/rdkcentral/dcm-agent/tree/develop",
       "View Details": "https://github.com/rdkcentral/dcm-agent/blob/develop/README.md"
-    },
-    {
-      "name": "dcmjsonparser",
-      "category": "Device Management & Diagnostics",
-      "layer": "RDK",
-      "releaseTag": "rdk-next",
-      "url": "https://code.rdkcentral.com/r/plugins/gitiles/rdk/components/generic/dcm/+/rdk-next/"
     },
     {
       "name": "dvbsubdecoder",
@@ -132,62 +118,6 @@
       "View Details": "https://github.com/rdkcentral/entservices-cryptography/blob/develop/ARCHITECTURE.md"
     },
     {
-      "name": "entservices-devicediagnostics",
-      "category": "Entertainment Services",
-      "layer": "RDK",
-      "releaseTag": "develop",
-      "url": "https://github.com/rdkcentral/entservices-devicediagnostics/tree/develop",
-      "View Details": "https://github.com/rdkcentral/entservices-devicediagnostics/blob/develop/ARCHITECTURE.md"
-    },
-    {
-      "name": "entservices-devicesettings",
-      "category": "Entertainment Services",
-      "layer": "RDK",
-      "releaseTag": "develop",
-      "url": "https://github.com/rdkcentral/entservices-devicesettings/tree/develop",
-      "View Details": "https://github.com/rdkcentral/entservices-devicesettings/blob/develop/README.md"
-    },
-    {
-      "name": "entservices-framerate",
-      "category": "Entertainment Services",
-      "layer": "RDK",
-      "releaseTag": "develop",
-      "url": "https://github.com/rdkcentral/entservices-framerate/tree/develop",
-      "View Details": "https://github.com/rdkcentral/entservices-framerate/blob/develop/ARCHITECTURE.md"
-    },
-    {
-      "name": "entservices-frontpanel",
-      "category": "Entertainment Services",
-      "layer": "RDK",
-      "releaseTag": "develop",
-      "url": "https://github.com/rdkcentral/entservices-frontpanel/tree/develop",
-      "View Details": "https://github.com/rdkcentral/entservices-frontpanel/blob/develop/ARCHITECTURE.md"
-    },
-    {
-      "name": "entservices-hdcpprofile",
-      "category": "Entertainment Services",
-      "layer": "RDK",
-      "releaseTag": "develop",
-      "url": "https://github.com/rdkcentral/entservices-hdcpprofile/tree/develop",
-      "View Details": "https://github.com/rdkcentral/entservices-hdcpprofile/blob/develop/ARCHITECTURE.md"
-    },
-    {
-      "name": "entservices-hdmicecsink",
-      "category": "Entertainment Services",
-      "layer": "RDK",
-      "releaseTag": "develop",
-      "url": "https://github.com/rdkcentral/entservices-hdmicecsink/tree/develop",
-      "View Details": "https://github.com/rdkcentral/entservices-hdmicecsink/blob/develop/ARCHITECTURE.md"
-    },
-    {
-      "name": "entservices-hdmicecsource",
-      "category": "Entertainment Services",
-      "layer": "RDK",
-      "releaseTag": "develop",
-      "url": "https://github.com/rdkcentral/entservices-hdmicecsource/tree/develop",
-      "View Details": "https://github.com/rdkcentral/entservices-hdmicecsource/blob/develop/ARCHITECTURE.md"
-    },
-    {
       "name": "entservices-helpers",
       "category": "Entertainment Services",
       "layer": "RDK",
@@ -219,107 +149,12 @@
       "View Details": "https://github.com/rdkcentral/entservices-miracast/blob/develop/ARCHITECTURE.md"
     },
     {
-      "name": "entservices-monitor",
-      "category": "Entertainment Services",
-      "layer": "RDK",
-      "releaseTag": "develop",
-      "url": "https://github.com/rdkcentral/entservices-monitor/tree/develop",
-      "View Details": "https://github.com/rdkcentral/entservices-monitor/blob/develop/ARCHITECTURE.md"
-    },
-    {
-      "name": "entservices-ocicontainer",
-      "category": "Entertainment Services",
-      "layer": "RDK",
-      "releaseTag": "develop",
-      "url": "https://github.com/rdkcentral/entservices-ocicontainer/tree/develop",
-      "View Details": "https://github.com/rdkcentral/entservices-ocicontainer/blob/develop/ARCHITECTURE.md"
-    },
-    {
-      "name": "entservices-opencdmi",
-      "category": "Entertainment Services",
-      "layer": "RDK",
-      "releaseTag": "develop",
-      "url": "https://github.com/rdkcentral/entservices-opencdmi/tree/develop",
-      "View Details": "https://github.com/rdkcentral/entservices-opencdmi/blob/develop/ARCHITECTURE.md"
-    },
-    {
-      "name": "entservices-persistentstore",
-      "category": "Entertainment Services",
-      "layer": "RDK",
-      "releaseTag": "develop",
-      "url": "https://github.com/rdkcentral/entservices-persistentstore/tree/develop",
-      "View Details": "https://github.com/rdkcentral/entservices-persistentstore/blob/develop/ARCHITECTURE.md"
-    },
-    {
-      "name": "entservices-playerinfo",
-      "category": "Entertainment Services",
-      "layer": "RDK",
-      "releaseTag": "develop",
-      "url": "https://github.com/rdkcentral/entservices-playerinfo/tree/develop",
-      "View Details": "https://github.com/rdkcentral/entservices-playerinfo/blob/develop/ARCHITECTURE.md"
-    },
-    {
-      "name": "entservices-powermanager",
-      "category": "Entertainment Services",
-      "layer": "RDK",
-      "releaseTag": "develop",
-      "url": "https://github.com/rdkcentral/entservices-powermanager/tree/develop",
-      "View Details": "https://github.com/rdkcentral/entservices-powermanager/blob/develop/ARCHITECTURE.md"
-    },
-    {
-      "name": "entservices-remotecontrol",
-      "category": "Entertainment Services",
-      "layer": "RDK",
-      "releaseTag": "develop",
-      "url": "https://github.com/rdkcentral/entservices-remotecontrol/tree/develop",
-      "View Details": "https://github.com/rdkcentral/entservices-remotecontrol/blob/develop/README.md"
-    },
-    {
-      "name": "entservices-resourcemanager",
-      "category": "Entertainment Services",
-      "layer": "RDK",
-      "releaseTag": "develop",
-      "url": "https://github.com/rdkcentral/entservices-resourcemanager/tree/develop",
-      "View Details": "https://github.com/rdkcentral/entservices-resourcemanager/blob/develop/ARCHITECTURE.md"
-    },
-    {
-      "name": "entservices-screencapture",
-      "category": "Entertainment Services",
-      "layer": "RDK",
-      "releaseTag": "develop",
-      "url": "https://github.com/rdkcentral/entservices-screencapture/tree/develop",
-      "View Details": "https://github.com/rdkcentral/entservices-screencapture/blob/develop/ARCHITECTURE.md"
-    },
-    {
-      "name": "entservices-sharedstorage",
-      "category": "Entertainment Services",
-      "layer": "RDK",
-      "releaseTag": "develop",
-      "url": "https://github.com/rdkcentral/entservices-sharedstorage/tree/develop",
-      "View Details": "https://github.com/rdkcentral/entservices-sharedstorage/blob/develop/ARCHITECTURE.md"
-    },
-    {
       "name": "entservices-systemmode",
       "category": "Entertainment Services",
       "layer": "RDK",
       "releaseTag": "develop",
       "url": "https://github.com/rdkcentral/entservices-systemmode/tree/develop",
       "View Details": "https://github.com/rdkcentral/entservices-systemmode/blob/develop/ARCHITECTURE.md"
-    },
-    {
-      "name": "entservices-systemservices",
-      "category": "Entertainment Services",
-      "layer": "RDK",
-      "releaseTag": "develop",
-      "url": "https://github.com/rdkcentral/entservices-systemservices/tree/develop"
-    },
-    {
-      "name": "entservices-telemetry",
-      "category": "Entertainment Services",
-      "layer": "RDK",
-      "releaseTag": "develop",
-      "url": "https://github.com/rdkcentral/entservices-telemetry/tree/develop",
-      "View Details": "https://github.com/rdkcentral/entservices-telemetry/blob/develop/ARCHITECTURE.md"
     },
     {
       "name": "entservices-tools",
@@ -330,51 +165,12 @@
       "View Details": "https://github.com/rdkcentral/entservices-tools/blob/develop/README.md"
     },
     {
-      "name": "entservices-usbdevice",
-      "category": "Entertainment Services",
-      "layer": "RDK",
-      "releaseTag": "develop",
-      "url": "https://github.com/rdkcentral/entservices-usbdevice/tree/develop",
-      "View Details": "https://github.com/rdkcentral/entservices-usbdevice/blob/develop/ARCHITECTURE.md"
-    },
-    {
-      "name": "entservices-usbmassstorage",
-      "category": "Entertainment Services",
-      "layer": "RDK",
-      "releaseTag": "develop",
-      "url": "https://github.com/rdkcentral/entservices-usbmassstorage/tree/develop",
-      "View Details": "https://github.com/rdkcentral/entservices-usbmassstorage/blob/develop/ARCHITECTURE.md"
-    },
-    {
-      "name": "entservices-userpreferences",
-      "category": "Entertainment Services",
-      "layer": "RDK",
-      "releaseTag": "develop",
-      "url": "https://github.com/rdkcentral/entservices-userpreferences/tree/develop",
-      "View Details": "https://github.com/rdkcentral/entservices-userpreferences/blob/develop/ARCHITECTURE.md"
-    },
-    {
-      "name": "entservices-usersettings",
-      "category": "Entertainment Services",
-      "layer": "RDK",
-      "releaseTag": "develop",
-      "url": "https://github.com/rdkcentral/entservices-usersettings/tree/develop",
-      "View Details": "https://github.com/rdkcentral/entservices-usersettings/blob/develop/ARCHITECTURE.md"
-    },
-    {
-      "name": "entservices-voicecontrol",
-      "category": "Entertainment Services",
-      "layer": "RDK",
-      "releaseTag": "develop",
-      "url": "https://github.com/rdkcentral/entservices-voicecontrol/tree/develop",
-      "View Details": "https://github.com/rdkcentral/entservices-voicecontrol/blob/develop/README.md"
-    },
-    {
       "name": "entservices-warehouse",
       "category": "Entertainment Services",
       "layer": "RDK",
       "releaseTag": "develop",
-      "url": "https://github.com/rdkcentral/entservices-warehouse/tree/develop"
+      "url": "https://github.com/rdkcentral/entservices-warehouse/tree/develop",
+      "View Details": "https://github.com/rdkcentral/entservices-warehouse/blob/develop/ARCHITECTURE.md"
     },
     {
       "name": "ermgr",
@@ -389,7 +185,7 @@
       "layer": "RDK",
       "releaseTag": "develop",
       "url": "https://github.com/rdkcentral/firebolt-cpp-client/tree/develop",
-      "View Details": "Document Under Review"
+      "View Details": "https://github.com/rdkcentral/firebolt-cpp-client/blob/develop/README.md"
     },
     {
       "name": "firebolt-cpp-transport",
@@ -397,7 +193,7 @@
       "layer": "RDK",
       "releaseTag": "develop",
       "url": "https://github.com/rdkcentral/firebolt-cpp-transport/tree/develop",
-      "View Details": "Document Under Review"
+      "View Details": "https://github.com/rdkcentral/firebolt-cpp-transport/blob/develop/README.md"
     },
     {
       "name": "gn-native",
@@ -412,7 +208,7 @@
       "layer": "RDK",
       "releaseTag": "develop",
       "url": "https://github.com/rdkcentral/gst-plugins-rdk/tree/develop",
-      "View Details": "Document Under Review"
+      "View Details": "https://github.com/rdkcentral/gst-plugins-rdk/blob/develop/README.md"
     },
     {
       "name": "sys_mon_tools",
@@ -482,7 +278,7 @@
       "layer": "RDK",
       "releaseTag": "develop",
       "url": "https://github.com/rdkcentral/media_utils/tree/develop",
-      "View Details": "Document Under Review"
+      "View Details": "https://github.com/rdkcentral/media_utils/blob/develop/README.md"
     },
     {
       "name": "memcapture",
@@ -491,15 +287,6 @@
       "releaseTag": "develop",
       "url": "https://github.com/rdkcentral/MemCapture/tree/develop",
       "View Details": "https://github.com/rdkcentral/MemCapture/blob/develop/README.md"
-    },
-    {
-      "name": "Messagecontrol",
-      "category": "Entertainment Services",
-      "layer": "RDK",
-      "url": [
-        "https://github.com/rdkcentral/entservices-messagecontrol/tree/develop"
-      ],
-      "releaseTag": "develop"
     },
     {
       "name": "networkmanager-plugin",
@@ -514,7 +301,8 @@
       "category": "Data Collection, Test and Diagnostic",
       "layer": "RDK",
       "releaseTag": "develop",
-      "url": "https://github.com/rdkcentral/eshelpers/tree/develop"
+      "url": "https://github.com/rdkcentral/eshelpers/tree/develop",
+      "View Details": "https://github.com/rdkcentral/eshelpers/blob/develop/README.md"
     },
     {
       "name": "packager-lisa",
@@ -538,7 +326,7 @@
       "layer": "RDK",
       "releaseTag": "develop",
       "url": "https://github.com/rdkcentral/middleware-player-interface/tree/develop",
-      "View Details": "Document Under Review"
+      "View Details": "https://github.com/rdkcentral/middleware-player-interface/blob/develop/README.md"
     },
     {
       "name": "ralf-utils",
@@ -577,7 +365,8 @@
       "category": "Device Management & Diagnostics",
       "layer": "RDK",
       "releaseTag": "develop",
-      "url": "https://github.com/rdkcentral/meta-rdk/blob/develop/recipes-core/sysctl"
+      "url": "https://github.com/rdkcentral/meta-rdk/blob/develop/recipes-core/sysctl",
+      "View Details": "https://github.com/rdkcentral/meta-rdk/blob/develop/recipes-core/sysctl/rdksysctl.bb"
     },
     {
       "name": "rdkversion",
@@ -591,7 +380,9 @@
       "category": "System Start, Platform Management and misc utilities",
       "layer": "RDK",
       "releaseTag": "develop",
-      "url": "https://github.com/rdkcentral/meta-rdk-video/blob/develop/recipes-extended/rdkwpasupplicantconfig"
+      "url": "https://github.com/rdkcentral/meta-rdk-video/blob/develop/recipes-extended/rdkwpasupplicantconfig",
+      "View Details": "https://github.com/rdkcentral/meta-rdk-video/blob/develop/recipes-extended/rdkwpasupplicantconfig/rdkwpasupplicantconfig.bb"
+
     },
     {
       "name": "rdmagent",
@@ -637,7 +428,7 @@
       "layer": "RDK",
       "releaseTag": "master",
       "url": "https://github.com/rdkcentral/rtRemote/tree/master",
-      "View Details": "Document Under Review"
+      "View Details": "https://github.com/rdkcentral/rtRemote/blob/master/docs/README.md"
     },
     {
       "name": "sceneset",
@@ -645,7 +436,7 @@
       "layer": "RDK",
       "releaseTag": "develop",
       "url": "https://github.com/rdkcentral/sceneset/tree/develop",
-      "View Details": "Document Under Review"
+      "View Details": "https://github.com/rdkcentral/sceneset/blob/develop/README.md"
     },
     {
       "name": "streamfs",
@@ -707,7 +498,7 @@
       "layer": "RDK",
       "releaseTag": "develop",
       "url": "https://github.com/rdkcentral/ttsengine/tree/develop",
-      "View Details": "Document Under Review"
+      "View Details": "https://github.com/rdkcentral/ttsengine/blob/develop/README.md"
     },
     {
       "name": "ucresolv",
@@ -753,7 +544,8 @@
       "category": "Device Management & Diagnostics",
       "layer": "RDK",
       "releaseTag": "develop",
-      "url": "https://github.com/rdkcentral/meta-rdk-video/blob/develop/recipes-connectivity/wlan-p2p"
+      "url": "https://github.com/rdkcentral/meta-rdk-video/blob/develop/recipes-connectivity/wlan-p2p",
+      "View Details": "https://github.com/rdkcentral/meta-rdk-video/blob/develop/recipes-connectivity/wlan-p2p/wlan-p2p.bb"
     },
     {
       "name": "wpeframework-extensions",
@@ -815,7 +607,7 @@
       "layer": "RDK",
       "releaseTag": "develop",
       "url": "https://github.com/rdkcentral/xr-voice-sdk/tree/develop",
-      "View Details": "Document Under Review"
+      "View Details": "https://github.com/rdkcentral/xr-voice-sdk/blob/develop/ARCHITECTURE.md"
     }
   ]
 }
