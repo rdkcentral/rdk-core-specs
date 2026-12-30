@@ -1507,20 +1507,8 @@
       "url": "component-catalog.html"
     },
     {
-      "title": "dca",
-      "text": "Device Management & Diagnostics · RDK layer · release rdk-next.",
-      "category": "Components",
-      "url": "component-catalog.html"
-    },
-    {
       "title": "dcmd",
       "text": "Device Management & Diagnostics · RDK layer · release develop.",
-      "category": "Components",
-      "url": "component-catalog.html"
-    },
-    {
-      "title": "dcmjsonparser",
-      "text": "Device Management & Diagnostics · RDK layer · release rdk-next.",
       "category": "Components",
       "url": "component-catalog.html"
     },

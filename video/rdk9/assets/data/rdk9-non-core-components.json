@@ -65,26 +65,12 @@
       "View Details": "https://github.com/rdkcentral/crashupload/blob/develop/README.md"
     },
     {
-      "name": "dca",
-      "category": "Device Management & Diagnostics",
-      "layer": "RDK",
-      "releaseTag": "rdk-next",
-      "url": "https://code.rdkcentral.com/r/plugins/gitiles/rdk/components/generic/dca/+/rdk-next/"
-    },
-    {
       "name": "dcmd",
       "category": "Device Management & Diagnostics",
       "layer": "RDK",
       "releaseTag": "develop",
       "url": "https://github.com/rdkcentral/dcm-agent/tree/develop",
       "View Details": "https://github.com/rdkcentral/dcm-agent/blob/develop/README.md"
-    },
-    {
-      "name": "dcmjsonparser",
-      "category": "Device Management & Diagnostics",
-      "layer": "RDK",
-      "releaseTag": "rdk-next",
-      "url": "https://code.rdkcentral.com/r/plugins/gitiles/rdk/components/generic/dcm/+/rdk-next/"
     },
     {
       "name": "dvbsubdecoder",
@@ -183,7 +169,8 @@
       "category": "Entertainment Services",
       "layer": "RDK",
       "releaseTag": "develop",
-      "url": "https://github.com/rdkcentral/entservices-warehouse/tree/develop"
+      "url": "https://github.com/rdkcentral/entservices-warehouse/tree/develop",
+      "View Details": "https://github.com/rdkcentral/entservices-warehouse/blob/develop/ARCHITECTURE.md"
     },
     {
       "name": "ermgr",
@@ -198,7 +185,7 @@
       "layer": "RDK",
       "releaseTag": "develop",
       "url": "https://github.com/rdkcentral/firebolt-cpp-client/tree/develop",
-      "View Details": "Document Under Review"
+      "View Details": "https://github.com/rdkcentral/firebolt-cpp-client/blob/develop/README.md"
     },
     {
       "name": "firebolt-cpp-transport",
@@ -206,7 +193,7 @@
       "layer": "RDK",
       "releaseTag": "develop",
       "url": "https://github.com/rdkcentral/firebolt-cpp-transport/tree/develop",
-      "View Details": "Document Under Review"
+      "View Details": "https://github.com/rdkcentral/firebolt-cpp-transport/blob/develop/README.md"
     },
     {
       "name": "gn-native",
@@ -221,7 +208,7 @@
       "layer": "RDK",
       "releaseTag": "develop",
       "url": "https://github.com/rdkcentral/gst-plugins-rdk/tree/develop",
-      "View Details": "Document Under Review"
+      "View Details": "https://github.com/rdkcentral/gst-plugins-rdk/blob/develop/README.md"
     },
     {
       "name": "sys_mon_tools",
@@ -291,7 +278,7 @@
       "layer": "RDK",
       "releaseTag": "develop",
       "url": "https://github.com/rdkcentral/media_utils/tree/develop",
-      "View Details": "Document Under Review"
+      "View Details": "https://github.com/rdkcentral/media_utils/blob/develop/README.md"
     },
     {
       "name": "memcapture",
@@ -314,7 +301,8 @@
       "category": "Data Collection, Test and Diagnostic",
       "layer": "RDK",
       "releaseTag": "develop",
-      "url": "https://github.com/rdkcentral/eshelpers/tree/develop"
+      "url": "https://github.com/rdkcentral/eshelpers/tree/develop",
+      "View Details": "https://github.com/rdkcentral/eshelpers/blob/develop/README.md"
     },
     {
       "name": "packager-lisa",
@@ -338,7 +326,7 @@
       "layer": "RDK",
       "releaseTag": "develop",
       "url": "https://github.com/rdkcentral/middleware-player-interface/tree/develop",
-      "View Details": "Document Under Review"
+      "View Details": "https://github.com/rdkcentral/middleware-player-interface/blob/develop/README.md"
     },
     {
       "name": "ralf-utils",
@@ -377,7 +365,8 @@
       "category": "Device Management & Diagnostics",
       "layer": "RDK",
       "releaseTag": "develop",
-      "url": "https://github.com/rdkcentral/meta-rdk/blob/develop/recipes-core/sysctl"
+      "url": "https://github.com/rdkcentral/meta-rdk/blob/develop/recipes-core/sysctl",
+      "View Details": "https://github.com/rdkcentral/meta-rdk/blob/develop/recipes-core/sysctl/rdksysctl.bb"
     },
     {
       "name": "rdkversion",
@@ -391,7 +380,9 @@
       "category": "System Start, Platform Management and misc utilities",
       "layer": "RDK",
       "releaseTag": "develop",
-      "url": "https://github.com/rdkcentral/meta-rdk-video/blob/develop/recipes-extended/rdkwpasupplicantconfig"
+      "url": "https://github.com/rdkcentral/meta-rdk-video/blob/develop/recipes-extended/rdkwpasupplicantconfig",
+      "View Details": "https://github.com/rdkcentral/meta-rdk-video/blob/develop/recipes-extended/rdkwpasupplicantconfig/rdkwpasupplicantconfig.bb"
+
     },
     {
       "name": "rdmagent",
@@ -437,7 +428,7 @@
       "layer": "RDK",
       "releaseTag": "master",
       "url": "https://github.com/rdkcentral/rtRemote/tree/master",
-      "View Details": "Document Under Review"
+      "View Details": "https://github.com/rdkcentral/rtRemote/blob/master/docs/README.md"
     },
     {
       "name": "sceneset",
@@ -445,7 +436,7 @@
       "layer": "RDK",
       "releaseTag": "develop",
       "url": "https://github.com/rdkcentral/sceneset/tree/develop",
-      "View Details": "Document Under Review"
+      "View Details": "https://github.com/rdkcentral/sceneset/blob/develop/README.md"
     },
     {
       "name": "streamfs",
@@ -507,7 +498,7 @@
       "layer": "RDK",
       "releaseTag": "develop",
       "url": "https://github.com/rdkcentral/ttsengine/tree/develop",
-      "View Details": "Document Under Review"
+      "View Details": "https://github.com/rdkcentral/ttsengine/blob/develop/README.md"
     },
     {
       "name": "ucresolv",
@@ -553,7 +544,8 @@
       "category": "Device Management & Diagnostics",
       "layer": "RDK",
       "releaseTag": "develop",
-      "url": "https://github.com/rdkcentral/meta-rdk-video/blob/develop/recipes-connectivity/wlan-p2p"
+      "url": "https://github.com/rdkcentral/meta-rdk-video/blob/develop/recipes-connectivity/wlan-p2p",
+      "View Details": "https://github.com/rdkcentral/meta-rdk-video/blob/develop/recipes-connectivity/wlan-p2p/wlan-p2p.bb"
     },
     {
       "name": "wpeframework-extensions",
@@ -615,7 +607,7 @@
       "layer": "RDK",
       "releaseTag": "develop",
       "url": "https://github.com/rdkcentral/xr-voice-sdk/tree/develop",
-      "View Details": "Document Under Review"
+      "View Details": "https://github.com/rdkcentral/xr-voice-sdk/blob/develop/ARCHITECTURE.md"
     }
   ]
 }

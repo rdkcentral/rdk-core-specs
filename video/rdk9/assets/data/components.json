@@ -79,7 +79,7 @@
       "url": [
         "https://github.com/rdkcentral/common_utilities/tree/develop"
       ],
-      "View Details": "Document Under Review"
+      "View Details": "https://github.com/rdkcentral/common_utilities/blob/develop/docs/README.md"
     },
     {
       "name": "Connectivity",
@@ -99,7 +99,7 @@
       "url": [
         "https://github.com/rdkcentral/control/tree/develop"
       ],
-      "View Details": "Document Under Review"
+      "View Details": "https://github.com/rdkcentral/control/blob/develop/README.md"
     },
     {
       "name": "DBUS",
@@ -571,7 +571,7 @@
       "url": [
         "https://github.com/rdkcentral/rdkfwupdater/tree/develop"
       ],
-      "View Details": "Document Under Review",
+      "View Details": "https://github.com/rdkcentral/rdkfwupdater/blob/develop/README.md",
       "releaseTag": "develop"
     },
     {
@@ -700,7 +700,7 @@
       "url": [
         "https://github.com/rdkcentral/ThunderJS/tree/master"
       ],
-      "View Details": "Document Under Review",
+      "View Details": "https://github.com/rdkcentral/ThunderJS/blob/master/readme.md",
       "releaseTag": "master"
     },
     {
