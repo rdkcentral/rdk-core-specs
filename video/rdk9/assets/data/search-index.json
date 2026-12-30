@@ -55,6 +55,24 @@
       "url": "firebolt-api-spec.html"
     },
     {
+      "title": "AppSession",
+      "text": "AppSession · setOutputRefreshRate · 9.0.0 · -",
+      "category": "Firebolt 9 Core API Specification",
+      "url": "firebolt-api-spec.html"
+    },
+    {
+      "title": "AppSession",
+      "text": "AppSession · setAtmosLock · 9.0.0 · -",
+      "category": "Firebolt 9 Core API Specification",
+      "url": "firebolt-api-spec.html"
+    },
+    {
+      "title": "AppSession",
+      "text": "AppSession · setLowLatencyMode · 9.0.0 · -",
+      "category": "Firebolt 9 Core API Specification",
+      "url": "firebolt-api-spec.html"
+    },
+    {
       "title": "Audio",
       "text": "Audio · volume onVolumeChanged · 9.0.0 · -",
       "category": "Firebolt 9 Core API Specification",
@@ -69,6 +87,12 @@
     {
       "title": "AudioOutput",
       "text": "AudioOutput · connectedPorts onConnectedPortsChanged · 9.0.0 · -",
+      "category": "Firebolt 9 Core API Specification",
+      "url": "firebolt-api-spec.html"
+    },
+    {
+      "title": "AudioOutput",
+      "text": "AudioOutput · passthrough onPassthroughChanged · 9.0.0 · -",
       "category": "Firebolt 9 Core API Specification",
       "url": "firebolt-api-spec.html"
     },
@@ -230,7 +254,7 @@
     },
     {
       "title": "Localization",
-      "text": "Localization · presentationLanguage onPresentati onLanguageChanged · 8.0.0 · -",
+      "text": "Localization · presentationLanguage onPresentationLanguageChanged · 8.0.0 · -",
       "category": "Firebolt 9 Core API Specification",
       "url": "firebolt-api-spec.html"
     },
@@ -362,31 +386,13 @@
     },
     {
       "title": "Network",
-      "text": "Network · interfaces · 9.0.0 · - · pdf-red-row",
+      "text": "Network · connectedInterfaceType · 9.0.0 · -",
       "category": "Firebolt 9 Core API Specification",
       "url": "firebolt-api-spec.html"
     },
     {
       "title": "Network",
-      "text": "Network · interfaceStatus onInterfaceStatusChanged · 9.0.0 · - · pdf-red-row",
-      "category": "Firebolt 9 Core API Specification",
-      "url": "firebolt-api-spec.html"
-    },
-    {
-      "title": "Network",
-      "text": "Network · interfaceConfig onInterfaceConfigChanged · 9.0.0 · - · pdf-red-row",
-      "category": "Firebolt 9 Core API Specification",
-      "url": "firebolt-api-spec.html"
-    },
-    {
-      "title": "Network",
-      "text": "Network · interfaceStatistics · 9.0.0 · - · pdf-red-row",
-      "category": "Firebolt 9 Core API Specification",
-      "url": "firebolt-api-spec.html"
-    },
-    {
-      "title": "Network",
-      "text": "Network · interfaceDetails onInterfaceDetailsChanged · 9.0.0 · - · pdf-red-row",
+      "text": "Network · wiFiSignalQuality · 9.0.0 · -",
       "category": "Firebolt 9 Core API Specification",
       "url": "firebolt-api-spec.html"
     },
@@ -577,6 +583,12 @@
       "url": "firebolt-api-spec.html"
     },
     {
+      "title": "VideoOutput",
+      "text": "VideoOutput · followSourceFrameRate · 9.0.0 · -",
+      "category": "Firebolt 9 Core API Specification",
+      "url": "firebolt-api-spec.html"
+    },
+    {
       "title": "Window",
       "text": "Window · addKeyIntercepts · 9.0.0 · -",
       "category": "Firebolt 9 Core API Specification",
@@ -585,6 +597,60 @@
     {
       "title": "Window",
       "text": "Window · removeKeyIntercepts · 9.0.0 · -",
+      "category": "Firebolt 9 Core API Specification",
+      "url": "firebolt-api-spec.html"
+    },
+    {
+      "title": "NRDP",
+      "text": "NRDP · esn · 9.0.0 · -",
+      "category": "Firebolt 9 Core API Specification",
+      "url": "firebolt-api-spec.html"
+    },
+    {
+      "title": "NRDP",
+      "text": "NRDP · interfaces · 9.0.0 · -",
+      "category": "Firebolt 9 Core API Specification",
+      "url": "firebolt-api-spec.html"
+    },
+    {
+      "title": "NRDP",
+      "text": "NRDP · onInterfaceStatusChanged · 9.0.0 · -",
+      "category": "Firebolt 9 Core API Specification",
+      "url": "firebolt-api-spec.html"
+    },
+    {
+      "title": "NRDP",
+      "text": "NRDP · interfaceConfig · 9.0.0 · -",
+      "category": "Firebolt 9 Core API Specification",
+      "url": "firebolt-api-spec.html"
+    },
+    {
+      "title": "NRDP",
+      "text": "NRDP · onInterfaceConfigChanged · 9.0.0 · -",
+      "category": "Firebolt 9 Core API Specification",
+      "url": "firebolt-api-spec.html"
+    },
+    {
+      "title": "NRDP",
+      "text": "NRDP · interfaceStatistics · 9.0.0 · -",
+      "category": "Firebolt 9 Core API Specification",
+      "url": "firebolt-api-spec.html"
+    },
+    {
+      "title": "NRDP",
+      "text": "NRDP · interfaceDetails · 9.0.0 · -",
+      "category": "Firebolt 9 Core API Specification",
+      "url": "firebolt-api-spec.html"
+    },
+    {
+      "title": "NRDP",
+      "text": "NRDP · onInterfaceDetailsChanged · 9.0.0 · -",
+      "category": "Firebolt 9 Core API Specification",
+      "url": "firebolt-api-spec.html"
+    },
+    {
+      "title": "Larboard",
+      "text": "Larboard · certScope · 9.0.0 · -",
       "category": "Firebolt 9 Core API Specification",
       "url": "firebolt-api-spec.html"
     },

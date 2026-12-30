@@ -83,7 +83,31 @@ DEFINITIONS = {
     "description": {
         "type": "object",
         "additionalProperties": False,
-        "properties": {"summary": _STR, "details": {"type": "array", "items": _STR}},
+        "properties": {
+            "summary": _STR,
+            "details": {"type": "array", "items": _STR},
+            "content": {"type": "array", "items": _REF("contentBlock")},
+        },
+    },
+    "contentItem": {
+        "type": "object",
+        "additionalProperties": False,
+        "required": ["text"],
+        "properties": {
+            "text": _STR,
+            "items": {"type": "array", "items": _REF("contentItem")},
+        },
+    },
+    "contentBlock": {
+        "type": "object",
+        "additionalProperties": False,
+        "required": ["type"],
+        "properties": {
+            "type": {"type": "string", "enum": ["paragraph", "list"]},
+            "ordered": _BOOL,
+            "text": _STR,
+            "items": {"type": "array", "items": _REF("contentItem")},
+        },
     },
     "event": {
         "type": "object",
@@ -96,7 +120,7 @@ DEFINITIONS = {
         "additionalProperties": False,
         "required": ["name"],
         "properties": {
-            "name": _STR, "code": _STR, "description": _STR,
+            "name": _STR, "code": _STR, "class": _STR, "description": _STR,
             "examples": _STR, "openIssues": _STR,
         },
     },
@@ -109,6 +133,7 @@ DEFINITIONS = {
             "required": _BOOL,
             "nullable": _BOOL,        # value may also be null (PDF: "unsigned | null")
             "description": _STR,
+            "content": {"type": "array", "items": _REF("contentBlock")},
             "format": _STR,
             # enum: string in JSON-RPC, integer in C++ (Interpretation table)
             "enum": {"type": "array", "items": _STR},
@@ -270,7 +295,7 @@ UNAPPROVED_RGB = (255, 236, 235)     # red    - not approved, not ready for deve
 
 # Table geometry (points)
 METHOD_TABLE_COLS = 11
-ERROR_TABLE_COLS = 7
+ERROR_TABLE_COLS = {6, 7}
 PARAGRAPH_GAP = 9.0      # line pitch is ~6.1, paragraph break ~13.5
 LEVEL_INDENT = 16.5      # x offset between bullet nesting levels
 COL = dict(num=0, module=1, method=2, params=3, returns=4, errors=5,
@@ -413,6 +438,21 @@ def build_nodes(lines, wide=False):
     on a page change or on an indent change.  Bullet items are nested by indent.
     Returns top level nodes: {text, bullet, children}
     """
+    lines = [dict(line) for line in lines]
+    for index in range(1, len(lines)):
+        previous, current = lines[index - 1:index + 1]
+        # A drawn bullet can align with the second line of a mid-word wrap.
+        if (current["bullet"] and not previous["bullet"]
+                and previous["page"] == current["page"]
+                and abs(previous["x0"] - current["x0"]) < 1.5
+                and 0 < current["top"] - previous["top"] < PARAGRAPH_GAP
+                and (index == 1
+                     or previous["page"] != lines[index - 2]["page"]
+                     or abs(previous["x0"] - lines[index - 2]["x0"]) >= 1.5
+                     or previous["top"] - lines[index - 2]["top"] >= PARAGRAPH_GAP)
+                and re.fullmatch(r"[A-Za-z]\w*", previous["text"])
+                and re.match(r"^[a-z]+\s+-\s", current["text"])):
+            previous["bullet"], current["bullet"] = True, False
     bullet_x = [l["x0"] for l in lines if l["bullet"]]
     base = min(bullet_x) if bullet_x else 0
 
@@ -450,6 +490,41 @@ def flatten(nodes):
     for n in nodes:
         yield n["text"]
         yield from flatten(n["children"])
+
+
+def content_item(node):
+    item = {"text": node["text"]}
+    if node["children"]:
+        item["items"] = [content_item(child) for child in node["children"]]
+    return item
+
+
+def content_blocks(nodes):
+    """Keep PDF paragraphs and contiguous bullet lists distinct."""
+    blocks = []
+    for node in nodes:
+        if node["bullet"]:
+            if not blocks or blocks[-1]["type"] != "list" or blocks[-1].get("ordered"):
+                blocks.append({"type": "list", "items": []})
+            blocks[-1]["items"].append(content_item(node))
+        else:
+            if re.match(r"1\.\s", node["text"]):
+                entries = re.split(r"\s+(?=\d+\.\s)", node["text"])
+                blocks.append({
+                    "type": "list",
+                    "ordered": True,
+                    "items": [
+                        {"text": re.sub(r"^\d+\.\s+", "", entry)} for entry in entries
+                    ],
+                })
+            else:
+                blocks.append({"type": "paragraph", "text": node["text"]})
+            if node["children"]:
+                blocks.append({
+                    "type": "list",
+                    "items": [content_item(child) for child in node["children"]],
+                })
+    return blocks
 
 
 def is_none(nodes):
@@ -509,6 +584,7 @@ def build_type(type_text, children=(), extra=(), depth=0):
     desc = [e for e in extra if e]
     monotonic = any(e.lower() == "monotonic" for e in desc)
     desc = [e for e in desc if e.lower() != "monotonic"]
+    note_nodes = []
 
     if re.fullmatch(r"\d+\.\.\.\d+", base):          # e.g. TTS_Status - 0...3
         out["type"] = "unsigned"
@@ -525,6 +601,7 @@ def build_type(type_text, children=(), extra=(), depth=0):
             items = {"type": "string"}
             if children:
                 desc.append("; ".join(c["text"] for c in children))
+                note_nodes = children
         else:                                        # list of objects
             items = {"type": "object"}
             if children:
@@ -557,11 +634,18 @@ def build_type(type_text, children=(), extra=(), depth=0):
         out["type"] = normalize_type(" | ".join(tokens))
         if children:                                  # 'string, either' -> alternatives
             desc.append("; ".join(c["text"] for c in children))
+            note_nodes = children
 
     if monotonic:
         out["monotonic"] = True
     if desc:
         out["description"] = " - ".join(d for d in desc if d)
+        notes = [e for e in extra if e and e.lower() != "monotonic"]
+        if re.fullmatch(r"\d+\.\.\.\d+", base):
+            notes.insert(0, f"range {base}")
+        out["content"] = [
+            {"type": "paragraph", "text": note} for note in notes
+        ] + content_blocks(note_nodes)
     return out
 
 
@@ -669,8 +753,8 @@ def parse_description(nodes):
         elif t:
             texts.append(t)
     if not texts:
-        return {"summary": "", "details": []}
-    return {"summary": texts[0], "details": texts[1:]}
+        return {"summary": "", "details": [], "content": []}
+    return {"summary": texts[0], "details": texts[1:], "content": content_blocks(nodes)}
 
 
 def parse_method_and_events(nodes):
@@ -725,6 +809,7 @@ def extract(pdf_path):
     records, error_lookup = [], {}
     reference = {"interpretation": [], "types": [], "genericErrors": [], "specificErrors": []}
     error_class = ""
+    reference_target = None
     scale = 2.0
     with pdfplumber.open(pdf_path) as pdf:
         for page_no, page in enumerate(pdf.pages, start=1):
@@ -741,39 +826,63 @@ def extract(pdf_path):
 
                 # ------- Interpretation (#, Term, Meaning) / Types (#, Type, Definition) -------
                 if ncols == 3:
-                    header = join_lines(cell_lines(page, table.rows[0].cells[1], page_no))
+                    header_cells = [
+                        join_lines(cell_lines(page, cell, page_no))
+                        for cell in table.rows[0].cells
+                    ]
+                    header = header_cells[1]
                     target = {"Term": ("interpretation", "term", "meaning"),
                               "Type": ("types", "name", "definition")}.get(header)
                     if target:
+                        reference_target = target
+                    elif header_cells[0].isdigit():
+                        target = reference_target
+                    else:
+                        reference_target = None
+                    if target:
                         key, k1, k2 = target
-                        for row in table.rows[1:]:
+                        for row in table.rows:
                             cells = [cell_lines(page, c, page_no) for c in row.cells]
                             if join_lines(cells[0]).isdigit():
                                 reference[key].append({k1: join_lines(cells[1]),
                                                        k2: join_lines(cells[2], wide=True)})
                     continue
 
-                # ---------------- Errors table (7 columns) -----------------
-                if ncols == ERROR_TABLE_COLS:
+                reference_target = None
+                # ---------------- Errors table (6 or 7 columns) -----------------
+                if ncols in ERROR_TABLE_COLS:
+                    headers = [
+                        join_lines(cell_lines(page, cell, page_no)).casefold()
+                        for cell in table.rows[0].cells
+                    ]
+                    columns = {name: index for index, name in enumerate(headers)}
+                    if not {"class", "value", "name", "description"} <= columns.keys():
+                        continue
                     for row in table.rows:
                         cells = [cell_lines(page, c, page_no) for c in row.cells]
                         if not cells or not join_lines(cells[0]).isdigit():
                             continue
-                        error_class = join_lines(cells[1]) or error_class
-                        name = join_lines(cells[3])
+                        error_class = join_lines(cells[columns["class"]]) or error_class
+                        if error_class.casefold() not in {"generic", "specific"}:
+                            raise ValueError(f"Unknown error class {error_class!r} on page {page_no}")
+                        name = join_lines(cells[columns["name"]], wide=True)
                         if name:
-                            entry = {"code": join_lines(cells[2]), "name": name,
-                                     "description": join_lines(cells[4], wide=True)}
+                            entry = {
+                                "class": error_class,
+                                "code": join_lines(cells[columns["value"]]),
+                                "name": name,
+                                "description": join_lines(cells[columns["description"]], wide=True),
+                            }
+                            for key, label in (("examples", "examples"), ("openIssues", "open issues")):
+                                if label in columns:
+                                    text = join_lines(cells[columns[label]], wide=True)
+                                    if text:
+                                        entry[key] = text
                             error_lookup[name.lower()] = entry
-                            if error_class.lower() == "generic":
+                            if error_class.casefold() == "generic":
                                 reference["genericErrors"].append(dict(entry))
                             else:
-                                spec = dict(entry)
-                                for key, i in (("examples", 5), ("openIssues", 6)):
-                                    text = join_lines(cells[i], wide=True) if len(cells) > i else ""
-                                    if text:
-                                        spec[key] = text
-                                reference["specificErrors"].append(spec)
+                                reference["specificErrors"].append(dict(entry))
                     continue
 
                 # ---------------- Methods table (11 columns) ---------------

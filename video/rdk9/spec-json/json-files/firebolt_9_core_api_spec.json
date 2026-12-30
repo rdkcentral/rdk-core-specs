@@ -1,26 +1,29 @@
 {
   "metadata": {
     "sourceFile": "Firebolt 9 API Specifications.pdf",
-    "sourceFileSize": 1436953,
-    "sourceSha256": "4bf5823afb68e00b457d65ccde53c86a45234731e3bbf6c4f16db23cc26e44a5",
-    "sourceModified": "2026-10-21T20:12:58Z",
+    "sourceFileSize": 1595161,
+    "sourceSha256": "941443e0b2d8c0ce230ea434b7ed69aec7f1f38b92019f7e8098e07761fb159a",
+    "sourceModified": "2026-12-30T16:12:43Z",
     "pdfVersion": "1.5",
-    "generatedAt": "2026-10-22T00:02:08Z",
+    "generatedAt": "2026-12-30T19:48:54Z",
     "generator": {
-      "script": "pdftojson.py"
+      "script": "pdftojson.py",
+      "version": "2.3"
     },
-    "apiCount": 96,
-    "pageCount": 11,
-    "pdfInfo": {},
+    "apiCount": 107,
+    "pageCount": 15,
+    "pdfInfo": {
+      "CreationDate": "D:20261230160836Z",
+      "Producer": "OpenPDF 2.4.0"
+    },
     "document": {
       "title": "Firebolt 9 Core API Specification",
       "specVersion": "9",
-      "status": "DRAFT",
-      "author": "Andrew Bennett",
-      "note": "this is a draft of the latest Firebolt spec"
+      "status": "APPROVED",
+      "author": "Andrew Bennett"
     },
-    "approvedCount": 91,
-    "unapprovedCount": 5
+    "approvedCount": 0,
+    "unapprovedCount": 107
   },
   "interpretation": [
     {
@@ -58,57 +61,82 @@
       "definition": "32-bit unsigned integer"
     },
     {
+      "name": "integer",
+      "definition": "32-bit signed integer"
+    },
+    {
       "name": "double",
       "definition": "64-bit double-precision floating point number"
     }
   ],
   "genericErrors": [
     {
+      "class": "Generic",
       "code": "-32601",
       "name": "Method not known",
-      "description": "The method is not known to the version of Firebolt on this device"
+      "description": "The method is not known to the version of Firebolt on this device",
+      "examples": "Device.foo"
     },
     {
+      "class": "Generic",
       "code": "-40300",
       "name": "Method not permitted",
       "description": "The app does not have permission to call this method"
     },
     {
+      "class": "Generic",
       "code": "-32602",
       "name": "Arguments invalid",
       "description": "The set of arguments is not valid"
     },
     {
+      "class": "Generic",
       "code": "-32100",
       "name": "Unspecified error",
-      "description": "Any unexpected error"
+      "description": "Any unexpected error",
+      "examples": "Memory allocation failure, transport failure"
     }
   ],
   "specificErrors": [
     {
+      "class": "Specific",
       "code": "-50100",
       "name": "Method not supported",
       "description": "A non-mandatory method that is not implemented on this device",
       "examples": "SecureStorage.get on a non-Comcast device"
     },
     {
-      "code": "-xxxxx",
+      "class": "Specific",
+      "code": "-50110",
       "name": "App state invalid",
       "description": "The app is not in an appropriate lifecycle state to call this method",
-      "openIssues": "Sathish to assign the error value"
+      "examples": "Calling SpeechSynthesis.speak when the app is not in focus"
     },
     {
-      "code": "-xxxxx",
-      "name": "Speech synthesis engine error",
-      "description": "No speech synthesis engine is available or the engine rejected the request",
-      "openIssues": "Sathish to assign the error value"
-    },
-    {
-      "code": "-xxxxx",
+      "class": "Specific",
+      "code": "-50120",
       "name": "Wrong device class",
       "description": "The method is not appropriate for this class of device",
-      "examples": "App is incorrectly calling VideoOutput.cecState on a TV device",
-      "openIssues": "Sathish to assign the error value"
+      "examples": "App is incorrectly calling VideoOutput.cecState on a TV device"
+    },
+    {
+      "class": "Specific",
+      "code": "-50130",
+      "name": "Speech synthesis engine error",
+      "description": "No speech synthesis engine is available or the engine rejected the request"
+    },
+    {
+      "class": "Specific",
+      "code": "-50140",
+      "name": "Not connected",
+      "description": "The network interface is not connected"
+    },
+    {
+      "class": "Specific",
+      "code": "-50150",
+      "name": "Not found",
+      "description": "The resource named in an argument does not exist",
+      "examples": "Calling interfaceStatus with a named interface that does not exist"
     }
   ],
   "apis": [
@@ -122,11 +150,17 @@
       ],
       "description": {
         "summary": "Returns the audio description setting of the device",
-        "details": []
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns the audio description setting of the device"
+          }
+        ]
       },
       "apiVersion": "8.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": true
@@ -147,11 +181,17 @@
       ],
       "description": {
         "summary": "Returns captions settings: enabled, and a list of zero or more languages in order of decreasing preference",
-        "details": []
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns captions settings: enabled, and a list of zero or more languages in order of decreasing preference"
+          }
+        ]
       },
       "apiVersion": "8.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": true
@@ -171,7 +211,20 @@
             "items": {
               "type": "string"
             },
-            "description": "[] (if not initialized); list of one or more ISO 639-2/B"
+            "description": "[] (if not initialized); list of one or more ISO 639-2/B",
+            "content": [
+              {
+                "type": "list",
+                "items": [
+                  {
+                    "text": "[] (if not initialized)"
+                  },
+                  {
+                    "text": "list of one or more ISO 639-2/B"
+                  }
+                ]
+              }
+            ]
           }
         ]
       },
@@ -187,11 +240,17 @@
       ],
       "description": {
         "summary": "Returns the high contrast UI device setting",
-        "details": []
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns the high contrast UI device setting"
+          }
+        ]
       },
       "apiVersion": "8.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": true
@@ -212,11 +271,17 @@
       ],
       "description": {
         "summary": "Returns voice guidance settings: enabled, rate, and verbosity",
-        "details": []
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns voice guidance settings: enabled, rate, and verbosity"
+          }
+        ]
       },
       "apiVersion": "8.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": true
@@ -232,7 +297,20 @@
           {
             "name": "rate",
             "type": "double",
-            "description": "1 (normal rate); 0.1 to 10 inclusive"
+            "description": "1 (normalrate); 0.1 to 10 inclusive",
+            "content": [
+              {
+                "type": "list",
+                "items": [
+                  {
+                    "text": "1 (normalrate)"
+                  },
+                  {
+                    "text": "0.1 to 10 inclusive"
+                  }
+                ]
+              }
+            ]
           },
           {
             "name": "navigationHints",
@@ -250,11 +328,21 @@
         "summary": "Send an intent to the platform",
         "details": [
           "Argument is a JSON document"
+        ],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Send an intent to the platform"
+          },
+          {
+            "type": "paragraph",
+            "text": "Argument is a JSON document"
+          }
         ]
       },
       "apiVersion": "9.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": true
@@ -286,11 +374,17 @@
       ],
       "description": {
         "summary": "Returns the intent that was most recently received from the platform, as a JSON document. Getter is typically called by an app after transitioning to the active lifecycle state",
-        "details": []
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns the intent that was most recently received from the platform, as a JSON document. Getter is typically called by an app after transitioning to the active lifecycle state"
+          }
+        ]
       },
       "apiVersion": "9.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": true
@@ -318,11 +412,17 @@
       "events": [],
       "description": {
         "summary": "Returns the IFA",
-        "details": []
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns the IFA"
+          }
+        ]
       },
       "apiVersion": "8.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": true
@@ -334,7 +434,13 @@
           {
             "name": "ifa",
             "type": "string",
-            "description": "a UUID"
+            "description": "a UUID",
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "a UUID"
+              }
+            ]
           },
           {
             "name": "ifa_type",
@@ -363,6 +469,125 @@
       "specificErrors": []
     },
     {
+      "module": "AppSession",
+      "method": "setOutputRefreshRate",
+      "events": [],
+      "description": {
+        "summary": "Sets the refresh rate of the video signal on the HDMI output in Hz, for the duration of the App Session",
+        "details": [
+          "This API will have no effect on a TV"
+        ],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Sets the refresh rate of the video signal on the HDMI output in Hz, for the duration of the App Session"
+          },
+          {
+            "type": "paragraph",
+            "text": "This API will have no effect on a TV"
+          }
+        ]
+      },
+      "apiVersion": "9.0.0",
+      "deprecatedVersion": null,
+      "approved": false,
+      "support": {
+        "cpp17": true,
+        "javascript": false
+      },
+      "parameters": [
+        {
+          "name": "rate",
+          "type": "enum",
+          "representation": {
+            "jsonrpc": "string",
+            "cpp17": "integer"
+          },
+          "enum": [
+            "23.976",
+            "24",
+            "25",
+            "29.97",
+            "30",
+            "50",
+            "59.94",
+            "60"
+          ],
+          "required": true
+        }
+      ],
+      "returns": {
+        "type": "null"
+      },
+      "specificErrors": []
+    },
+    {
+      "module": "AppSession",
+      "method": "setAtmosLock",
+      "events": [],
+      "description": {
+        "summary": "Sets Atmos Lock mode for the duration of the App Session",
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Sets Atmos Lock mode for the duration of the App Session"
+          }
+        ]
+      },
+      "apiVersion": "9.0.0",
+      "deprecatedVersion": null,
+      "approved": false,
+      "support": {
+        "cpp17": true,
+        "javascript": false
+      },
+      "parameters": [
+        {
+          "name": "atmosLock",
+          "type": "bool",
+          "required": true
+        }
+      ],
+      "returns": {
+        "type": "null"
+      },
+      "specificErrors": []
+    },
+    {
+      "module": "AppSession",
+      "method": "setLowLatencyMode",
+      "events": [],
+      "description": {
+        "summary": "Sets HDMI low latency for the duration of the App Session",
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Sets HDMI low latency for the duration of the App Session"
+          }
+        ]
+      },
+      "apiVersion": "9.0.0",
+      "deprecatedVersion": null,
+      "approved": false,
+      "support": {
+        "cpp17": true,
+        "javascript": false
+      },
+      "parameters": [
+        {
+          "name": "lowLatencyMode",
+          "type": "bool",
+          "required": true
+        }
+      ],
+      "returns": {
+        "type": "null"
+      },
+      "specificErrors": []
+    },
+    {
       "module": "Audio",
       "method": "volume",
       "events": [
@@ -374,11 +599,21 @@
         "summary": "Returns the current volume level of the device or HDMI-connected audio output device. Range is 0 to 100 inclusive",
         "details": [
           "OTT/STB device: returns Wrong device class error"
+        ],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns the current volume level of the device or HDMI-connected audio output device. Range is 0 to 100 inclusive"
+          },
+          {
+            "type": "paragraph",
+            "text": "OTT/STB device: returns Wrong device class error"
+          }
         ]
       },
       "apiVersion": "9.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": false
@@ -390,7 +625,7 @@
       "specificErrors": [
         {
           "name": "Wrong device class",
-          "code": "-xxxxx",
+          "code": "-50120",
           "description": "The method is not appropriate for this class of device"
         }
       ]
@@ -407,11 +642,21 @@
         "summary": "Returns the current mute state of the device or HDMI-connected audio output device. Mute is independent of current volume",
         "details": [
           "OTT/STB device: returns Wrong device class error"
+        ],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns the current mute state of the device or HDMI-connected audio output device. Mute is independent of current volume"
+          },
+          {
+            "type": "paragraph",
+            "text": "OTT/STB device: returns Wrong device class error"
+          }
         ]
       },
       "apiVersion": "9.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": false
@@ -423,7 +668,7 @@
       "specificErrors": [
         {
           "name": "Wrong device class",
-          "code": "-xxxxx",
+          "code": "-50120",
           "description": "The method is not appropriate for this class of device"
         }
       ]
@@ -440,11 +685,21 @@
         "summary": "Returns the ports into which audio output devices are connected",
         "details": [
           "Type spdif represents coax and/or optical. On a TV device, hdmi represents ARC and eARC"
+        ],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns the ports into which audio output devices are connected"
+          },
+          {
+            "type": "paragraph",
+            "text": "Type spdif represents coax and/or optical. On a TV device, hdmi represents ARC and eARC"
+          }
         ]
       },
       "apiVersion": "9.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": false
@@ -471,16 +726,53 @@
       "specificErrors": []
     },
     {
+      "module": "AudioOutput",
+      "method": "passthrough",
+      "events": [
+        {
+          "name": "onPassthroughChanged"
+        }
+      ],
+      "description": {
+        "summary": "Returns whether an AC-3 or E-AC-3 audio stream would be sent directly to the HDMI or eARC output without modification and decoded by a downstream device, based on the user's sound mode preference and the capabilities of the sink presented in the EDID",
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns whether an AC-3 or E-AC-3 audio stream would be sent directly to the HDMI or eARC output without modification and decoded by a downstream device, based on the user's sound mode preference and the capabilities of the sink presented in the EDID"
+          }
+        ]
+      },
+      "apiVersion": "9.0.0",
+      "deprecatedVersion": null,
+      "approved": false,
+      "support": {
+        "cpp17": true,
+        "javascript": false
+      },
+      "parameters": [],
+      "returns": {
+        "type": "bool"
+      },
+      "specificErrors": []
+    },
+    {
       "module": "Device",
       "method": "uid",
       "events": [],
       "description": {
         "summary": "Returns a persistent unique UUID for the current app and device. The UUID is reset when the app or device is reset",
-        "details": []
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns a persistent unique UUID for the current app and device. The UUID is reset when the app or device is reset"
+          }
+        ]
       },
       "apiVersion": "8.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": true
@@ -488,7 +780,13 @@
       "parameters": [],
       "returns": {
         "type": "string",
-        "description": "a UUID"
+        "description": "a UUID",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "a UUID"
+          }
+        ]
       },
       "specificErrors": []
     },
@@ -498,11 +796,17 @@
       "events": [],
       "description": {
         "summary": "Returns the class of the device",
-        "details": []
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns the class of the device"
+          }
+        ]
       },
       "apiVersion": "9.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": true
@@ -533,11 +837,17 @@
       "events": [],
       "description": {
         "summary": "Returns the number of seconds since most recent device boot, including any time spent during deep sleep",
-        "details": []
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns the number of seconds since most recent device boot, including any time spent during deep sleep"
+          }
+        ]
       },
       "apiVersion": "9.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": false
@@ -554,11 +864,17 @@
       "events": [],
       "description": {
         "summary": "Returns the number of seconds since the device transitioned to the ON power state",
-        "details": []
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns the number of seconds since the device transitioned to the ON power state"
+          }
+        ]
       },
       "apiVersion": "9.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": false
@@ -569,9 +885,8 @@
       },
       "specificErrors": [
         {
-          "name": "App state invalid",
-          "code": "-xxxxx",
-          "description": "The app is not in an appropriate lifecycle state to call this method"
+          "name": "Appstate invalid",
+          "code": "-50110"
         }
       ]
     },
@@ -581,11 +896,17 @@
       "events": [],
       "description": {
         "summary": "Returns chipset ID as a printable string, e.g. \"BCM72180\"",
-        "details": []
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns chipset ID as a printable string, e.g. \"BCM72180\""
+          }
+        ]
       },
       "apiVersion": "9.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": false
@@ -593,7 +914,13 @@
       "parameters": [],
       "returns": {
         "type": "string",
-        "description": "(see Chipset Id in Devices table)"
+        "description": "(see Chipset Id in Devices table)",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "(see Chipset Id in Devices table)"
+          }
+        ]
       },
       "specificErrors": []
     },
@@ -610,11 +937,28 @@
         "details": [
           "OTT/STB device: supported by the device and indicated by the EDID of the attached TV",
           "TV: supported by the device"
+        ],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns the HDR standards that are suported by the attached TV or the integral display"
+          },
+          {
+            "type": "list",
+            "items": [
+              {
+                "text": "OTT/STB device: supported by the device and indicated by the EDID of the attached TV"
+              },
+              {
+                "text": "TV: supported by the device"
+              }
+            ]
+          }
         ]
       },
       "apiVersion": "8.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": true
@@ -653,11 +997,17 @@
       ],
       "description": {
         "summary": "Returns whether the user would get a Dolby Atmos experience if a Dolby Atmos track were to be played at this time",
-        "details": []
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns whether the user would get a Dolby Atmos experience if a Dolby Atmos track were to be played at this time"
+          }
+        ]
       },
       "apiVersion": "9.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": true
@@ -674,11 +1024,17 @@
       "events": [],
       "description": {
         "summary": "Returns the manufacturer responsible for building the hardware",
-        "details": []
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns the manufacturer responsible for building the hardware"
+          }
+        ]
       },
       "apiVersion": "9.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": true
@@ -695,11 +1051,17 @@
       "events": [],
       "description": {
         "summary": "Returns the brand name under which the device was marketed to consumers. Typically also shown on the TV bezel, device label or remote",
-        "details": []
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns the brand name under which the device was marketed to consumers. Typically also shown on the TV bezel, device label or remote"
+          }
+        ]
       },
       "apiVersion": "9.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": true
@@ -707,7 +1069,20 @@
       "parameters": [],
       "returns": {
         "type": "string",
-        "description": "\"\" (if not initialized); 1 or more characters"
+        "description": "\"\" (if not initialized); 1 or more characters",
+        "content": [
+          {
+            "type": "list",
+            "items": [
+              {
+                "text": "\"\" (if not initialized)"
+              },
+              {
+                "text": "1 or more characters"
+              }
+            ]
+          }
+        ]
       },
       "specificErrors": []
     },
@@ -717,11 +1092,17 @@
       "events": [],
       "description": {
         "summary": "Returns the model identifier assigned to the device hardware. Typically also shown on the device label or UI",
-        "details": []
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns the model identifier assigned to the device hardware. Typically also shown on the device label or UI"
+          }
+        ]
       },
       "apiVersion": "9.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": true
@@ -738,11 +1119,17 @@
       "events": [],
       "description": {
         "summary": "Returns the operating system name as defined by the operator",
-        "details": []
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns the operating system name as defined by the operator"
+          }
+        ]
       },
       "apiVersion": "9.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": true
@@ -759,11 +1146,17 @@
       "events": [],
       "description": {
         "summary": "Returns the operating system version as defined by the operator",
-        "details": []
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns the operating system version as defined by the operator"
+          }
+        ]
       },
       "apiVersion": "9.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": true
@@ -780,11 +1173,17 @@
       "events": [],
       "description": {
         "summary": "Returns a string that identifies the firmware image of the device",
-        "details": []
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns a string that identifies the firmware image of the device"
+          }
+        ]
       },
       "apiVersion": "9.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": true
@@ -805,11 +1204,17 @@
       ],
       "description": {
         "summary": "Returns the device friendly name. Used by network services (DIAL, Miracast, AirPlay) so that other devices can more easily identify this device during device discovery",
-        "details": []
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns the device friendly name. Used by network services (DIAL, Miracast, AirPlay) so that other devices can more easily identify this device during device discovery"
+          }
+        ]
       },
       "apiVersion": "9.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": true
@@ -827,14 +1232,37 @@
       "description": {
         "summary": "Notify the platform that content has been partially or completely watched",
         "details": [
+          "entityType: either channel (a linear channel) or program (a VOD asset, default). Added in API version 9.0.0",
           "progress: VOD: 0 to 0.99, live: number of seconds",
           "watchedOn: \"YYYY-MM-DDThh:mm:ss.sssZ\"",
           "agePolicy: app:adult, app:child, app:teen"
+        ],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Notify the platform that content has been partially or completely watched"
+          },
+          {
+            "type": "paragraph",
+            "text": "entityType: either channel (a linear channel) or program (a VOD asset, default). Added in API version 9.0.0"
+          },
+          {
+            "type": "paragraph",
+            "text": "progress: VOD: 0 to 0.99, live: number of seconds"
+          },
+          {
+            "type": "paragraph",
+            "text": "watchedOn: \"YYYY-MM-DDThh:mm:ss.sssZ\""
+          },
+          {
+            "type": "paragraph",
+            "text": "agePolicy: app:adult, app:child, app:teen"
+          }
         ]
       },
       "apiVersion": "8.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": true
@@ -844,6 +1272,19 @@
           "name": "entityId",
           "type": "string",
           "required": true
+        },
+        {
+          "name": "entityType",
+          "type": "enum",
+          "representation": {
+            "jsonrpc": "string",
+            "cpp17": "integer"
+          },
+          "enum": [
+            "channel",
+            "program"
+          ],
+          "required": false
         },
         {
           "name": "progress",
@@ -883,11 +1324,39 @@
           "43\" - 97, 56",
           "55\" - 123, 71",
           "65\" - 145, 83"
+        ],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns the physical dimensions of the connected or integral display, in centimeters"
+          },
+          {
+            "type": "paragraph",
+            "text": "Returns 0, 0 on a OTT/STB device when a display is not connected over HDMI"
+          },
+          {
+            "type": "paragraph",
+            "text": "Typical values"
+          },
+          {
+            "type": "list",
+            "items": [
+              {
+                "text": "43\" - 97, 56"
+              },
+              {
+                "text": "55\" - 123, 71"
+              },
+              {
+                "text": "65\" - 145, 83"
+              }
+            ]
+          }
         ]
       },
       "apiVersion": "9.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": false
@@ -920,11 +1389,39 @@
           "HD Ready - 1280, 720",
           "Full HD - 1920, 1080",
           "UHD - 3840, 2160"
+        ],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns the physical/native resolution of the connected or integral display, in pixels"
+          },
+          {
+            "type": "paragraph",
+            "text": "Returns 0, 0 on a OTT/STB device when a display is not connected over HDMI"
+          },
+          {
+            "type": "paragraph",
+            "text": "Typical values"
+          },
+          {
+            "type": "list",
+            "items": [
+              {
+                "text": "HD Ready - 1280, 720"
+              },
+              {
+                "text": "Full HD - 1920, 1080"
+              },
+              {
+                "text": "UHD - 3840, 2160"
+              }
+            ]
+          }
         ]
       },
       "apiVersion": "9.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": false
@@ -953,11 +1450,21 @@
         "summary": "Returns the EDID (and extensions) of the connected or integral display, as a Base64 encoded string",
         "details": [
           "Returns an empty string, \"\", on a OTT/STB device when a display is not connected over HDMI"
+        ],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns the EDID (and extensions) of the connected or integral display, as a Base64 encoded string"
+          },
+          {
+            "type": "paragraph",
+            "text": "Returns an empty string, \"\", on a OTT/STB device when a display is not connected over HDMI"
+          }
         ]
       },
       "apiVersion": "9.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": false
@@ -965,7 +1472,13 @@
       "parameters": [],
       "returns": {
         "type": "string",
-        "description": "Base64"
+        "description": "Base64",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Base64"
+          }
+        ]
       },
       "specificErrors": []
     },
@@ -975,11 +1488,17 @@
       "events": [],
       "description": {
         "summary": "Returns an unordered list of colorimetry values supported by the attached TV or integral display. Returns an empty list if no TV is attached",
-        "details": []
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns an unordered list of colorimetry values supported by the attached TV or integral display. Returns an empty list if no TV is attached"
+          }
+        ]
       },
       "apiVersion": "9.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": false,
         "javascript": true
@@ -1008,11 +1527,17 @@
       "events": [],
       "description": {
         "summary": "Returns an unordered list of HD video resolutions and frame rates supported by the attached TV or integral display. Returns an empty list if no TV is attached",
-        "details": []
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns an unordered list of HD video resolutions and frame rates supported by the attached TV or integral display. Returns an empty list if no TV is attached"
+          }
+        ]
       },
       "apiVersion": "9.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": false,
         "javascript": true
@@ -1053,11 +1578,29 @@
           "Most apps should instead use VideoOutput.hdcp for display connectivity",
           "OTT/STB device: returns true if a TV is connected over HDMI (by hot plug detect pin 19), otherwise returns false",
           "TV device: returns true"
+        ],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns whether the device is currently connected to an external or integrated display"
+          },
+          {
+            "type": "paragraph",
+            "text": "Most apps should instead use VideoOutput.hdcp for display connectivity"
+          },
+          {
+            "type": "paragraph",
+            "text": "OTT/STB device: returns true if a TV is connected over HDMI (by hot plug detect pin 19), otherwise returns false"
+          },
+          {
+            "type": "paragraph",
+            "text": "TV device: returns true"
+          }
         ]
       },
       "apiVersion": "9.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": false
@@ -1083,11 +1626,50 @@
           "window.close() maps to unload",
           "window.minimize() maps to deactivate",
           "Module is named Lifecycle in C++ Client Library"
+        ],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Request the platform to deactivate the app, and possibly take further action"
+          },
+          {
+            "type": "paragraph",
+            "text": "type"
+          },
+          {
+            "type": "list",
+            "items": [
+              {
+                "text": "deactivate - app is deactivated (if active) - typically a user closing an app"
+              },
+              {
+                "text": "unload - app is deactivated (if active) and terminated - typically an app has detected an error"
+              },
+              {
+                "text": "killReload - app is killed, then reloaded to paused or suspended (by policy)"
+              },
+              {
+                "text": "killReactivate - app is killed, reloaded, then activated"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "window.close() maps to unload"
+          },
+          {
+            "type": "paragraph",
+            "text": "window.minimize() maps to deactivate"
+          },
+          {
+            "type": "paragraph",
+            "text": "Module is named Lifecycle in C++ Client Library"
+          }
         ]
       },
       "apiVersion": "8.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": false
@@ -1122,11 +1704,21 @@
         "summary": "Returns the current lifecycle state of the app. The first lifecycle state that can be observed by an app/runtime is the initializing state",
         "details": [
           "Apps/runtimes should ordinarily use state change notifications rather than this method"
+        ],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns the current lifecycle state of the app. The first lifecycle state that can be observed by an app/runtime is the initializing state"
+          },
+          {
+            "type": "paragraph",
+            "text": "Apps/runtimes should ordinarily use state change notifications rather than this method"
+          }
         ]
       },
       "apiVersion": "8.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": false
@@ -1156,7 +1748,7 @@
       "description": {
         "summary": "Subscribe to/unsubscribe from lifecycle state changes. The app/runtime remains in the initializing state until the subscribe call is made to the platform",
         "details": [
-          "Notification of lifecycle state change, raised after the platform has transitioned the app/runtime to the new lifecycle state",
+          "Notification of lifecycle state change, raised after the platform has transitioned the app /runtime to the new lifecycle state",
           "Note: the list always carries exactly one lifecycle state change",
           "Valid transitions",
           "1. initializing to paused",
@@ -1168,11 +1760,62 @@
           "7. suspended to hibernated",
           "8. hibernated to suspended",
           "9. any to terminating"
+        ],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Subscribe to/unsubscribe from lifecycle state changes. The app/runtime remains in the initializing state until the subscribe call is made to the platform"
+          },
+          {
+            "type": "paragraph",
+            "text": "Notification of lifecycle state change, raised after the platform has transitioned the app /runtime to the new lifecycle state"
+          },
+          {
+            "type": "paragraph",
+            "text": "Note: the list always carries exactly one lifecycle state change"
+          },
+          {
+            "type": "paragraph",
+            "text": "Valid transitions"
+          },
+          {
+            "type": "list",
+            "ordered": true,
+            "items": [
+              {
+                "text": "initializing to paused"
+              },
+              {
+                "text": "initializing to suspended"
+              },
+              {
+                "text": "paused to active"
+              },
+              {
+                "text": "active to paused"
+              },
+              {
+                "text": "paused to suspended"
+              },
+              {
+                "text": "suspended to paused"
+              },
+              {
+                "text": "suspended to hibernated"
+              },
+              {
+                "text": "hibernated to suspended"
+              },
+              {
+                "text": "any to terminating"
+              }
+            ]
+          }
         ]
       },
       "apiVersion": "8.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": false
@@ -1217,11 +1860,17 @@
       ],
       "description": {
         "summary": "Return the country, e.g. US, CA, GB, BE",
-        "details": []
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Return the country, e.g. US, CA, GB, BE"
+          }
+        ]
       },
       "apiVersion": "8.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": true
@@ -1229,7 +1878,20 @@
       "parameters": [],
       "returns": {
         "type": "string",
-        "description": "\"\" (if not initialized); ISO 3166-1 alpha-2 (see Country in Devices table)"
+        "description": "\"\" (if not initialized); ISO 3166-1 alpha-2 (see Country in Devices table)",
+        "content": [
+          {
+            "type": "list",
+            "items": [
+              {
+                "text": "\"\" (if not initialized)"
+              },
+              {
+                "text": "ISO 3166-1 alpha-2 (see Country in Devices table)"
+              }
+            ]
+          }
+        ]
       },
       "specificErrors": []
     },
@@ -1243,11 +1905,17 @@
       ],
       "description": {
         "summary": "A list of zero or more languages in order of decreasing preference. Typically two languages are present. A language may be repeated in the list",
-        "details": []
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "A list of zero or more languages in order of decreasing preference. Typically two languages are present. A language may be repeated in the list"
+          }
+        ]
       },
       "apiVersion": "8.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": true
@@ -1259,7 +1927,20 @@
         "items": {
           "type": "string"
         },
-        "description": "[] (if not initialized); list of one or more ISO 639-2/B (see Secondary Audio Language in Devices table)"
+        "description": "[] (if not initialized); list of one or more ISO 639-2/B (see Secondary Audio Language in Devices table)",
+        "content": [
+          {
+            "type": "list",
+            "items": [
+              {
+                "text": "[] (if not initialized)"
+              },
+              {
+                "text": "list of one or more ISO 639-2/B (see Secondary Audio Language in Devices table)"
+              }
+            ]
+          }
+        ]
       },
       "specificErrors": []
     },
@@ -1273,11 +1954,17 @@
       ],
       "description": {
         "summary": "The presentation language of the device, e.g. en-US",
-        "details": []
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "The presentation language of the device, e.g. en-US"
+          }
+        ]
       },
       "apiVersion": "8.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": true
@@ -1285,7 +1972,20 @@
       "parameters": [],
       "returns": {
         "type": "string",
-        "description": "\"\" (if not initialized); BCP 47 (see Presentation Languages in Devices table)"
+        "description": "\"\" (if not initialized); BCP 47 (see Presentation Languages in Devices table)",
+        "content": [
+          {
+            "type": "list",
+            "items": [
+              {
+                "text": "\"\" (if not initialized)"
+              },
+              {
+                "text": "BCP 47 (see Presentation Languages in Devices table)"
+              }
+            ]
+          }
+        ]
       },
       "specificErrors": []
     },
@@ -1298,12 +1998,18 @@
         }
       ],
       "description": {
-        "summary": "Returns the current time zone in IANA format, e.g. America /New_York",
-        "details": []
+        "summary": "Returns the current time zone in IANA format, e.g. America/New_York",
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns the current time zone in IANA format, e.g. America/New_York"
+          }
+        ]
       },
       "apiVersion": "9.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": false
@@ -1320,11 +2026,17 @@
       "events": [],
       "description": {
         "summary": "Inform the platform that the app is minimally usable",
-        "details": []
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Inform the platform that the app is minimally usable"
+          }
+        ]
       },
       "apiVersion": "8.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": true
@@ -1341,11 +2053,17 @@
       "events": [],
       "description": {
         "summary": "Log a sign in event",
-        "details": []
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Log a sign in event"
+          }
+        ]
       },
       "apiVersion": "8.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": false
@@ -1362,11 +2080,17 @@
       "events": [],
       "description": {
         "summary": "Log a sign out event",
-        "details": []
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Log a sign out event"
+          }
+        ]
       },
       "apiVersion": "8.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": false
@@ -1383,11 +2107,17 @@
       "events": [],
       "description": {
         "summary": "Inform the platform that your user has started content",
-        "details": []
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Inform the platform that your user has started content"
+          }
+        ]
       },
       "apiVersion": "8.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": true
@@ -1415,11 +2145,17 @@
       "events": [],
       "description": {
         "summary": "Inform the platform that your user has stopped content",
-        "details": []
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Inform the platform that your user has stopped content"
+          }
+        ]
       },
       "apiVersion": "8.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": true
@@ -1447,11 +2183,17 @@
       "events": [],
       "description": {
         "summary": "Inform the platform that your user has navigated to a page or view",
-        "details": []
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Inform the platform that your user has navigated to a page or view"
+          }
+        ]
       },
       "apiVersion": "8.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": true
@@ -1479,11 +2221,17 @@
       "events": [],
       "description": {
         "summary": "Inform the platform of an error that has occurred in your app",
-        "details": []
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Inform the platform of an error that has occurred in your app"
+          }
+        ]
       },
       "apiVersion": "8.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": true
@@ -1542,11 +2290,17 @@
       "events": [],
       "description": {
         "summary": "Called when setting the URL of a media asset to play, in order to infer load time",
-        "details": []
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Called when setting the URL of a media asset to play, in order to infer load time"
+          }
+        ]
       },
       "apiVersion": "8.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": true
@@ -1574,11 +2328,17 @@
       "events": [],
       "description": {
         "summary": "Called when media playback should start due to autoplay, user-initiated play, or unpausing",
-        "details": []
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Called when media playback should start due to autoplay, user-initiated play, or unpausing"
+          }
+        ]
       },
       "apiVersion": "8.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": true
@@ -1606,11 +2366,17 @@
       "events": [],
       "description": {
         "summary": "Called when media playback actually starts due to autoplay, user-initiated play, unpausing, or recovering from a buffering interruption",
-        "details": []
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Called when media playback actually starts due to autoplay, user-initiated play, unpausing, or recovering from a buffering interruption"
+          }
+        ]
       },
       "apiVersion": "8.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": true
@@ -1638,11 +2404,17 @@
       "events": [],
       "description": {
         "summary": "Called when media playback will pause due to an intentional pause operation",
-        "details": []
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Called when media playback will pause due to an intentional pause operation"
+          }
+        ]
       },
       "apiVersion": "8.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": true
@@ -1670,11 +2442,17 @@
       "events": [],
       "description": {
         "summary": "Called when media playback will halt due to a network, buffer, or other unintentional constraint",
-        "details": []
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Called when media playback will halt due to a network, buffer, or other unintentional constraint"
+          }
+        ]
       },
       "apiVersion": "8.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": true
@@ -1702,11 +2480,17 @@
       "events": [],
       "description": {
         "summary": "Called when a seek is initiated during media playback",
-        "details": []
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Called when a seek is initiated during media playback"
+          }
+        ]
       },
       "apiVersion": "8.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": true
@@ -1739,11 +2523,17 @@
       "events": [],
       "description": {
         "summary": "Called when a seek is completed during media playback",
-        "details": []
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Called when a seek is completed during media playback"
+          }
+        ]
       },
       "apiVersion": "8.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": true
@@ -1776,11 +2566,17 @@
       "events": [],
       "description": {
         "summary": "Called when the playback rate of media is changed",
-        "details": []
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Called when the playback rate of media is changed"
+          }
+        ]
       },
       "apiVersion": "8.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": true
@@ -1813,11 +2609,17 @@
       "events": [],
       "description": {
         "summary": "Called when the playback rendition (e.g. bitrate, dimensions, profile, etc) is changed",
-        "details": []
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Called when the playback rendition (e.g. bitrate, dimensions, profile, etc) is changed"
+          }
+        ]
       },
       "apiVersion": "8.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": true
@@ -1865,11 +2667,17 @@
       "events": [],
       "description": {
         "summary": "Called when playback has stopped because the end of the media was reached",
-        "details": []
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Called when playback has stopped because the end of the media was reached"
+          }
+        ]
       },
       "apiVersion": "8.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": true
@@ -1899,11 +2707,21 @@
         "summary": "Inform the platform of 1st party distributor metrics",
         "details": [
           "data parameter is a JSON document"
+        ],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Inform the platform of 1st party distributor metrics"
+          },
+          {
+            "type": "paragraph",
+            "text": "data parameter is a JSON document"
+          }
         ]
       },
       "apiVersion": "8.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": true
@@ -1936,11 +2754,17 @@
       "events": [],
       "description": {
         "summary": "Inform the platform about an app's build info",
-        "details": []
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Inform the platform about an app's build info"
+          }
+        ]
       },
       "apiVersion": "8.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": true
@@ -1967,11 +2791,17 @@
       ],
       "description": {
         "summary": "Returns whether the device has a usable network connection",
-        "details": []
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns whether the device has a usable network connection"
+          }
+        ]
       },
       "apiVersion": "8.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": true
@@ -1984,6 +2814,1910 @@
     },
     {
       "module": "Network",
+      "method": "connectedInterfaceType",
+      "events": [],
+      "description": {
+        "summary": "Returns the type of the currently active (preferred) interface",
+        "details": [
+          "If not connected returns type none"
+        ],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns the type of the currently active (preferred) interface"
+          },
+          {
+            "type": "paragraph",
+            "text": "If not connected returns type none"
+          }
+        ]
+      },
+      "apiVersion": "9.0.0",
+      "deprecatedVersion": null,
+      "approved": false,
+      "support": {
+        "cpp17": true,
+        "javascript": false
+      },
+      "parameters": [],
+      "returns": {
+        "type": "enum",
+        "representation": {
+          "jsonrpc": "string",
+          "cpp17": "integer"
+        },
+        "enum": [
+          "none",
+          "ethernet",
+          "wifi"
+        ]
+      },
+      "specificErrors": []
+    },
+    {
+      "module": "Network",
+      "method": "wiFiSignalQuality",
+      "events": [],
+      "description": {
+        "summary": "Returns information about the quality of any Wi-Fi connection",
+        "details": [
+          "strength - signal RSSI in dBm",
+          "snr - signal-to-noise ratio in dB",
+          "Returns Not connected if Wi-Fi is not connected"
+        ],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns information about the quality of any Wi-Fi connection"
+          },
+          {
+            "type": "paragraph",
+            "text": "strength - signal RSSI in dBm"
+          },
+          {
+            "type": "paragraph",
+            "text": "snr - signal-to-noise ratio in dB"
+          },
+          {
+            "type": "paragraph",
+            "text": "Returns Not connected if Wi-Fi is not connected"
+          }
+        ]
+      },
+      "apiVersion": "9.0.0",
+      "deprecatedVersion": null,
+      "approved": false,
+      "support": {
+        "cpp17": true,
+        "javascript": false
+      },
+      "parameters": [],
+      "returns": {
+        "type": "object",
+        "properties": [
+          {
+            "name": "strength",
+            "type": "int"
+          },
+          {
+            "name": "snr",
+            "type": "int"
+          }
+        ]
+      },
+      "specificErrors": [
+        {
+          "name": "Not connected",
+          "code": "-50140",
+          "description": "The network interface is not connected"
+        }
+      ]
+    },
+    {
+      "module": "Presentation",
+      "method": "focused",
+      "events": [
+        {
+          "name": "onFocusedChanged"
+        }
+      ],
+      "description": {
+        "summary": "Whether the app is in focus, i.e. receiving key presses. Provided for those apps /runtimes that cannot use Wayland",
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Whether the app is in focus, i.e. receiving key presses. Provided for those apps /runtimes that cannot use Wayland"
+          }
+        ]
+      },
+      "apiVersion": "8.0.0",
+      "deprecatedVersion": null,
+      "approved": false,
+      "support": {
+        "cpp17": true,
+        "javascript": false
+      },
+      "parameters": [],
+      "returns": {
+        "type": "bool"
+      },
+      "specificErrors": []
+    },
+    {
+      "module": "SpeechSynthesis",
+      "method": "voices",
+      "events": [
+        {
+          "name": "onVoicesChanged"
+        }
+      ],
+      "description": {
+        "summary": "Returns a list of available voices",
+        "details": [
+          "name - name of the voice as a human-readable string",
+          "lang - the language of the voice in BCP 47",
+          "default - true if the voice is the default for the language",
+          "An empty list is returned if a speech synthesis engine is not available, or the engine rejected the request",
+          "A particular voice can be repeated in the list, and a language can be repeated in the list",
+          "At most one voice is the default for each language"
+        ],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns a list of available voices"
+          },
+          {
+            "type": "list",
+            "items": [
+              {
+                "text": "name - name of the voice as a human-readable string"
+              },
+              {
+                "text": "lang - the language of the voice in BCP 47"
+              },
+              {
+                "text": "default - true if the voice is the default for the language"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "An empty list is returned if a speech synthesis engine is not available, or the engine rejected the request"
+          },
+          {
+            "type": "paragraph",
+            "text": "A particular voice can be repeated in the list, and a language can be repeated in the list"
+          },
+          {
+            "type": "paragraph",
+            "text": "At most one voice is the default for each language"
+          }
+        ]
+      },
+      "apiVersion": "9.0.0",
+      "deprecatedVersion": null,
+      "approved": false,
+      "support": {
+        "cpp17": true,
+        "javascript": false
+      },
+      "parameters": [],
+      "returns": {
+        "type": "array",
+        "ordered": false,
+        "items": {
+          "type": "object",
+          "properties": [
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "lang",
+              "type": "string",
+              "description": "BCP 47",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "text": "BCP 47"
+                }
+              ]
+            },
+            {
+              "name": "default",
+              "type": "bool"
+            }
+          ]
+        }
+      },
+      "specificErrors": []
+    },
+    {
+      "module": "SpeechSynthesis",
+      "method": "speak",
+      "events": [],
+      "description": {
+        "summary": "Requests the system to speak an utterance. Returns an utteranceId if the request is accepted, otherwise an error is returned. A successful new request is processed asynchronously: any utterance that is currently being spoken is interrupted and notified by onUtteranceEvent( interrupted ), and events for the new request are raised using onUtteranceEvent",
+        "details": [
+          "text - plain text or a well-formed SSML document",
+          "lang - the language of the text in BCP 47",
+          "voice - as returned by the voices method",
+          "volume - the speaking volume, 0 (lowest) to 1 (highest) inclusive",
+          "rate - the speaking rate, 0.1 (slowest) to 10 (fastest) inclusive",
+          "pitch - the speaking pitch, 0 (lowest) to 2 (highest) inclusive",
+          "pii - true if the text contains personally identifiable information, indicating that functionality such as logging and telemetry should be restricted, false if not set",
+          "For Voice Guidance, the app SHOULD either supply the text parameter as plain text and the lang parameter, or supply text as a well-formed SSML document. If text is plain text and lang is not supplied then the default speech synthesis language is used - this is not recommended usage"
+        ],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Requests the system to speak an utterance. Returns an utteranceId if the request is accepted, otherwise an error is returned. A successful new request is processed asynchronously: any utterance that is currently being spoken is interrupted and notified by onUtteranceEvent( interrupted ), and events for the new request are raised using onUtteranceEvent"
+          },
+          {
+            "type": "list",
+            "items": [
+              {
+                "text": "text - plain text or a well-formed SSML document"
+              },
+              {
+                "text": "lang - the language of the text in BCP 47"
+              },
+              {
+                "text": "voice - as returned by the voices method"
+              },
+              {
+                "text": "volume - the speaking volume, 0 (lowest) to 1 (highest) inclusive"
+              },
+              {
+                "text": "rate - the speaking rate, 0.1 (slowest) to 10 (fastest) inclusive"
+              },
+              {
+                "text": "pitch - the speaking pitch, 0 (lowest) to 2 (highest) inclusive"
+              },
+              {
+                "text": "pii - true if the text contains personally identifiable information, indicating that functionality such as logging and telemetry should be restricted, false if not set"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "For Voice Guidance, the app SHOULD either supply the text parameter as plain text and the lang parameter, or supply text as a well-formed SSML document. If text is plain text and lang is not supplied then the default speech synthesis language is used - this is not recommended usage"
+          }
+        ]
+      },
+      "apiVersion": "9.0.0",
+      "deprecatedVersion": null,
+      "approved": false,
+      "support": {
+        "cpp17": true,
+        "javascript": false
+      },
+      "parameters": [
+        {
+          "name": "text",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "lang",
+          "type": "string",
+          "description": "BCP 47",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "BCP 47"
+            }
+          ],
+          "required": false
+        },
+        {
+          "name": "voice",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "volume",
+          "type": "double",
+          "required": false
+        },
+        {
+          "name": "rate",
+          "type": "double",
+          "required": false
+        },
+        {
+          "name": "pitch",
+          "type": "double",
+          "required": false
+        },
+        {
+          "name": "pii",
+          "type": "bool",
+          "required": false
+        }
+      ],
+      "returns": {
+        "type": "unsigned"
+      },
+      "specificErrors": [
+        {
+          "name": "App state invalid (requires: focus)",
+          "code": "-50110"
+        },
+        {
+          "name": "Speech synthesis engine error",
+          "code": "-50130",
+          "description": "No speech synthesis engine is available or the engine rejected the request"
+        }
+      ]
+    },
+    {
+      "module": "SpeechSynthesis",
+      "method": "cancel",
+      "events": [],
+      "description": {
+        "summary": "Stop the utterance. If playing, audio is stopped. If synthesizing or paused, the utterance will not be played",
+        "details": [
+          "Raises onUtteranceEvent( interrupted ) if the utterance was synthesizing, playing or paused",
+          "Returns without error in all utterance states, or if the utterance has finished"
+        ],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Stop the utterance. If playing, audio is stopped. If synthesizing or paused, the utterance will not be played"
+          },
+          {
+            "type": "paragraph",
+            "text": "Raises onUtteranceEvent( interrupted ) if the utterance was synthesizing, playing or paused"
+          },
+          {
+            "type": "paragraph",
+            "text": "Returns without error in all utterance states, or if the utterance has finished"
+          }
+        ]
+      },
+      "apiVersion": "9.0.0",
+      "deprecatedVersion": null,
+      "approved": false,
+      "support": {
+        "cpp17": true,
+        "javascript": false
+      },
+      "parameters": [
+        {
+          "name": "utteranceId",
+          "type": "unsigned",
+          "required": true
+        }
+      ],
+      "returns": {
+        "type": "null"
+      },
+      "specificErrors": [
+        {
+          "name": "Speech synthesis engine error",
+          "code": "-50130",
+          "description": "No speech synthesis engine is available or the engine rejected the request"
+        }
+      ]
+    },
+    {
+      "module": "SpeechSynthesis",
+      "method": "pause",
+      "events": [],
+      "description": {
+        "summary": "Pause the utterance. If playing, audio is stopped. If the utterance was synthesizing, playback will be prevented",
+        "details": [
+          "Raises onUtteranceEvent( paused ) if the utterance was synthesizing or playing",
+          "Returns without error in all utterance states, or if the utterance has finished"
+        ],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Pause the utterance. If playing, audio is stopped. If the utterance was synthesizing, playback will be prevented"
+          },
+          {
+            "type": "paragraph",
+            "text": "Raises onUtteranceEvent( paused ) if the utterance was synthesizing or playing"
+          },
+          {
+            "type": "paragraph",
+            "text": "Returns without error in all utterance states, or if the utterance has finished"
+          }
+        ]
+      },
+      "apiVersion": "9.0.0",
+      "deprecatedVersion": null,
+      "approved": false,
+      "support": {
+        "cpp17": true,
+        "javascript": false
+      },
+      "parameters": [
+        {
+          "name": "utteranceId",
+          "type": "unsigned",
+          "required": true
+        }
+      ],
+      "returns": {
+        "type": "null"
+      },
+      "specificErrors": [
+        {
+          "name": "Speech synthesis engine error",
+          "code": "-50130",
+          "description": "No speech synthesis engine is available or the engine rejected the request"
+        }
+      ]
+    },
+    {
+      "module": "SpeechSynthesis",
+      "method": "resume",
+      "events": [],
+      "description": {
+        "summary": "Resume an utterance. If paused, audio is resumed. If synthesizing the utterance will be played. If playing no action is taken",
+        "details": [
+          "Raises onUtteranceEvent( resumed ) if the utterance had previously been paused while playing",
+          "Returns without error in all utterance states, or if the utterance has finished"
+        ],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Resume an utterance. If paused, audio is resumed. If synthesizing the utterance will be played. If playing no action is taken"
+          },
+          {
+            "type": "paragraph",
+            "text": "Raises onUtteranceEvent( resumed ) if the utterance had previously been paused while playing"
+          },
+          {
+            "type": "paragraph",
+            "text": "Returns without error in all utterance states, or if the utterance has finished"
+          }
+        ]
+      },
+      "apiVersion": "9.0.0",
+      "deprecatedVersion": null,
+      "approved": false,
+      "support": {
+        "cpp17": true,
+        "javascript": false
+      },
+      "parameters": [
+        {
+          "name": "utteranceId",
+          "type": "unsigned",
+          "required": true
+        }
+      ],
+      "returns": {
+        "type": "null"
+      },
+      "specificErrors": [
+        {
+          "name": "App state invalid (requires: focus)",
+          "code": "-50110"
+        },
+        {
+          "name": "Speech synthesis engine error",
+          "code": "-50130",
+          "description": "No speech synthesis engine is available or the engine rejected the request"
+        }
+      ]
+    },
+    {
+      "module": "SpeechSynthesis",
+      "method": "onUtteranceEvent",
+      "events": [],
+      "description": {
+        "summary": "Notifies events related to an utterance",
+        "details": [
+          "Progress events",
+          "synthesisStarting - text to audio conversion is being started",
+          "playbackStarting - audio playback is being started",
+          "paused - utterance has been paused while playing",
+          "resumed - an utterance that had previously been paused while playing has resumed playing",
+          "completed - the utterance has completed successfully",
+          "interrupted - the utterance has been stopped due to a call to either the speak or cancel methods",
+          "Failure events",
+          "networkFailed - the system was unable to contact the voice synthesis backend",
+          "synthesisFailed - the system was unable to synthesize some or all of the utterance",
+          "playbackFailed - the system was unable to play some or all of the utterance"
+        ],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Notifies events related to an utterance"
+          },
+          {
+            "type": "paragraph",
+            "text": "Progress events"
+          },
+          {
+            "type": "list",
+            "items": [
+              {
+                "text": "synthesisStarting - text to audio conversion is being started"
+              },
+              {
+                "text": "playbackStarting - audio playback is being started"
+              },
+              {
+                "text": "paused - utterance has been paused while playing"
+              },
+              {
+                "text": "resumed - an utterance that had previously been paused while playing has resumed playing"
+              },
+              {
+                "text": "completed - the utterance has completed successfully"
+              },
+              {
+                "text": "interrupted - the utterance has been stopped due to a call to either the speak or cancel methods"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "Failure events"
+          },
+          {
+            "type": "list",
+            "items": [
+              {
+                "text": "networkFailed - the system was unable to contact the voice synthesis backend"
+              },
+              {
+                "text": "synthesisFailed - the system was unable to synthesize some or all of the utterance"
+              },
+              {
+                "text": "playbackFailed - the system was unable to play some or all of the utterance"
+              }
+            ]
+          }
+        ]
+      },
+      "apiVersion": "9.0.0",
+      "deprecatedVersion": null,
+      "approved": false,
+      "support": {
+        "cpp17": true,
+        "javascript": false
+      },
+      "parameters": [
+        {
+          "name": "utteranceId",
+          "type": "unsigned",
+          "required": true
+        },
+        {
+          "name": "event",
+          "type": "enum",
+          "representation": {
+            "jsonrpc": "string",
+            "cpp17": "integer"
+          },
+          "enum": [
+            "synthesisStarting",
+            "playbackStarting",
+            "paused",
+            "resumed",
+            "completed",
+            "interrupted",
+            "networkFailed",
+            "synthesisFailed",
+            "playbackFailed"
+          ],
+          "required": true
+        }
+      ],
+      "specificErrors": []
+    },
+    {
+      "module": "Stats",
+      "method": "memoryUsage",
+      "events": [],
+      "description": {
+        "summary": "Returns information about container memory usage, in bytes",
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns information about container memory usage, in bytes"
+          }
+        ]
+      },
+      "apiVersion": "9.0.0",
+      "deprecatedVersion": null,
+      "approved": false,
+      "support": {
+        "cpp17": true,
+        "javascript": false
+      },
+      "parameters": [],
+      "returns": {
+        "type": "object",
+        "properties": [
+          {
+            "name": "userMemoryUsed",
+            "type": "unsigned"
+          },
+          {
+            "name": "userMemoryLimit",
+            "type": "unsigned"
+          },
+          {
+            "name": "gpuMemoryUsed",
+            "type": "unsigned"
+          },
+          {
+            "name": "gpuMemoryLimit",
+            "type": "unsigned"
+          }
+        ]
+      },
+      "specificErrors": []
+    },
+    {
+      "module": "TextToSpeech",
+      "method": "speak",
+      "events": [],
+      "description": {
+        "summary": "Speak the utterance immediately. Any ongoing speech is interrupted",
+        "details": [
+          "Text argument is either plain text or a well-formed SSML document",
+          "TTS_Status, not success attribute, to be used by caller to indicate success of call",
+          "0 OK, 1 Fail, 2 not enabled, 3 invalid configuration",
+          "Raises onSpeechInterrupted if speaking is interrupted"
+        ],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Speak the utterance immediately. Any ongoing speech is interrupted"
+          },
+          {
+            "type": "paragraph",
+            "text": "Text argument is either plain text or a well-formed SSML document"
+          },
+          {
+            "type": "paragraph",
+            "text": "TTS_Status, not success attribute, to be used by caller to indicate success of call"
+          },
+          {
+            "type": "paragraph",
+            "text": "0 OK, 1 Fail, 2 not enabled, 3 invalid configuration"
+          },
+          {
+            "type": "paragraph",
+            "text": "Raises onSpeechInterrupted if speaking is interrupted"
+          }
+        ]
+      },
+      "apiVersion": "8.0.0",
+      "deprecatedVersion": "9.0.0",
+      "approved": false,
+      "support": {
+        "cpp17": true,
+        "javascript": false
+      },
+      "parameters": [
+        {
+          "name": "text",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "properties": [
+          {
+            "name": "speechid",
+            "type": "unsigned"
+          },
+          {
+            "name": "TTS_Status",
+            "type": "unsigned",
+            "description": "range 0...3",
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "range 0...3"
+              }
+            ]
+          },
+          {
+            "name": "success",
+            "type": "bool"
+          }
+        ]
+      },
+      "specificErrors": []
+    },
+    {
+      "module": "TextToSpeech",
+      "method": "pause",
+      "events": [],
+      "description": {
+        "summary": "Pauses the utterance",
+        "details": [
+          "Raises onSpeechPause if ongoing speech is paused",
+          "Does nothing if utterance is already paused"
+        ],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Pauses the utterance"
+          },
+          {
+            "type": "paragraph",
+            "text": "Raises onSpeechPause if ongoing speech is paused"
+          },
+          {
+            "type": "paragraph",
+            "text": "Does nothing if utterance is already paused"
+          }
+        ]
+      },
+      "apiVersion": "8.0.0",
+      "deprecatedVersion": "9.0.0",
+      "approved": false,
+      "support": {
+        "cpp17": true,
+        "javascript": false
+      },
+      "parameters": [
+        {
+          "name": "speechid",
+          "type": "unsigned",
+          "required": true
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "properties": [
+          {
+            "name": "TTS_Status",
+            "type": "unsigned",
+            "description": "range 0...3",
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "range 0...3"
+              }
+            ]
+          },
+          {
+            "name": "success",
+            "type": "bool"
+          }
+        ]
+      },
+      "specificErrors": []
+    },
+    {
+      "module": "TextToSpeech",
+      "method": "resume",
+      "events": [],
+      "description": {
+        "summary": "Continue the paused utterance",
+        "details": [
+          "Raises onSpeechResume if paused speech is resumed",
+          "Does nothing if the utterance is not paused"
+        ],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Continue the paused utterance"
+          },
+          {
+            "type": "paragraph",
+            "text": "Raises onSpeechResume if paused speech is resumed"
+          },
+          {
+            "type": "paragraph",
+            "text": "Does nothing if the utterance is not paused"
+          }
+        ]
+      },
+      "apiVersion": "8.0.0",
+      "deprecatedVersion": "9.0.0",
+      "approved": false,
+      "support": {
+        "cpp17": true,
+        "javascript": false
+      },
+      "parameters": [
+        {
+          "name": "speechid",
+          "type": "unsigned",
+          "required": true
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "properties": [
+          {
+            "name": "TTS_Status",
+            "type": "unsigned",
+            "description": "range 0...3",
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "range 0...3"
+              }
+            ]
+          },
+          {
+            "name": "success",
+            "type": "bool"
+          }
+        ]
+      },
+      "specificErrors": []
+    },
+    {
+      "module": "TextToSpeech",
+      "method": "cancel",
+      "events": [],
+      "description": {
+        "summary": "Stop speaking if utterance is currently being spoken",
+        "details": [
+          "Raises onSpeechInterrupted if speaking was interrupted"
+        ],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Stop speaking if utterance is currently being spoken"
+          },
+          {
+            "type": "paragraph",
+            "text": "Raises onSpeechInterrupted if speaking was interrupted"
+          }
+        ]
+      },
+      "apiVersion": "8.0.0",
+      "deprecatedVersion": "9.0.0",
+      "approved": false,
+      "support": {
+        "cpp17": true,
+        "javascript": false
+      },
+      "parameters": [
+        {
+          "name": "speechid",
+          "type": "unsigned",
+          "required": true
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "properties": [
+          {
+            "name": "TTS_Status",
+            "type": "unsigned",
+            "description": "range 0...3",
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "range 0...3"
+              }
+            ]
+          },
+          {
+            "name": "success",
+            "type": "bool"
+          }
+        ]
+      },
+      "specificErrors": []
+    },
+    {
+      "module": "TextToSpeech",
+      "method": "getSpeechState",
+      "events": [],
+      "description": {
+        "summary": "Returns the state of the utterance",
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns the state of the utterance"
+          }
+        ]
+      },
+      "apiVersion": "8.0.0",
+      "deprecatedVersion": "9.0.0",
+      "approved": false,
+      "support": {
+        "cpp17": true,
+        "javascript": false
+      },
+      "parameters": [
+        {
+          "name": "speechid",
+          "type": "unsigned",
+          "required": true
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "properties": [
+          {
+            "name": "speechstate",
+            "type": "enum",
+            "representation": {
+              "jsonrpc": "string",
+              "cpp17": "integer"
+            },
+            "enum": [
+              "SPEECH_PENDING",
+              "SPEECH_IN_PROGRESS",
+              "SPEECH_PAUSED",
+              "SPEECH_NOT_FOUND"
+            ]
+          },
+          {
+            "name": "TTS_Status",
+            "type": "unsigned",
+            "description": "range 0...3",
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "range 0...3"
+              }
+            ]
+          },
+          {
+            "name": "success",
+            "type": "bool"
+          }
+        ]
+      },
+      "specificErrors": []
+    },
+    {
+      "module": "TextToSpeech",
+      "method": "onWillSpeak",
+      "events": [],
+      "description": {
+        "summary": "Text to speech conversion is about to start",
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Text to speech conversion is about to start"
+          }
+        ]
+      },
+      "apiVersion": "8.0.0",
+      "deprecatedVersion": "9.0.0",
+      "approved": false,
+      "support": {
+        "cpp17": true,
+        "javascript": false
+      },
+      "parameters": [
+        {
+          "name": "speechid",
+          "type": "unsigned",
+          "required": true
+        }
+      ],
+      "specificErrors": []
+    },
+    {
+      "module": "TextToSpeech",
+      "method": "onSpeechStart",
+      "events": [],
+      "description": {
+        "summary": "Utterance is about to be spoken",
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Utterance is about to be spoken"
+          }
+        ]
+      },
+      "apiVersion": "8.0.0",
+      "deprecatedVersion": "9.0.0",
+      "approved": false,
+      "support": {
+        "cpp17": true,
+        "javascript": false
+      },
+      "parameters": [
+        {
+          "name": "speechid",
+          "type": "unsigned",
+          "required": true
+        }
+      ],
+      "specificErrors": []
+    },
+    {
+      "module": "TextToSpeech",
+      "method": "onSpeechPause",
+      "events": [],
+      "description": {
+        "summary": "Ongoing speech was paused",
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Ongoing speech was paused"
+          }
+        ]
+      },
+      "apiVersion": "8.0.0",
+      "deprecatedVersion": "9.0.0",
+      "approved": false,
+      "support": {
+        "cpp17": true,
+        "javascript": false
+      },
+      "parameters": [
+        {
+          "name": "speechid",
+          "type": "unsigned",
+          "required": true
+        }
+      ],
+      "specificErrors": []
+    },
+    {
+      "module": "TextToSpeech",
+      "method": "onSpeechResume",
+      "events": [],
+      "description": {
+        "summary": "Paused speech was resumed",
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Paused speech was resumed"
+          }
+        ]
+      },
+      "apiVersion": "8.0.0",
+      "deprecatedVersion": "9.0.0",
+      "approved": false,
+      "support": {
+        "cpp17": true,
+        "javascript": false
+      },
+      "parameters": [
+        {
+          "name": "speechid",
+          "type": "unsigned",
+          "required": true
+        }
+      ],
+      "specificErrors": []
+    },
+    {
+      "module": "TextToSpeech",
+      "method": "onSpeechComplete",
+      "events": [],
+      "description": {
+        "summary": "Speech completed successfully",
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Speech completed successfully"
+          }
+        ]
+      },
+      "apiVersion": "8.0.0",
+      "deprecatedVersion": "9.0.0",
+      "approved": false,
+      "support": {
+        "cpp17": true,
+        "javascript": false
+      },
+      "parameters": [
+        {
+          "name": "speechid",
+          "type": "unsigned",
+          "required": true
+        }
+      ],
+      "specificErrors": []
+    },
+    {
+      "module": "TextToSpeech",
+      "method": "onSpeechInterrupted",
+      "events": [],
+      "description": {
+        "summary": "Speech was stopped, due to another call to speak or cancel",
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Speech was stopped, due to another call to speak or cancel"
+          }
+        ]
+      },
+      "apiVersion": "8.0.0",
+      "deprecatedVersion": "9.0.0",
+      "approved": false,
+      "support": {
+        "cpp17": true,
+        "javascript": false
+      },
+      "parameters": [
+        {
+          "name": "speechid",
+          "type": "unsigned",
+          "required": true
+        }
+      ],
+      "specificErrors": []
+    },
+    {
+      "module": "TextToSpeech",
+      "method": "onNetworkError",
+      "events": [],
+      "description": {
+        "summary": "Utterance failed due to network",
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Utterance failed due to network"
+          }
+        ]
+      },
+      "apiVersion": "8.0.0",
+      "deprecatedVersion": "9.0.0",
+      "approved": false,
+      "support": {
+        "cpp17": true,
+        "javascript": false
+      },
+      "parameters": [
+        {
+          "name": "speechid",
+          "type": "unsigned",
+          "required": true
+        }
+      ],
+      "specificErrors": []
+    },
+    {
+      "module": "TextToSpeech",
+      "method": "onPlaybackError",
+      "events": [],
+      "description": {
+        "summary": "Utterance failed during playback",
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Utterance failed during playback"
+          }
+        ]
+      },
+      "apiVersion": "8.0.0",
+      "deprecatedVersion": "9.0.0",
+      "approved": false,
+      "support": {
+        "cpp17": true,
+        "javascript": false
+      },
+      "parameters": [
+        {
+          "name": "speechid",
+          "type": "unsigned",
+          "required": true
+        }
+      ],
+      "specificErrors": []
+    },
+    {
+      "module": "TextToSpeech",
+      "method": "listVoices",
+      "events": [],
+      "description": {
+        "summary": "Returns the list of available voices as human-readable strings, e.g. \"ava\", \"amelie\", \"angelica\"",
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns the list of available voices as human-readable strings, e.g. \"ava\", \"amelie\", \"angelica\""
+          }
+        ]
+      },
+      "apiVersion": "8.0.0",
+      "deprecatedVersion": "9.0.0",
+      "approved": false,
+      "support": {
+        "cpp17": true,
+        "javascript": false
+      },
+      "parameters": [
+        {
+          "name": "language",
+          "type": "string",
+          "description": "BCP 47",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "BCP 47"
+            }
+          ],
+          "required": true
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "properties": [
+          {
+            "name": "TTS_Status",
+            "type": "unsigned",
+            "description": "range 0...3",
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "range 0...3"
+              }
+            ]
+          },
+          {
+            "name": "voices",
+            "type": "array",
+            "ordered": true,
+            "items": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "specificErrors": []
+    },
+    {
+      "module": "VideoOutput",
+      "method": "resolution",
+      "events": [
+        {
+          "name": "onResolutionChanged"
+        }
+      ],
+      "description": {
+        "summary": "Returns the width and height of the video signal on the video output, in pixels. Typically used by a streaming app to determine the highest resolution of video to select",
+        "details": [
+          "OTT/STB device: returns the video resolution over HDMI",
+          "TV device: returns the resolution of the panel"
+        ],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns the width and height of the video signal on the video output, in pixels. Typically used by a streaming app to determine the highest resolution of video to select"
+          },
+          {
+            "type": "paragraph",
+            "text": "OTT/STB device: returns the video resolution over HDMI"
+          },
+          {
+            "type": "paragraph",
+            "text": "TV device: returns the resolution of the panel"
+          }
+        ]
+      },
+      "apiVersion": "9.0.0",
+      "deprecatedVersion": null,
+      "approved": false,
+      "support": {
+        "cpp17": true,
+        "javascript": true
+      },
+      "parameters": [],
+      "returns": {
+        "type": "object",
+        "properties": [
+          {
+            "name": "width",
+            "type": "unsigned"
+          },
+          {
+            "name": "height",
+            "type": "unsigned"
+          }
+        ],
+        "oneOf": [
+          "720, 480",
+          "720, 576",
+          "1280, 720",
+          "1920, 1080",
+          "3840, 2160"
+        ]
+      },
+      "specificErrors": []
+    },
+    {
+      "module": "VideoOutput",
+      "method": "hdcp",
+      "events": [
+        {
+          "name": "onHdcpChanged"
+        }
+      ],
+      "description": {
+        "summary": "Returns the current state of output protection on the video output",
+        "details": [
+          "OTT/STB device: returns the negotiated HDCP version on the video output, or none if an encrypted connection has not been made between the OTT/STB device and any attached TV",
+          "TV device: returns direct"
+        ],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns the current state of output protection on the video output"
+          },
+          {
+            "type": "paragraph",
+            "text": "OTT/STB device: returns the negotiated HDCP version on the video output, or none if an encrypted connection has not been made between the OTT/STB device and any attached TV"
+          },
+          {
+            "type": "paragraph",
+            "text": "TV device: returns direct"
+          }
+        ]
+      },
+      "apiVersion": "9.0.0",
+      "deprecatedVersion": null,
+      "approved": false,
+      "support": {
+        "cpp17": true,
+        "javascript": true
+      },
+      "parameters": [],
+      "returns": {
+        "type": "enum",
+        "representation": {
+          "jsonrpc": "string",
+          "cpp17": "integer"
+        },
+        "enum": [
+          "hdcp1.4",
+          "hdcp2.2",
+          "none",
+          "direct"
+        ]
+      },
+      "specificErrors": []
+    },
+    {
+      "module": "VideoOutput",
+      "method": "cecState",
+      "events": [
+        {
+          "name": "onCecStateChanged"
+        }
+      ],
+      "description": {
+        "summary": "Returns whether the output of the OTT/STB device is actively being displayed on the TV",
+        "details": [
+          "OTT/STB device: returns the current state of the HDMI CEC connection",
+          "active - the TV is on and the OTT/STB device is the active source",
+          "inactive - the TV is off or the OTT/STB device is not the active source",
+          "unsupported - CEC is not enabled on the TV",
+          "TV device: returns Wrong device class error"
+        ],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns whether the output of the OTT/STB device is actively being displayed on the TV"
+          },
+          {
+            "type": "paragraph",
+            "text": "OTT/STB device: returns the current state of the HDMI CEC connection"
+          },
+          {
+            "type": "list",
+            "items": [
+              {
+                "text": "active - the TV is on and the OTT/STB device is the active source"
+              },
+              {
+                "text": "inactive - the TV is off or the OTT/STB device is not the active source"
+              },
+              {
+                "text": "unsupported - CEC is not enabled on the TV"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "TV device: returns Wrong device class error"
+          }
+        ]
+      },
+      "apiVersion": "9.0.0",
+      "deprecatedVersion": null,
+      "approved": false,
+      "support": {
+        "cpp17": true,
+        "javascript": false
+      },
+      "parameters": [],
+      "returns": {
+        "type": "enum",
+        "representation": {
+          "jsonrpc": "string",
+          "cpp17": "integer"
+        },
+        "enum": [
+          "active",
+          "inactive",
+          "unsupported"
+        ]
+      },
+      "specificErrors": [
+        {
+          "name": "Wrong device class",
+          "code": "-50120",
+          "description": "The method is not appropriate for this class of device"
+        }
+      ]
+    },
+    {
+      "module": "VideoOutput",
+      "method": "refreshRate",
+      "events": [
+        {
+          "name": "onRefreshRateChanged"
+        }
+      ],
+      "description": {
+        "summary": "Returns the refresh rate of the video signal on the video output, in Hz",
+        "details": [
+          "OTT/STB device: returns the refresh rate, or 0 if no TV is attached",
+          "TV device: returns the compositor refresh rate currently used to output content to the integrated display"
+        ],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns the refresh rate of the video signal on the video output, in Hz"
+          },
+          {
+            "type": "paragraph",
+            "text": "OTT/STB device: returns the refresh rate, or 0 if no TV is attached"
+          },
+          {
+            "type": "paragraph",
+            "text": "TV device: returns the compositor refresh rate currently used to output content to the integrated display"
+          }
+        ]
+      },
+      "apiVersion": "9.0.0",
+      "deprecatedVersion": null,
+      "approved": false,
+      "support": {
+        "cpp17": true,
+        "javascript": false
+      },
+      "parameters": [],
+      "returns": {
+        "type": "enum",
+        "representation": {
+          "jsonrpc": "string",
+          "cpp17": "integer"
+        },
+        "enum": [
+          "0",
+          "23.976",
+          "24",
+          "25",
+          "29.97",
+          "30",
+          "50",
+          "59.94",
+          "60"
+        ]
+      },
+      "specificErrors": []
+    },
+    {
+      "module": "VideoOutput",
+      "method": "colorDepth",
+      "events": [],
+      "description": {
+        "summary": "Returns the video color depth being used on the video output, in bits",
+        "details": [
+          "OTT/STB device: in addition, returns 0 when a display is not connected over HDMI",
+          "TV device: does not return 0"
+        ],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns the video color depth being used on the video output, in bits"
+          },
+          {
+            "type": "paragraph",
+            "text": "OTT/STB device: in addition, returns 0 when a display is not connected over HDMI"
+          },
+          {
+            "type": "paragraph",
+            "text": "TV device: does not return 0"
+          }
+        ]
+      },
+      "apiVersion": "9.0.0",
+      "deprecatedVersion": null,
+      "approved": false,
+      "support": {
+        "cpp17": true,
+        "javascript": false
+      },
+      "parameters": [],
+      "returns": {
+        "type": "enum",
+        "representation": {
+          "jsonrpc": "string",
+          "cpp17": "integer"
+        },
+        "enum": [
+          "0",
+          "8",
+          "10",
+          "12"
+        ]
+      },
+      "specificErrors": []
+    },
+    {
+      "module": "VideoOutput",
+      "method": "colorFormat",
+      "events": [],
+      "description": {
+        "summary": "Returns the current color format of the video signal on the active video output port or integrated display",
+        "details": [
+          "OTT/STB device: in addition, returns none wh en a display is not connected over HDMI",
+          "TV device: does not return none"
+        ],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns the current color format of the video signal on the active video output port or integrated display"
+          },
+          {
+            "type": "paragraph",
+            "text": "OTT/STB device: in addition, returns none wh en a display is not connected over HDMI"
+          },
+          {
+            "type": "paragraph",
+            "text": "TV device: does not return none"
+          }
+        ]
+      },
+      "apiVersion": "9.0.0",
+      "deprecatedVersion": null,
+      "approved": false,
+      "support": {
+        "cpp17": true,
+        "javascript": false
+      },
+      "parameters": [],
+      "returns": {
+        "type": "enum",
+        "representation": {
+          "jsonrpc": "string",
+          "cpp17": "integer"
+        },
+        "enum": [
+          "ycbcr420",
+          "ycbcr422",
+          "ycbcr444",
+          "rgb444",
+          "none"
+        ]
+      },
+      "specificErrors": []
+    },
+    {
+      "module": "VideoOutput",
+      "method": "colorimetry",
+      "events": [],
+      "description": {
+        "summary": "Returns the current colorimetry value of the video signal on the active video output port or integrated display",
+        "details": [
+          "OTT/STB device: in addition, returns none wh en a display is not connected over HDMI",
+          "TV device: does not return none"
+        ],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns the current colorimetry value of the video signal on the active video output port or integrated display"
+          },
+          {
+            "type": "paragraph",
+            "text": "OTT/STB device: in addition, returns none wh en a display is not connected over HDMI"
+          },
+          {
+            "type": "paragraph",
+            "text": "TV device: does not return none"
+          }
+        ]
+      },
+      "apiVersion": "9.0.0",
+      "deprecatedVersion": null,
+      "approved": false,
+      "support": {
+        "cpp17": true,
+        "javascript": false
+      },
+      "parameters": [],
+      "returns": {
+        "type": "enum",
+        "representation": {
+          "jsonrpc": "string",
+          "cpp17": "integer"
+        },
+        "enum": [
+          "bt2020rgb",
+          "bt2020ycc",
+          "bt709",
+          "oprgb",
+          "none"
+        ]
+      },
+      "specificErrors": []
+    },
+    {
+      "module": "VideoOutput",
+      "method": "dynamicRange",
+      "events": [],
+      "description": {
+        "summary": "Returns the current dynamic range format of the video signal on the video output",
+        "details": [
+          "OTT/STB device: in addition, returns none wh en a display is not connected over HDMI",
+          "TV device: does not return none"
+        ],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns the current dynamic range format of the video signal on the video output"
+          },
+          {
+            "type": "paragraph",
+            "text": "OTT/STB device: in addition, returns none wh en a display is not connected over HDMI"
+          },
+          {
+            "type": "paragraph",
+            "text": "TV device: does not return none"
+          }
+        ]
+      },
+      "apiVersion": "9.0.0",
+      "deprecatedVersion": null,
+      "approved": false,
+      "support": {
+        "cpp17": true,
+        "javascript": false
+      },
+      "parameters": [],
+      "returns": {
+        "type": "enum",
+        "representation": {
+          "jsonrpc": "string",
+          "cpp17": "integer"
+        },
+        "enum": [
+          "hdr10",
+          "hdr10plus",
+          "dolbyVision",
+          "hlg",
+          "sdr",
+          "none"
+        ]
+      },
+      "specificErrors": []
+    },
+    {
+      "module": "VideoOutput",
+      "method": "quantizationRange",
+      "events": [],
+      "description": {
+        "summary": "Returns the quantization range used on the video output",
+        "details": [
+          "OTT/STB device: in addition, returns none wh en a display is not connected over HDMI",
+          "TV device: does not return none"
+        ],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns the quantization range used on the video output"
+          },
+          {
+            "type": "paragraph",
+            "text": "OTT/STB device: in addition, returns none wh en a display is not connected over HDMI"
+          },
+          {
+            "type": "paragraph",
+            "text": "TV device: does not return none"
+          }
+        ]
+      },
+      "apiVersion": "9.0.0",
+      "deprecatedVersion": null,
+      "approved": false,
+      "support": {
+        "cpp17": true,
+        "javascript": false
+      },
+      "parameters": [],
+      "returns": {
+        "type": "enum",
+        "representation": {
+          "jsonrpc": "string",
+          "cpp17": "integer"
+        },
+        "enum": [
+          "limited",
+          "full",
+          "none"
+        ]
+      },
+      "specificErrors": []
+    },
+    {
+      "module": "VideoOutput",
+      "method": "followSourceFrameRate",
+      "events": [],
+      "description": {
+        "summary": "Returns the user preference of whether dynamically changing the refresh rate of the video signal on the HDMI output is allowed",
+        "details": [
+          "disabled - HDMI output refresh rate is set to some fixed value",
+          "manual - HDMI output refresh rate can be set by an application",
+          "auto - HDMI output refresh rate automatically follows the frame rate of currently playing video"
+        ],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns the user preference of whether dynamically changing the refresh rate of the video signal on the HDMI output is allowed"
+          },
+          {
+            "type": "list",
+            "items": [
+              {
+                "text": "disabled - HDMI output refresh rate is set to some fixed value"
+              },
+              {
+                "text": "manual - HDMI output refresh rate can be set by an application"
+              },
+              {
+                "text": "auto - HDMI output refresh rate automatically follows the frame rate of currently playing video"
+              }
+            ]
+          }
+        ]
+      },
+      "apiVersion": "9.0.0",
+      "deprecatedVersion": null,
+      "approved": false,
+      "support": {
+        "cpp17": true,
+        "javascript": false
+      },
+      "parameters": [],
+      "returns": {
+        "type": "enum",
+        "representation": {
+          "jsonrpc": "string",
+          "cpp17": "integer"
+        },
+        "enum": [
+          "disabled",
+          "manual",
+          "auto"
+        ]
+      },
+      "specificErrors": []
+    },
+    {
+      "module": "Window",
+      "method": "addKeyIntercepts",
+      "events": [],
+      "description": {
+        "summary": "Adds the supplied list of keys to the set of keys that are received by this app when it is in the Active lifecycle state but not in focus. The key is represented by the JS event.key attribute defined in the Firebolt Key Codes Specification",
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Adds the supplied list of keys to the set of keys that are received by this app when it is in the Active lifecycle state but not in focus. The key is represented by the JS event.key attribute defined in the Firebolt Key Codes Specification"
+          }
+        ]
+      },
+      "apiVersion": "9.0.0",
+      "deprecatedVersion": null,
+      "approved": false,
+      "support": {
+        "cpp17": false,
+        "javascript": true
+      },
+      "parameters": [
+        {
+          "name": "keys",
+          "type": "array",
+          "ordered": false,
+          "items": {
+            "type": "string"
+          },
+          "required": true
+        }
+      ],
+      "returns": {
+        "type": "null"
+      },
+      "specificErrors": []
+    },
+    {
+      "module": "Window",
+      "method": "removeKeyIntercepts",
+      "events": [],
+      "description": {
+        "summary": "Removes the supplied list of keys from the set of keys that are received by this app when it is in the Active lifecycle state but not in focus. The key is represented by the JS event.key attribute defined in the Firebolt Key Codes Specification",
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Removes the supplied list of keys from the set of keys that are received by this app when it is in the Active lifecycle state but not in focus. The key is represented by the JS event.key attribute defined in the Firebolt Key Codes Specification"
+          }
+        ]
+      },
+      "apiVersion": "9.0.0",
+      "deprecatedVersion": null,
+      "approved": false,
+      "support": {
+        "cpp17": false,
+        "javascript": true
+      },
+      "parameters": [
+        {
+          "name": "keys",
+          "type": "array",
+          "ordered": false,
+          "items": {
+            "type": "string"
+          },
+          "required": true
+        }
+      ],
+      "returns": {
+        "type": "null"
+      },
+      "specificErrors": []
+    },
+    {
+      "module": "NRDP",
+      "method": "esn",
+      "events": [],
+      "description": {
+        "summary": "Returns the Netflix Electronic Serial Number provisioned on the device",
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns the Netflix Electronic Serial Number provisioned on the device"
+          }
+        ]
+      },
+      "apiVersion": "9.0.0",
+      "deprecatedVersion": null,
+      "approved": false,
+      "support": {
+        "cpp17": true,
+        "javascript": false
+      },
+      "parameters": [],
+      "returns": {
+        "type": "string"
+      },
+      "specificErrors": []
+    },
+    {
+      "module": "NRDP",
       "method": "interfaces",
       "events": [],
       "description": {
@@ -1993,6 +4727,28 @@
           "protocol - physical layer protocol supported by the interface, set to unknown by default",
           "connected - the link link layer status",
           "preferred - true if the interface is used for network traffic"
+        ],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns information about all physical network interfaces of the device"
+          },
+          {
+            "type": "paragraph",
+            "text": "name - e.g. wlan0"
+          },
+          {
+            "type": "paragraph",
+            "text": "protocol - physical layer protocol supported by the interface, set to unknown by default"
+          },
+          {
+            "type": "paragraph",
+            "text": "connected - the link link layer status"
+          },
+          {
+            "type": "paragraph",
+            "text": "preferred - true if the interface is used for network traffic"
+          }
         ]
       },
       "apiVersion": "9.0.0",
@@ -2021,7 +4777,7 @@
                 "cpp17": "integer"
               },
               "enum": [
-                "wired",
+                "ethernet",
                 "wifi"
               ]
             },
@@ -2059,16 +4815,24 @@
       "specificErrors": []
     },
     {
-      "module": "Network",
-      "method": "interfaceStatus",
-      "events": [
-        {
-          "name": "onInterfaceStatusChanged"
-        }
-      ],
+      "module": "NRDP",
+      "method": "onInterfaceStatusChanged",
+      "events": [],
       "description": {
-        "summary": "Returns basic information about a network interface",
-        "details": []
+        "summary": "Notifies change of a named physical network interfaces of the device",
+        "details": [
+          "All attributes of the interfaces are provided, regardless of whether each has changed"
+        ],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Notifies change of a named physical network interfaces of the device"
+          },
+          {
+            "type": "paragraph",
+            "text": "All attributes of the interfaces are provided, regardless of whether each has changed"
+          }
+        ]
       },
       "apiVersion": "9.0.0",
       "deprecatedVersion": null,
@@ -2079,50 +4843,41 @@
       },
       "parameters": [
         {
-          "name": "interfaceName",
+          "name": "name",
           "type": "string",
+          "required": true
+        },
+        {
+          "name": "enabled",
+          "type": "bool",
+          "required": true
+        },
+        {
+          "name": "connected",
+          "type": "bool",
+          "required": true
+        },
+        {
+          "name": "preferred",
+          "type": "bool",
           "required": true
         }
       ],
-      "returns": {
-        "type": "object",
-        "properties": [
-          {
-            "name": "name",
-            "type": "string"
-          },
-          {
-            "name": "enabled",
-            "type": "bool"
-          },
-          {
-            "name": "connected",
-            "type": "bool"
-          },
-          {
-            "name": "preferred",
-            "type": "bool"
-          }
-        ]
-      },
-      "specificErrors": [
-        {
-          "name": "Not found",
-          "code": "-xxxxx"
-        }
-      ]
+      "specificErrors": []
     },
     {
-      "module": "Network",
+      "module": "NRDP",
       "method": "interfaceConfig",
-      "events": [
-        {
-          "name": "onInterfaceConfigChanged"
-        }
-      ],
+      "events": [],
       "description": {
         "summary": "Returns the IP configuration of an interface",
-        "details": []
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns the IP configuration of an interface"
+          }
+        ]
       },
       "apiVersion": "9.0.0",
       "deprecatedVersion": null,
@@ -2178,12 +4933,86 @@
       "specificErrors": [
         {
           "name": "Not found",
-          "code": "-xxxxx"
+          "code": "-50150",
+          "description": "The resource named in an argument does not exist"
         }
       ]
     },
     {
-      "module": "Network",
+      "module": "NRDP",
+      "method": "onInterfaceConfigChanged",
+      "events": [],
+      "description": {
+        "summary": "Notifies change of the IP configuration of an interface",
+        "details": [
+          "All attributes of the interfaces are provided, regardless of whether each has changed"
+        ],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Notifies change of the IP configuration of an interface"
+          },
+          {
+            "type": "paragraph",
+            "text": "All attributes of the interfaces are provided, regardless of whether each has changed"
+          }
+        ]
+      },
+      "apiVersion": "9.0.0",
+      "deprecatedVersion": null,
+      "approved": false,
+      "support": {
+        "cpp17": true,
+        "javascript": false
+      },
+      "parameters": [
+        {
+          "type": "array",
+          "ordered": false,
+          "items": {
+            "type": "object",
+            "properties": [
+              {
+                "name": "interfaceName",
+                "type": "string"
+              },
+              {
+                "name": "ipv4Address",
+                "type": "string"
+              },
+              {
+                "name": "ipv4DNSAddresses",
+                "type": "array",
+                "ordered": true,
+                "items": {
+                  "type": "string"
+                }
+              },
+              {
+                "name": "ipv6Addresses",
+                "type": "array",
+                "ordered": true,
+                "items": {
+                  "type": "string"
+                }
+              },
+              {
+                "name": "ipv6DNSAddresses",
+                "type": "array",
+                "ordered": true,
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          "required": true
+        }
+      ],
+      "specificErrors": []
+    },
+    {
+      "module": "NRDP",
       "method": "interfaceStatistics",
       "events": [],
       "description": {
@@ -2197,6 +5026,44 @@
           "wirelessTxBitrate - Tx rate in Mbps",
           "wirelessRxBitrate - Rx rate in Mbps",
           "wirelessInactiveTime - time in milliseconds since last activity"
+        ],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns statistics for a network interface"
+          },
+          {
+            "type": "paragraph",
+            "text": "interfaceStats - present when an interface is connected. Attributes are set to null if not available"
+          },
+          {
+            "type": "paragraph",
+            "text": "wirelessStats - present when an interface of type wifi is connected. Attributes are set to null if not available"
+          },
+          {
+            "type": "paragraph",
+            "text": "wirelessFrequency - MHz"
+          },
+          {
+            "type": "paragraph",
+            "text": "wirelessSignal - dBm, -96 (weakest) to 0 (strongest) inclusive"
+          },
+          {
+            "type": "paragraph",
+            "text": "wirelessQuality - current SNR in dB, 0 to 96 inclusive"
+          },
+          {
+            "type": "paragraph",
+            "text": "wirelessTxBitrate - Tx rate in Mbps"
+          },
+          {
+            "type": "paragraph",
+            "text": "wirelessRxBitrate - Rx rate in Mbps"
+          },
+          {
+            "type": "paragraph",
+            "text": "wirelessInactiveTime - time in milliseconds since last activity"
+          }
         ]
       },
       "apiVersion": "9.0.0",
@@ -2222,51 +5089,63 @@
             "properties": [
               {
                 "name": "txPackets",
-                "type": "unsigned | null"
+                "nullable": true,
+                "type": "unsigned"
               },
               {
                 "name": "txError",
-                "type": "unsigned | null"
+                "nullable": true,
+                "type": "unsigned"
               },
               {
                 "name": "txDropped",
-                "type": "unsigned | null"
+                "nullable": true,
+                "type": "unsigned"
               },
               {
                 "name": "txFifoErrors",
-                "type": "unsigned | null"
+                "nullable": true,
+                "type": "unsigned"
               },
               {
                 "name": "txCarrierErrors",
-                "type": "unsigned | null"
+                "nullable": true,
+                "type": "unsigned"
               },
               {
                 "name": "rxPackets",
-                "type": "unsigned | null"
+                "nullable": true,
+                "type": "unsigned"
               },
               {
                 "name": "rxError",
-                "type": "unsigned | null"
+                "nullable": true,
+                "type": "unsigned"
               },
               {
                 "name": "rxDropped",
-                "type": "unsigned | null"
+                "nullable": true,
+                "type": "unsigned"
               },
               {
                 "name": "rxFifoErrors",
-                "type": "unsigned | null"
+                "nullable": true,
+                "type": "unsigned"
               },
               {
                 "name": "rxFrameErrors",
-                "type": "unsigned | null"
+                "nullable": true,
+                "type": "unsigned"
               },
               {
                 "name": "linkTxBitRate",
-                "type": "unsigned | null"
+                "nullable": true,
+                "type": "unsigned"
               },
               {
                 "name": "linkRxBitRate",
-                "type": "unsigned | null"
+                "nullable": true,
+                "type": "unsigned"
               }
             ],
             "required": false
@@ -2277,59 +5156,73 @@
             "properties": [
               {
                 "name": "wirelessFrequency",
-                "type": "unsigned | null"
+                "nullable": true,
+                "type": "unsigned"
               },
               {
                 "name": "wirelessQuality",
-                "type": "unsigned | null"
+                "nullable": true,
+                "type": "unsigned"
               },
               {
                 "name": "wirelessSignal",
-                "type": "int | null"
+                "nullable": true,
+                "type": "int"
               },
               {
                 "name": "wirelessTxBitrate",
-                "type": "unsigned | null"
+                "nullable": true,
+                "type": "unsigned"
               },
               {
                 "name": "wirelessRxBitrate",
-                "type": "unsigned | null"
+                "nullable": true,
+                "type": "unsigned"
               },
               {
                 "name": "wirelessInactiveTime",
-                "type": "unsigned | null"
+                "nullable": true,
+                "type": "unsigned"
               },
               {
                 "name": "wirelessRxBytes",
-                "type": "unsigned | null"
+                "nullable": true,
+                "type": "unsigned"
               },
               {
                 "name": "wirelessRxPackets",
-                "type": "unsigned | null"
+                "nullable": true,
+                "type": "unsigned"
               },
               {
                 "name": "wirelessRxDropped",
-                "type": "unsigned | null"
+                "nullable": true,
+                "type": "unsigned"
               },
               {
                 "name": "wirelessTxBytes",
-                "type": "unsigned | null"
+                "nullable": true,
+                "type": "unsigned"
               },
               {
                 "name": "wirelessTxPackets",
-                "type": "unsigned | null"
+                "nullable": true,
+                "type": "unsigned"
               },
               {
                 "name": "wirelessTxRetries",
-                "type": "unsigned | null"
+                "nullable": true,
+                "type": "unsigned"
               },
               {
                 "name": "wirelessTxFailed",
-                "type": "unsigned | null"
+                "nullable": true,
+                "type": "unsigned"
               },
               {
                 "name": "wirelessExpectedThroughput",
-                "type": "unsigned | null"
+                "nullable": true,
+                "type": "unsigned"
               }
             ],
             "required": false
@@ -2339,24 +5232,44 @@
       "specificErrors": [
         {
           "name": "Not found",
-          "code": "-xxxxx"
+          "code": "-50150",
+          "description": "The resource named in an argument does not exist"
         }
       ]
     },
     {
-      "module": "Network",
+      "module": "NRDP",
       "method": "interfaceDetails",
-      "events": [
-        {
-          "name": "onInterfaceDetailsChanged"
-        }
-      ],
+      "events": [],
       "description": {
         "summary": "Returns detailed information of a network interface",
         "details": [
-          "Used to convey information which may be sensitive e.g perso nally identifiable information",
+          "Used to convey information which may be sensitive e.g personally identifiable information",
           "ssid - the SSID of the access point, provided for wifi interface type if connected",
-          "bssid - the BSSID of the access point, provided for wifi interface type if connected"
+          "bssid - the BSSID of the access point, provided for wifi interface type if connected",
+          "Behavior when a wired interface is passed as the parameter is implementation defined"
+        ],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns detailed information of a network interface"
+          },
+          {
+            "type": "paragraph",
+            "text": "Used to convey information which may be sensitive e.g personally identifiable information"
+          },
+          {
+            "type": "paragraph",
+            "text": "ssid - the SSID of the access point, provided for wifi interface type if connected"
+          },
+          {
+            "type": "paragraph",
+            "text": "bssid - the BSSID of the access point, provided for wifi interface type if connected"
+          },
+          {
+            "type": "paragraph",
+            "text": "Behavior when a wired interface is passed as the parameter is implementation defined"
+          }
         ]
       },
       "apiVersion": "9.0.0",
@@ -2395,1222 +5308,81 @@
       "specificErrors": [
         {
           "name": "Not found",
-          "code": "-xxxxx"
+          "code": "-50150",
+          "description": "The resource named in an argument does not exist"
         }
       ]
     },
     {
-      "module": "Presentation",
-      "method": "focused",
-      "events": [
-        {
-          "name": "onFocusedChanged"
-        }
-      ],
+      "module": "NRDP",
+      "method": "onInterfaceDetailsChanged",
+      "events": [],
       "description": {
-        "summary": "Whether the app is in focus, i.e. receiving key presses. Provided for those apps/runtimes that cannot use Wayland",
-        "details": []
-      },
-      "apiVersion": "8.0.0",
-      "deprecatedVersion": null,
-      "approved": true,
-      "support": {
-        "cpp17": true,
-        "javascript": false
-      },
-      "parameters": [],
-      "returns": {
-        "type": "bool"
-      },
-      "specificErrors": []
-    },
-    {
-      "module": "SpeechSynthesis",
-      "method": "voices",
-      "events": [
-        {
-          "name": "onVoicesChanged"
-        }
-      ],
-      "description": {
-        "summary": "Returns a list of available voices",
+        "summary": "Notifies changed of the detailed information of a network interface",
         "details": [
-          "name - name of the voice as a human-readable string",
-          "lang - the language of the voice in BCP 47",
-          "default - true if the voice is the default for the language",
-          "An empty list is returned if a speech synthesis engine is not available, or the engine rejected the request",
-          "A particular voice can be repeated in the list, and a language can be repeated in the list",
-          "At most one voice is the default for each language"
-        ]
-      },
-      "apiVersion": "9.0.0",
-      "deprecatedVersion": null,
-      "approved": true,
-      "support": {
-        "cpp17": true,
-        "javascript": false
-      },
-      "parameters": [],
-      "returns": {
-        "type": "array",
-        "ordered": false,
-        "items": {
-          "type": "object",
-          "properties": [
-            {
-              "name": "name",
-              "type": "string"
-            },
-            {
-              "name": "lang",
-              "type": "string",
-              "description": "BCP 47"
-            },
-            {
-              "name": "default",
-              "type": "bool"
-            }
-          ]
-        }
-      },
-      "specificErrors": []
-    },
-    {
-      "module": "SpeechSynthesis",
-      "method": "speak",
-      "events": [],
-      "description": {
-        "summary": "Requests the system to speak an utterance. Returns an utteranceId if the request is accepted, otherwise an error is returned. A successful new request is processed asynchronously: any utterance that is currently being spoken is interrupted and notified by onUtteranceEvent( interrupted ), and events for the new request are raised using onUtteranceEvent",
-        "details": [
-          "text - plain text or a well-formed SSML document",
-          "lang - the language of the text in BCP 47",
-          "voice - as returned by the voices method",
-          "volume - the speaking volume, 0 (lowest) to 1 (highest) inclusive",
-          "rate - the speaking rate, 0.1 (slowest) to 10 (fastest) inclusive",
-          "pitch - the speaking pitch, 0 (lowest) to 2 (highest) inclusive",
-          "pii - true if the text contains personally identifiable information, indicating that functionality such as logging and telemetry should be restricted, false if not set",
-          "For Voice Guidance, the app SHOULD either supply the text parameter as plain text and the lang parameter, or supply text as a well-formed SSML document. If text is plain text and lang is not supplied then the default speech synthesis language is used - this is not recommended usage"
-        ]
-      },
-      "apiVersion": "9.0.0",
-      "deprecatedVersion": null,
-      "approved": true,
-      "support": {
-        "cpp17": true,
-        "javascript": false
-      },
-      "parameters": [
-        {
-          "name": "text",
-          "type": "string",
-          "required": true
-        },
-        {
-          "name": "lang",
-          "type": "string",
-          "description": "BCP 47",
-          "required": false
-        },
-        {
-          "name": "voice",
-          "type": "string",
-          "required": false
-        },
-        {
-          "name": "volume",
-          "type": "double",
-          "required": false
-        },
-        {
-          "name": "rate",
-          "type": "double",
-          "required": false
-        },
-        {
-          "name": "pitch",
-          "type": "double",
-          "required": false
-        },
-        {
-          "name": "pii",
-          "type": "bool",
-          "required": false
-        }
-      ],
-      "returns": {
-        "type": "unsigned"
-      },
-      "specificErrors": [
-        {
-          "name": "Speech synthesis engine error",
-          "code": "-xxxxx",
-          "description": "No speech synthesis engine is available or the engine rejected the request"
-        }
-      ]
-    },
-    {
-      "module": "SpeechSynthesis",
-      "method": "cancel",
-      "events": [],
-      "description": {
-        "summary": "Stop the utterance. If playing, audio is stopped. If synthesizing or paused, the utterance will not be played",
-        "details": [
-          "Raises onUtteranceEvent( interrupted ) if the utterance was s ynthesizing, playing or paused",
-          "Returns without error in all utterance states, or if the utterance has finished"
-        ]
-      },
-      "apiVersion": "9.0.0",
-      "deprecatedVersion": null,
-      "approved": true,
-      "support": {
-        "cpp17": true,
-        "javascript": false
-      },
-      "parameters": [
-        {
-          "name": "utteranceId",
-          "type": "unsigned",
-          "required": true
-        }
-      ],
-      "returns": {
-        "type": "null"
-      },
-      "specificErrors": [
-        {
-          "name": "Speech synthesis engine error",
-          "code": "-xxxxx",
-          "description": "No speech synthesis engine is available or the engine rejected the request"
-        }
-      ]
-    },
-    {
-      "module": "SpeechSynthesis",
-      "method": "pause",
-      "events": [],
-      "description": {
-        "summary": "Pause the utterance. If playing, audio is stopped. If the utterance was synthesizing, playback will be prevented",
-        "details": [
-          "Raises onUtteranceEvent( paused ) if the utterance was synthesizing or playing",
-          "Returns without error in all utterance states, or if the utterance has finished"
-        ]
-      },
-      "apiVersion": "9.0.0",
-      "deprecatedVersion": null,
-      "approved": true,
-      "support": {
-        "cpp17": true,
-        "javascript": false
-      },
-      "parameters": [
-        {
-          "name": "utteranceId",
-          "type": "unsigned",
-          "required": true
-        }
-      ],
-      "returns": {
-        "type": "null"
-      },
-      "specificErrors": [
-        {
-          "name": "Speech synthesis engine error",
-          "code": "-xxxxx",
-          "description": "No speech synthesis engine is available or the engine rejected the request"
-        }
-      ]
-    },
-    {
-      "module": "SpeechSynthesis",
-      "method": "resume",
-      "events": [],
-      "description": {
-        "summary": "Resume an utterance. If paused, audio is resumed. If synthesizing the utterance will be played. If playing no action is taken",
-        "details": [
-          "Raises onUtteranceEvent( resumed ) if the utterance had previously been paused while playing",
-          "Returns without error in all utterance states, or if the utterance has finished"
-        ]
-      },
-      "apiVersion": "9.0.0",
-      "deprecatedVersion": null,
-      "approved": true,
-      "support": {
-        "cpp17": true,
-        "javascript": false
-      },
-      "parameters": [
-        {
-          "name": "utteranceId",
-          "type": "unsigned",
-          "required": true
-        }
-      ],
-      "returns": {
-        "type": "null"
-      },
-      "specificErrors": [
-        {
-          "name": "Speech synthesis engine error",
-          "code": "-xxxxx",
-          "description": "No speech synthesis engine is available or the engine rejected the request"
-        }
-      ]
-    },
-    {
-      "module": "SpeechSynthesis",
-      "method": "onUtteranceEvent",
-      "events": [],
-      "description": {
-        "summary": "Notifies events related to an utterance",
-        "details": [
-          "Progress events",
-          "synthesisStarting - text to audio conversion is being started",
-          "playbackStarting - audio playback is being started",
-          "paused - utterance has been paused while playing",
-          "resumed - an utterance that had previously been paused while playing has resumed playing",
-          "completed - the utterance has completed successfully",
-          "interrupted - the utterance has been stopped due to a call to either the speak or cancel methods",
-          "Failure events",
-          "networkFailed - the system was unable to contact the voice synthesis backend",
-          "synthesisFailed - the system was unable to synthesize some or all of the utterance",
-          "playbackFailed - the system was unable to play some or all of the utterance"
-        ]
-      },
-      "apiVersion": "9.0.0",
-      "deprecatedVersion": null,
-      "approved": true,
-      "support": {
-        "cpp17": true,
-        "javascript": false
-      },
-      "parameters": [
-        {
-          "name": "utteranceId",
-          "type": "unsigned",
-          "required": true
-        },
-        {
-          "name": "event",
-          "type": "enum",
-          "representation": {
-            "jsonrpc": "string",
-            "cpp17": "integer"
-          },
-          "enum": [
-            "synthesisStarting",
-            "playbackStarting",
-            "paused",
-            "resumed",
-            "completed",
-            "interrupted",
-            "networkFailed",
-            "synthesisFailed",
-            "playbackFailed"
-          ],
-          "required": true
-        }
-      ],
-      "specificErrors": []
-    },
-    {
-      "module": "Stats",
-      "method": "memoryUsage",
-      "events": [],
-      "description": {
-        "summary": "Returns information about container memory usage, in bytes",
-        "details": []
-      },
-      "apiVersion": "9.0.0",
-      "deprecatedVersion": null,
-      "approved": true,
-      "support": {
-        "cpp17": true,
-        "javascript": false
-      },
-      "parameters": [],
-      "returns": {
-        "type": "object",
-        "properties": [
-          {
-            "name": "userMemoryUsed",
-            "type": "unsigned"
-          },
-          {
-            "name": "userMemoryLimit",
-            "type": "unsigned"
-          },
-          {
-            "name": "gpuMemoryUsed",
-            "type": "unsigned"
-          },
-          {
-            "name": "gpuMemoryLimit",
-            "type": "unsigned"
-          }
-        ]
-      },
-      "specificErrors": []
-    },
-    {
-      "module": "TextToSpeech",
-      "method": "speak",
-      "events": [],
-      "description": {
-        "summary": "Speak the utterance immediately. Any ongoing speech is interrupted",
-        "details": [
-          "Text argument is either plain text or a well-formed SSML document",
-          "TTS_Status, not success attribute, to be used by caller to indicate success of call",
-          "0 OK, 1 Fail, 2 not enabled, 3 invalid configuration",
-          "Raises onSpeechInterrupted if speaking is interrupted"
-        ]
-      },
-      "apiVersion": "8.0.0",
-      "deprecatedVersion": "9.0.0",
-      "approved": true,
-      "support": {
-        "cpp17": true,
-        "javascript": false
-      },
-      "parameters": [
-        {
-          "name": "text",
-          "type": "string",
-          "required": true
-        }
-      ],
-      "returns": {
-        "type": "object",
-        "properties": [
-          {
-            "name": "speechid",
-            "type": "unsigned"
-          },
-          {
-            "name": "TTS_Status",
-            "type": "unsigned",
-            "description": "range 0...3"
-          },
-          {
-            "name": "success",
-            "type": "bool"
-          }
-        ]
-      },
-      "specificErrors": []
-    },
-    {
-      "module": "TextToSpeech",
-      "method": "pause",
-      "events": [],
-      "description": {
-        "summary": "Pauses the utterance",
-        "details": [
-          "Raises onSpeechPause if ongoing speech is paused",
-          "Does nothing if utterance is already paused"
-        ]
-      },
-      "apiVersion": "8.0.0",
-      "deprecatedVersion": "9.0.0",
-      "approved": true,
-      "support": {
-        "cpp17": true,
-        "javascript": false
-      },
-      "parameters": [
-        {
-          "name": "speechid",
-          "type": "unsigned",
-          "required": true
-        }
-      ],
-      "returns": {
-        "type": "object",
-        "properties": [
-          {
-            "name": "TTS_Status",
-            "type": "unsigned",
-            "description": "range 0...3"
-          },
-          {
-            "name": "success",
-            "type": "bool"
-          }
-        ]
-      },
-      "specificErrors": []
-    },
-    {
-      "module": "TextToSpeech",
-      "method": "resume",
-      "events": [],
-      "description": {
-        "summary": "Continue the paused utterance",
-        "details": [
-          "Raises onSpeechResume if paused speech is resumed",
-          "Does nothing if the utterance is not paused"
-        ]
-      },
-      "apiVersion": "8.0.0",
-      "deprecatedVersion": "9.0.0",
-      "approved": true,
-      "support": {
-        "cpp17": true,
-        "javascript": false
-      },
-      "parameters": [
-        {
-          "name": "speechid",
-          "type": "unsigned",
-          "required": true
-        }
-      ],
-      "returns": {
-        "type": "object",
-        "properties": [
-          {
-            "name": "TTS_Status",
-            "type": "unsigned",
-            "description": "range 0...3"
-          },
-          {
-            "name": "success",
-            "type": "bool"
-          }
-        ]
-      },
-      "specificErrors": []
-    },
-    {
-      "module": "TextToSpeech",
-      "method": "cancel",
-      "events": [],
-      "description": {
-        "summary": "Stop speaking if utterance is currently being spoken",
-        "details": [
-          "Raises onSpeechInterrupted if speaking was interrupted"
-        ]
-      },
-      "apiVersion": "8.0.0",
-      "deprecatedVersion": "9.0.0",
-      "approved": true,
-      "support": {
-        "cpp17": true,
-        "javascript": false
-      },
-      "parameters": [
-        {
-          "name": "speechid",
-          "type": "unsigned",
-          "required": true
-        }
-      ],
-      "returns": {
-        "type": "object",
-        "properties": [
-          {
-            "name": "TTS_Status",
-            "type": "unsigned",
-            "description": "range 0...3"
-          },
-          {
-            "name": "success",
-            "type": "bool"
-          }
-        ]
-      },
-      "specificErrors": []
-    },
-    {
-      "module": "TextToSpeech",
-      "method": "getSpeechState",
-      "events": [],
-      "description": {
-        "summary": "Returns the state of the utterance",
-        "details": []
-      },
-      "apiVersion": "8.0.0",
-      "deprecatedVersion": "9.0.0",
-      "approved": true,
-      "support": {
-        "cpp17": true,
-        "javascript": false
-      },
-      "parameters": [
-        {
-          "name": "speechid",
-          "type": "unsigned",
-          "required": true
-        }
-      ],
-      "returns": {
-        "type": "object",
-        "properties": [
-          {
-            "name": "speechstate",
-            "type": "enum",
-            "representation": {
-              "jsonrpc": "string",
-              "cpp17": "integer"
-            },
-            "enum": [
-              "SPEECH_PENDING",
-              "SPEECH_IN_PROGRESS",
-              "SPEECH_PAUSED",
-              "SPEECH_NOT_FOUND"
-            ]
-          },
-          {
-            "name": "TTS_Status",
-            "type": "unsigned",
-            "description": "range 0...3"
-          },
-          {
-            "name": "success",
-            "type": "bool"
-          }
-        ]
-      },
-      "specificErrors": []
-    },
-    {
-      "module": "TextToSpeech",
-      "method": "onWillSpeak",
-      "events": [],
-      "description": {
-        "summary": "Text to speech conversion is about to start",
-        "details": []
-      },
-      "apiVersion": "8.0.0",
-      "deprecatedVersion": "9.0.0",
-      "approved": true,
-      "support": {
-        "cpp17": true,
-        "javascript": false
-      },
-      "parameters": [
-        {
-          "name": "speechid",
-          "type": "unsigned",
-          "required": true
-        }
-      ],
-      "specificErrors": []
-    },
-    {
-      "module": "TextToSpeech",
-      "method": "onSpeechStart",
-      "events": [],
-      "description": {
-        "summary": "Utterance is about to be spoken",
-        "details": []
-      },
-      "apiVersion": "8.0.0",
-      "deprecatedVersion": "9.0.0",
-      "approved": true,
-      "support": {
-        "cpp17": true,
-        "javascript": false
-      },
-      "parameters": [
-        {
-          "name": "speechid",
-          "type": "unsigned",
-          "required": true
-        }
-      ],
-      "specificErrors": []
-    },
-    {
-      "module": "TextToSpeech",
-      "method": "onSpeechPause",
-      "events": [],
-      "description": {
-        "summary": "Ongoing speech was paused",
-        "details": []
-      },
-      "apiVersion": "8.0.0",
-      "deprecatedVersion": "9.0.0",
-      "approved": true,
-      "support": {
-        "cpp17": true,
-        "javascript": false
-      },
-      "parameters": [
-        {
-          "name": "speechid",
-          "type": "unsigned",
-          "required": true
-        }
-      ],
-      "specificErrors": []
-    },
-    {
-      "module": "TextToSpeech",
-      "method": "onSpeechResume",
-      "events": [],
-      "description": {
-        "summary": "Paused speech was resumed",
-        "details": []
-      },
-      "apiVersion": "8.0.0",
-      "deprecatedVersion": "9.0.0",
-      "approved": true,
-      "support": {
-        "cpp17": true,
-        "javascript": false
-      },
-      "parameters": [
-        {
-          "name": "speechid",
-          "type": "unsigned",
-          "required": true
-        }
-      ],
-      "specificErrors": []
-    },
-    {
-      "module": "TextToSpeech",
-      "method": "onSpeechComplete",
-      "events": [],
-      "description": {
-        "summary": "Speech completed successfully",
-        "details": []
-      },
-      "apiVersion": "8.0.0",
-      "deprecatedVersion": "9.0.0",
-      "approved": true,
-      "support": {
-        "cpp17": true,
-        "javascript": false
-      },
-      "parameters": [
-        {
-          "name": "speechid",
-          "type": "unsigned",
-          "required": true
-        }
-      ],
-      "specificErrors": []
-    },
-    {
-      "module": "TextToSpeech",
-      "method": "onSpeechInterrupted",
-      "events": [],
-      "description": {
-        "summary": "Speech was stopped, due to another call to speak or cancel",
-        "details": []
-      },
-      "apiVersion": "8.0.0",
-      "deprecatedVersion": "9.0.0",
-      "approved": true,
-      "support": {
-        "cpp17": true,
-        "javascript": false
-      },
-      "parameters": [
-        {
-          "name": "speechid",
-          "type": "unsigned",
-          "required": true
-        }
-      ],
-      "specificErrors": []
-    },
-    {
-      "module": "TextToSpeech",
-      "method": "onNetworkError",
-      "events": [],
-      "description": {
-        "summary": "Utterance failed due to network",
-        "details": []
-      },
-      "apiVersion": "8.0.0",
-      "deprecatedVersion": "9.0.0",
-      "approved": true,
-      "support": {
-        "cpp17": true,
-        "javascript": false
-      },
-      "parameters": [
-        {
-          "name": "speechid",
-          "type": "unsigned",
-          "required": true
-        }
-      ],
-      "specificErrors": []
-    },
-    {
-      "module": "TextToSpeech",
-      "method": "onPlaybackError",
-      "events": [],
-      "description": {
-        "summary": "Utterance failed during playback",
-        "details": []
-      },
-      "apiVersion": "8.0.0",
-      "deprecatedVersion": "9.0.0",
-      "approved": true,
-      "support": {
-        "cpp17": true,
-        "javascript": false
-      },
-      "parameters": [
-        {
-          "name": "speechid",
-          "type": "unsigned",
-          "required": true
-        }
-      ],
-      "specificErrors": []
-    },
-    {
-      "module": "TextToSpeech",
-      "method": "listVoices",
-      "events": [],
-      "description": {
-        "summary": "Returns the list of available voices as human-readable strings, e.g. \"ava\", \"amelie\", \"angelica\"",
-        "details": []
-      },
-      "apiVersion": "8.0.0",
-      "deprecatedVersion": "9.0.0",
-      "approved": true,
-      "support": {
-        "cpp17": true,
-        "javascript": false
-      },
-      "parameters": [
-        {
-          "name": "language",
-          "type": "string",
-          "description": "BCP 47",
-          "required": true
-        }
-      ],
-      "returns": {
-        "type": "object",
-        "properties": [
-          {
-            "name": "TTS_Status",
-            "type": "unsigned",
-            "description": "range 0...3"
-          },
-          {
-            "name": "voices",
-            "type": "array",
-            "ordered": true,
-            "items": {
-              "type": "string"
-            }
-          }
-        ]
-      },
-      "specificErrors": []
-    },
-    {
-      "module": "VideoOutput",
-      "method": "resolution",
-      "events": [
-        {
-          "name": "onResolutionChanged"
-        }
-      ],
-      "description": {
-        "summary": "Returns the width and height of the video signal on the video output, in pixels. Typically used by a streaming app to determine the highest resolution of video to select",
-        "details": [
-          "OTT/STB device: returns the video resolution over HDMI",
-          "TV device: returns the resolution of the panel"
-        ]
-      },
-      "apiVersion": "9.0.0",
-      "deprecatedVersion": null,
-      "approved": true,
-      "support": {
-        "cpp17": true,
-        "javascript": true
-      },
-      "parameters": [],
-      "returns": {
-        "type": "object",
-        "properties": [
-          {
-            "name": "width",
-            "type": "unsigned"
-          },
-          {
-            "name": "height",
-            "type": "unsigned"
-          }
+          "All attributes of the interfaces are provided, regardless of whether each has changed"
         ],
-        "oneOf": [
-          "720, 480",
-          "720, 576",
-          "1280, 720",
-          "1920, 1080",
-          "3840, 2160"
-        ]
-      },
-      "specificErrors": []
-    },
-    {
-      "module": "VideoOutput",
-      "method": "hdcp",
-      "events": [
-        {
-          "name": "onHdcpChanged"
-        }
-      ],
-      "description": {
-        "summary": "Returns the current state of output protection on the video output",
-        "details": [
-          "OTT/STB device: returns the negotiated HDCP version on the video output, or none if an encrypted connection has not been made between the OTT/STB device and any attached TV",
-          "TV device: returns direct"
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Notifies changed of the detailed information of a network interface"
+          },
+          {
+            "type": "paragraph",
+            "text": "All attributes of the interfaces are provided, regardless of whether each has changed"
+          }
         ]
       },
       "apiVersion": "9.0.0",
       "deprecatedVersion": null,
-      "approved": true,
-      "support": {
-        "cpp17": true,
-        "javascript": true
-      },
-      "parameters": [],
-      "returns": {
-        "type": "enum",
-        "representation": {
-          "jsonrpc": "string",
-          "cpp17": "integer"
-        },
-        "enum": [
-          "hdcp1.4",
-          "hdcp2.2",
-          "none",
-          "direct"
-        ]
-      },
-      "specificErrors": []
-    },
-    {
-      "module": "VideoOutput",
-      "method": "cecState",
-      "events": [
-        {
-          "name": "onCecStateChanged"
-        }
-      ],
-      "description": {
-        "summary": "Returns whether the output of the OTT/STB device is actively being displayed on the TV",
-        "details": [
-          "OTT/STB device: returns the current state of the HDMI CEC connection",
-          "active - the TV is on and the OTT/STB device is the active source",
-          "inactive - the TV is off or the OTT/STB device is not the active source",
-          "unsupported - CEC is not enabled on the TV",
-          "TV device: returns Wrong device class error"
-        ]
-      },
-      "apiVersion": "9.0.0",
-      "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
         "cpp17": true,
         "javascript": false
-      },
-      "parameters": [],
-      "returns": {
-        "type": "enum",
-        "representation": {
-          "jsonrpc": "string",
-          "cpp17": "integer"
-        },
-        "enum": [
-          "active",
-          "inactive",
-          "unsupported"
-        ]
-      },
-      "specificErrors": [
-        {
-          "name": "Wrong device class",
-          "code": "-xxxxx",
-          "description": "The method is not appropriate for this class of device"
-        }
-      ]
-    },
-    {
-      "module": "VideoOutput",
-      "method": "refreshRate",
-      "events": [
-        {
-          "name": "onRefreshRateChanged"
-        }
-      ],
-      "description": {
-        "summary": "Returns the refresh rate of the video signal on the video output, in Hz",
-        "details": [
-          "OTT/STB device: returns the refresh rate, or 0 if no TV is attached",
-          "TV device: returns the compositor refresh rate currently used to output content to the integrated display"
-        ]
-      },
-      "apiVersion": "9.0.0",
-      "deprecatedVersion": null,
-      "approved": true,
-      "support": {
-        "cpp17": true,
-        "javascript": false
-      },
-      "parameters": [],
-      "returns": {
-        "type": "enum",
-        "representation": {
-          "jsonrpc": "string",
-          "cpp17": "integer"
-        },
-        "enum": [
-          "0",
-          "23.976",
-          "24",
-          "25",
-          "29.97",
-          "30",
-          "50",
-          "59.94",
-          "60"
-        ]
-      },
-      "specificErrors": []
-    },
-    {
-      "module": "VideoOutput",
-      "method": "colorDepth",
-      "events": [],
-      "description": {
-        "summary": "Returns the video color depth being used on the video output, in bits",
-        "details": [
-          "OTT/STB device: in addition, returns 0 when a display is not connected over HDMI",
-          "TV device: does not return 0"
-        ]
-      },
-      "apiVersion": "9.0.0",
-      "deprecatedVersion": null,
-      "approved": true,
-      "support": {
-        "cpp17": true,
-        "javascript": false
-      },
-      "parameters": [],
-      "returns": {
-        "type": "enum",
-        "representation": {
-          "jsonrpc": "string",
-          "cpp17": "integer"
-        },
-        "enum": [
-          "0",
-          "8",
-          "10",
-          "12"
-        ]
-      },
-      "specificErrors": []
-    },
-    {
-      "module": "VideoOutput",
-      "method": "colorFormat",
-      "events": [],
-      "description": {
-        "summary": "Returns the current color format of the video signal on the active video output port or integrated display",
-        "details": [
-          "OTT/STB device: in addition, returns none when a display is not connected over HDMI",
-          "TV device: does not return none"
-        ]
-      },
-      "apiVersion": "9.0.0",
-      "deprecatedVersion": null,
-      "approved": true,
-      "support": {
-        "cpp17": true,
-        "javascript": false
-      },
-      "parameters": [],
-      "returns": {
-        "type": "enum",
-        "representation": {
-          "jsonrpc": "string",
-          "cpp17": "integer"
-        },
-        "enum": [
-          "ycbcr420",
-          "ycbcr422",
-          "ycbcr444",
-          "rgb444",
-          "none"
-        ]
-      },
-      "specificErrors": []
-    },
-    {
-      "module": "VideoOutput",
-      "method": "colorimetry",
-      "events": [],
-      "description": {
-        "summary": "Returns the current colorimetry value of the video signal on the active video output port or integrated display",
-        "details": [
-          "OTT/STB device: in addition, returns none when a display is not connected over HDMI",
-          "TV device: does not return none"
-        ]
-      },
-      "apiVersion": "9.0.0",
-      "deprecatedVersion": null,
-      "approved": true,
-      "support": {
-        "cpp17": true,
-        "javascript": false
-      },
-      "parameters": [],
-      "returns": {
-        "type": "enum",
-        "representation": {
-          "jsonrpc": "string",
-          "cpp17": "integer"
-        },
-        "enum": [
-          "bt2020rgb",
-          "bt2020ycc",
-          "bt709",
-          "oprgb",
-          "none"
-        ]
-      },
-      "specificErrors": []
-    },
-    {
-      "module": "VideoOutput",
-      "method": "dynamicRange",
-      "events": [],
-      "description": {
-        "summary": "Returns the current dynamic range format of the video signal on the video output",
-        "details": [
-          "OTT/STB device: in addition, returns none when a display is not connected over HDMI",
-          "TV device: does not return none"
-        ]
-      },
-      "apiVersion": "9.0.0",
-      "deprecatedVersion": null,
-      "approved": true,
-      "support": {
-        "cpp17": true,
-        "javascript": false
-      },
-      "parameters": [],
-      "returns": {
-        "type": "enum",
-        "representation": {
-          "jsonrpc": "string",
-          "cpp17": "integer"
-        },
-        "enum": [
-          "hdr10",
-          "hdr10plus",
-          "dolbyVision",
-          "hlg",
-          "sdr",
-          "none"
-        ]
-      },
-      "specificErrors": []
-    },
-    {
-      "module": "VideoOutput",
-      "method": "quantizationRange",
-      "events": [],
-      "description": {
-        "summary": "Returns the quantization range used on the video output",
-        "details": [
-          "OTT/STB device: in addition, returns none when a display is not connected over HDMI",
-          "TV device: does not return none"
-        ]
-      },
-      "apiVersion": "9.0.0",
-      "deprecatedVersion": null,
-      "approved": true,
-      "support": {
-        "cpp17": true,
-        "javascript": false
-      },
-      "parameters": [],
-      "returns": {
-        "type": "enum",
-        "representation": {
-          "jsonrpc": "string",
-          "cpp17": "integer"
-        },
-        "enum": [
-          "limited",
-          "full",
-          "none"
-        ]
-      },
-      "specificErrors": []
-    },
-    {
-      "module": "Window",
-      "method": "addKeyIntercepts",
-      "events": [],
-      "description": {
-        "summary": "Adds the supplied list of keys to the set of keys that are received by this app when it is in the Active lifecycle state but not in focus. The key is represented by the JS event.key attribute defined in the Firebolt Key Codes Specification",
-        "details": []
-      },
-      "apiVersion": "9.0.0",
-      "deprecatedVersion": null,
-      "approved": true,
-      "support": {
-        "cpp17": false,
-        "javascript": true
       },
       "parameters": [
         {
-          "name": "keys",
-          "type": "array",
-          "ordered": false,
-          "items": {
-            "type": "string"
-          },
+          "name": "name",
+          "type": "string",
           "required": true
+        },
+        {
+          "name": "ssid",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "bssid",
+          "type": "string",
+          "required": false
         }
       ],
-      "returns": {
-        "type": "null"
-      },
       "specificErrors": []
     },
     {
-      "module": "Window",
-      "method": "removeKeyIntercepts",
+      "module": "Larboard",
+      "method": "certScope",
       "events": [],
       "description": {
-        "summary": "Removes the supplied list of keys from the set of keys that are received by this app when it is in the Active lifecycle state but not in focus. The key is represented by the JS event.key attribute defined in the Firebolt Key Codes Specification",
-        "details": []
+        "summary": "Returns the YouTube Certification Scope that is applicable to this device",
+        "details": [],
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Returns the YouTube Certification Scope that is applicable to this device"
+          }
+        ]
       },
       "apiVersion": "9.0.0",
       "deprecatedVersion": null,
-      "approved": true,
+      "approved": false,
       "support": {
-        "cpp17": false,
-        "javascript": true
+        "cpp17": true,
+        "javascript": false
       },
-      "parameters": [
-        {
-          "name": "keys",
-          "type": "array",
-          "ordered": false,
-          "items": {
-            "type": "string"
-          },
-          "required": true
-        }
-      ],
+      "parameters": [],
       "returns": {
-        "type": "null"
+        "type": "string"
       },
       "specificErrors": []
     }

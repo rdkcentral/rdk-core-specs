@@ -200,6 +200,20 @@ limitations under the License.
 .api-detail-row > * {
   min-width:0;
 }
+.api-detail-description {
+  margin-top:12px;
+  padding:14px 16px;
+  background:#f7fafb;
+  border:1px solid var(--border);
+  border-radius:8px;
+}
+.api-detail-description > :last-child {
+  margin-bottom:0;
+}
+.api-detail-description-title {
+  padding-bottom:12px;
+  color:var(--link);
+}
 .api-detail-row dt {
   margin:0;
   color:var(--link);

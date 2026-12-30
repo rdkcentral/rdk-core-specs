@@ -181,6 +181,7 @@ label,
 .hero-status-badge,
 .status-legend > summary,
 .spec-entry-eyebrow,
+.api-detail-description > .api-detail-description-title,
 .api-detail-row dt {
   font: 700 14px/1.5 "Anuphan", sans-serif;
   letter-spacing: 0;
@@ -191,6 +192,8 @@ label,
 
 p,
 .spec-entry-overview,
+.spec-entry > .api-detail-list,
+.api-detail-description,
 .spec-intro p,
 .api-detail-row dd {
   font-family: "Anuphan", sans-serif;
@@ -285,6 +288,8 @@ h4 { font-size: 28px; }
 @media (max-width: 650px) {
   p,
   .spec-entry-overview,
+  .spec-entry > .api-detail-list,
+  .api-detail-description,
   .spec-intro p,
   .api-detail-row dd {
     font-size: 14px;

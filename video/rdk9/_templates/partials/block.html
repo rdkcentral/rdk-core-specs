@@ -54,7 +54,8 @@
 <h3>{{ block.body }}</h3>
 
 {%- elif block.type == 'list' %}
-<ul class="{{ block.variant or 'spec-cell-list' }}">
+{%- set list_tag = 'ol' if block.ordered else 'ul' %}
+<{{ list_tag }} class="{{ block.variant or 'spec-cell-list' }}">
   {%- for item in block['items'] recursive %}
   <li>{{ item.text if item is mapping else item }}
     {%- if item is mapping and item['items'] -%}
@@ -62,7 +63,7 @@
     {%- endif -%}
   </li>
   {%- endfor %}
-</ul>
+</{{ list_tag }}>
 
 {%- elif block.type == 'code' %}
 <pre class="{{ block.variant or 'spec-definition-text' }}">{{ block.body }}</pre>
@@ -142,12 +143,17 @@
     </dd></div>
     {%- endfor %}
   </dl>
-  {%- if block.overview %}
-  <p class="spec-entry-overview">{{ block.overview }}</p>
+  {%- if block.overview or block.trailing %}
+  <div class="api-detail-description">
+    <h3 class="api-detail-description-title">Description</h3>
+    {%- if block.overview %}
+    <p class="spec-entry-overview">{{ block.overview }}</p>
+    {%- endif %}
+    {%- for child in block.trailing %}
+    {%- with block = child %}{% include "partials/block.html" %}{% endwith %}
+    {%- endfor %}
+  </div>
   {%- endif %}
-  {%- for child in block.trailing %}
-  {%- with block = child %}{% include "partials/block.html" %}{% endwith %}
-  {%- endfor %}
 </section>
 
 {%- elif block.type == 'entry' %}

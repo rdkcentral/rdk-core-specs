@@ -222,6 +222,58 @@
           "items": {
             "type": "string"
           }
+        },
+        "content": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/contentBlock"
+          }
+        }
+      }
+    },
+    "contentItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text"
+      ],
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/contentItem"
+          }
+        }
+      }
+    },
+    "contentBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "paragraph",
+            "list"
+          ]
+        },
+        "ordered": {
+          "type": "boolean"
+        },
+        "text": {
+          "type": "string"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/contentItem"
+          }
         }
       }
     },
@@ -251,6 +303,9 @@
           "type": "string"
         },
         "code": {
+          "type": "string"
+        },
+        "class": {
           "type": "string"
         },
         "description": {
@@ -297,6 +352,12 @@
         },
         "description": {
           "type": "string"
+        },
+        "content": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/contentBlock"
+          }
         },
         "format": {
           "type": "string"
