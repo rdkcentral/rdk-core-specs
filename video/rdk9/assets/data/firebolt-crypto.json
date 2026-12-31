@@ -359,6 +359,10 @@
             {
               "type": "double",
               "definition": "64-bit double-precision floating point number"
+            },
+            {
+              "type": "byte",
+              "definition": "8 bit integer"
             }
           ]
         }
@@ -533,8 +537,14 @@
           }
         }
       ],
-      "overview": "Generate symmetric algorithm key file, load it into key store and provide handle for further access. Generated key this way shall be considered local to the application generating it - shall not be shared. Not persisted during this call. To use exportKey in case persistence is required. If keyUsage is omitted, the platform will assume all keyUsages corresponding to the keyParam.",
-      "trailing": []
+      "overview": "Generate symmetric algorithm key file, load it into key store and provide handle for further access. Generated key this way shall be considered local to the application generating it - shall not be shared. Not persisted during this call. To use exportKey in case persistence is required.",
+      "trailing": [
+        {
+          "type": "prose",
+          "variant": "spec-entry-overview",
+          "body": "If keyUsage is omitted, the platform will assume all keyUsages corresponding to the keyParam."
+        }
+      ]
     },
     "api-1": {
       "type": "apiMethod",
@@ -564,12 +574,10 @@
                 ]
               },
               {
-                "text": "Optional parameter for AUTH_DH algo:",
+                "text": "Optional parameter for DH algorithm(s):",
                 "items": [
-                  "primePDataOffset - unsigned",
-                  "primePDataLength - unsigned",
-                  "generatorGDataOffset - unsigned",
-                  "generatorGDataLength - unsigned"
+                  "primeP - list of bytes, ordered (most-significant one first)",
+                  "generatorG - unsigned"
                 ]
               },
               {
@@ -597,8 +605,24 @@
           "value": "None"
         }
       ],
-      "overview": "Generates an ephemeral or application-scoped Diffie-Hellman public /private key pair for subsequent AUTH_DH derivation. Mapping from Netflix APIs: generatorG; // from base_buf primeP; // from modulus",
-      "trailing": []
+      "overview": "Generates an ephemeral or application-scoped Diffie-Hellman public/private key pair. Can be used for subsequent AUTH_DH derivation.",
+      "trailing": [
+        {
+          "type": "prose",
+          "variant": "spec-entry-overview",
+          "body": "Mapping from Netflix APIs:"
+        },
+        {
+          "type": "prose",
+          "variant": "spec-entry-overview",
+          "body": "generatorG; // from base_buf"
+        },
+        {
+          "type": "prose",
+          "variant": "spec-entry-overview",
+          "body": "primeP; // from modulus"
+        }
+      ]
     },
     "api-2": {
       "type": "apiMethod",
@@ -753,7 +777,7 @@
                 ]
               },
               {
-                "text": "keyUsage -list of enums, unordered",
+                "text": "keyUsage - list of enums, unordered",
                 "items": [
                   "ENCRYPT",
                   "DECRYPT",
@@ -781,13 +805,7 @@
         },
         {
           "label": "Specific errors",
-          "value": {
-            "type": "list",
-            "items": [
-              "-xxxxe - Invalid key",
-              "C"
-            ]
-          }
+          "value": "-xxxxe - Invalid key"
         }
       ],
       "overview": "Get key info / size from keystore",
@@ -855,7 +873,7 @@
                 ]
               },
               {
-                "text": "Import/Export Type",
+                "text": "Import/Export Type - enum",
                 "items": [
                   "Protected",
                   "Clear"
@@ -874,8 +892,19 @@
           "value": "-xxxxk - Key Provision Error"
         }
       ],
-      "overview": "Load the exported key material from the same device / platform into the key store. Verifies integrity and device binding before creating a key Rejects corrupted or foreign-device blobs Does not create a partially usable key on failure May return a different key ID from the original",
-      "trailing": []
+      "overview": "Load the exported key material from the same device / platform into the key store.",
+      "trailing": [
+        {
+          "type": "list",
+          "variant": "api-detail-list",
+          "items": [
+            "Verifies integrity and device binding before creating a key",
+            "Rejects corrupted or foreign-device blobs",
+            "Does not create a partially usable key on failure",
+            "May return a different key ID from the original"
+          ]
+        }
+      ]
     },
     "api-8": {
       "type": "apiMethod",
@@ -911,7 +940,7 @@
         },
         {
           "label": "Returns",
-          "value": "keyBlob - list of unsigned, ordered."
+          "value": "keyBlob - list of bytes, ordered (most-significant one first)"
         },
         {
           "label": "Specific errors",
@@ -924,8 +953,14 @@
           }
         }
       ],
-      "overview": "Exports the key material for usage by the platform after an import. Protected export shall preserve key material and all platform key metadata required to restore equivalent key behavior. The returned blob shall be device-bound, integrity-protected, and confidentiality-protected.",
-      "trailing": []
+      "overview": "Exports the key material for usage by the platform after an import.",
+      "trailing": [
+        {
+          "type": "prose",
+          "variant": "spec-entry-overview",
+          "body": "Protected export shall preserve key material and all platform key metadata required to restore equivalent key behavior. The returned blob shall be device-bound, integrity-protected, and confidentiality-protected."
+        }
+      ]
     },
     "api-9": {
       "type": "apiMethod",
@@ -989,8 +1024,26 @@
           }
         }
       ],
-      "overview": "Calculate the MAC / signature value and returns. keyId shall match with a loaded key compatible with the selected algorithm. Examples: - HMAC: secret symmetric key",
-      "trailing": []
+      "overview": "Calculate the MAC / signature value and returns.",
+      "trailing": [
+        {
+          "type": "prose",
+          "variant": "spec-entry-overview",
+          "body": "keyId shall match with a loaded key compatible with the selected algorithm."
+        },
+        {
+          "type": "prose",
+          "variant": "spec-entry-overview",
+          "body": "Examples:"
+        },
+        {
+          "type": "list",
+          "variant": "api-detail-list",
+          "items": [
+            "HMAC: secret symmetric key"
+          ]
+        }
+      ]
     },
     "api-10": {
       "type": "apiMethod",
@@ -1049,8 +1102,26 @@
           }
         }
       ],
-      "overview": "Calculate the MAC / signature value and verifies if the expected signature matches. Returns true if verification is successful or returns false. keyId shall match with a loaded key compatible with the selected algorithm. Examples: - HMAC: secret symmetric key",
-      "trailing": []
+      "overview": "Calculate the MAC / signature value and verifies if the expected signature matches. Returns true if verification is successful or returns false.",
+      "trailing": [
+        {
+          "type": "prose",
+          "variant": "spec-entry-overview",
+          "body": "keyId shall match with a loaded key compatible with the selected algorithm."
+        },
+        {
+          "type": "prose",
+          "variant": "spec-entry-overview",
+          "body": "Examples:"
+        },
+        {
+          "type": "list",
+          "variant": "api-detail-list",
+          "items": [
+            "HMAC: secret symmetric key"
+          ]
+        }
+      ]
     },
     "api-11": {
       "type": "apiMethod",
@@ -1103,15 +1174,47 @@
             "type": "list",
             "items": [
               "-xxxxi - Invalid Init Data length",
-              "-xxxxj - Input data size exceeded the supportedlimits",
+              "-xxxxj - Input data size exceeded the supported limits",
               "-xxxxl - Output buffer too small",
               "-xxxxe - Invalid key"
             ]
           }
         }
       ],
-      "overview": "Returns the data after encryption. Input data to encrypt shall not exceed 1 MB of size. Length of encrypted data is returned as 0 on any errors. For AES_CBC algorithm: Expects IV as initData of 16 bytes in length Null/missing IV: invalid All-zero 16-byte IV: syntactically valid, though generally discouraged inputData contains the buffer to be encrypted Performs no padding. Input length must be a multiple of 16 For other algorithms, in future: Nonce can be passed as initData as well.",
-      "trailing": []
+      "overview": "Returns the data after encryption. Input data to encrypt shall not exceed 1 MB of size.",
+      "trailing": [
+        {
+          "type": "prose",
+          "variant": "spec-entry-overview",
+          "body": "Length of encrypted data is returned as 0 on any errors."
+        },
+        {
+          "type": "prose",
+          "variant": "spec-entry-overview",
+          "body": "For AES_CBC algorithm:"
+        },
+        {
+          "type": "list",
+          "variant": "api-detail-list",
+          "items": [
+            "Expects IV as initData of 16 bytes in length",
+            "Null/missing IV: invalid",
+            "All-zero 16-byte IV: syntactically valid, though generally discouraged",
+            "inputData contains the buffer to be encrypted",
+            "Performs no padding. Input length must be a multiple of 16"
+          ]
+        },
+        {
+          "type": "prose",
+          "variant": "spec-entry-overview",
+          "body": "For other algorithms, in future:"
+        },
+        {
+          "type": "prose",
+          "variant": "spec-entry-overview",
+          "body": "Nonce can be passed as initData as well."
+        }
+      ]
     },
     "api-12": {
       "type": "apiMethod",
@@ -1141,8 +1244,8 @@
                 ]
               },
               "keyId - unsigned (Reference to the loaded key)",
-              "initVectorOffset - unsigned",
-              "initVectorLength - unsigned",
+              "initDataOffset - unsigned",
+              "initDataLength - unsigned",
               "encryptDataOffset - unsigned",
               "encryptDataLength - unsigned"
             ]
@@ -1163,15 +1266,36 @@
           "value": {
             "type": "list",
             "items": [
-              "-xxxxj - Input data size exceeded the supportedlimits",
+              "-xxxxj - Input data size exceeded the supported limits",
               "-xxxxl - Output buffer too small",
               "-xxxxe - Invalid key"
             ]
           }
         }
       ],
-      "overview": "Returns the decrypted clear data. Input data to decrypt shall not exceed 1.5 MB of data. length of output data is returned as 0 on any errors For AES_CBC algorithm: Expects IV as initData of 16 bytes in length Null/missing IV: invalid All-zero 16-byte IV: syntactically valid, though generally discouraged inputData contains the buffer to be decrypted.",
-      "trailing": []
+      "overview": "Returns the decrypted clear data. Input data to decrypt shall not exceed 1.5 MB of data.",
+      "trailing": [
+        {
+          "type": "prose",
+          "variant": "spec-entry-overview",
+          "body": "length of output data is returned as 0 on any errors"
+        },
+        {
+          "type": "prose",
+          "variant": "spec-entry-overview",
+          "body": "For AES_CBC algorithm:"
+        },
+        {
+          "type": "list",
+          "variant": "api-detail-list",
+          "items": [
+            "Expects IV as initData of 16 bytes in length",
+            "Null/missing IV: invalid",
+            "All-zero 16-byte IV: syntactically valid, though generally discouraged",
+            "inputData contains the buffer to be decrypted."
+          ]
+        }
+      ]
     },
     "api-13": {
       "type": "apiMethod",
@@ -1201,7 +1325,7 @@
                 ]
               },
               "privateKeyId - unsigned",
-              "peerPublicKeyData - list of unsigned, ordered.",
+              "peerPublicKeyId - unsigned",
               "derivationKeyId - unsigned"
             ]
           }
@@ -1243,11 +1367,11 @@
       "fields": [
         {
           "label": "Parameters",
-          "value": "Number of bytes"
+          "value": "numOfBytes - Number of bytes"
         },
         {
           "label": "Returns",
-          "value": "randomValue - list of unsigned, ordered."
+          "value": "randomValue - list of bytes, ordered (most-significant one first)"
         },
         {
           "label": "Specific errors",
@@ -1269,9 +1393,9 @@
     "mode": "reference-or-new-candidate",
     "source": {
       "pdf": "Firebolt 9 Crypto API Specifications.pdf",
-      "sha256": "61af48c8f06c4ec153c55ad4ddcd3f0b87848c47d25d54dc2f60f4339e08acdd",
-      "pageCount": 6,
-      "extractedAt": "2026-10-19T16:29:06.861675+00:00"
+      "sha256": "e3b70b382edfc2b0d50e21e4ca0c74db131b690833e478d80eac537fc1d6e903",
+      "pageCount": 5,
+      "extractedAt": "2026-12-30T20:41:11.318972+00:00"
     },
     "note": "Review PDF-derived content before replacing the curated file."
   }
