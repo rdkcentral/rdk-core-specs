@@ -12,23 +12,38 @@ py tools/extract_firebolt_specs.py all
 py tools/firebolt-converter/generate.py all
 ```
 
-Run one page at a time with `api`, `intents`, or `key-codes`.
+Run one page at a time by using its document key, for example:
+
+```powershell
+py tools/firebolt-converter/generate.py app-actions
+```
+
+App Actions conversion retains the introductory description before each
+`Format of actionData` table and merges headerless table continuations across
+PDF pages (including the DAB request fields).
 
 The converter reads:
 
 - `generated/firebolt-pdf/*.json` as the raw PDF extraction
+- `generated/all/raw/*.json` as a fallback when a document is missing from `generated/firebolt-pdf`
 - `assets/data/firebolt-*.json` as the current schema and manual-content reference
 
-It writes candidates to:
+By default, it writes candidates to `generated/firebolt-converted/`:
 
 ```text
 generated/firebolt-converted/
   assets/data/firebolt-api-spec.json
   assets/data/firebolt-intents.json
   assets/data/firebolt-key-codes.json
+  assets/data/firebolt-app-actions.json
+  assets/data/firebolt-app-services.json
+  assets/data/firebolt-crypto.json
   firebolt-api-spec.md
   firebolt-intents.md
   firebolt-key-codes.md
+  firebolt-app-actions.md
+  firebolt-app-services.md
+  firebolt-crypto.md
 ```
 
 The candidate JSON preserves the current schema and manual content, while adding

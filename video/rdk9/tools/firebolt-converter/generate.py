@@ -32,11 +32,14 @@ from typing import Any
 from converters import CONVERTERS
 
 ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_RAW_DIR = ROOT / "generated" / "firebolt-pdf"
+LEGACY_RAW_DIR = ROOT / "generated" / "all" / "raw"
+DEFAULT_OUTPUT_DIR = ROOT / "generated" / "firebolt-converted"
 DOCUMENTS = {
     "api": ("firebolt-api-spec", "Firebolt 9 Core API Specification"),
     "intents": ("firebolt-intents", "Firebolt 9 Intents Specification"),
     "key-codes": ("firebolt-key-codes", "Firebolt 9 Key Codes Specification"),
-    "app-actions":("firebolt-app-actions", "Firebolt 9 App Actions Specification"),
+    "app-actions":("firebolt-app-actions", "Firebolt 9 App Actions"),
     "app-services":("firebolt-app-services", "Firebolt 9 App Services Specification"),
     "crypto":("firebolt-crypto","Firebolt 9 Crypto API Specification")
 }
@@ -92,7 +95,13 @@ def candidate_markdown(name: str, title: str, raw: dict[str, Any]) -> str:
 
 def write_candidate(key: str, raw_dir: Path, output_dir: Path) -> None:
     name, title = DOCUMENTS[key]
-    raw = read_json(raw_dir / f"{name}.json")
+    raw_path = raw_dir / f"{name}.json"
+    if not raw_path.is_file() and raw_dir == DEFAULT_RAW_DIR:
+        legacy_path = LEGACY_RAW_DIR / f"{name}.json"
+        if legacy_path.is_file():
+            print(f"Input not found in {raw_dir}; using existing extraction {legacy_path}")
+            raw_path = legacy_path
+    raw = read_json(raw_path)
     document = CONVERTERS[name](name, title, raw)
     write_json(output_dir / "assets" / "data" / f"{name}.json", candidate_json(document, raw))
     page = candidate_markdown(name, title, raw)
@@ -105,16 +114,16 @@ def write_candidate(key: str, raw_dir: Path, output_dir: Path) -> None:
 def run_one(key: str, raw_dir: Path | None = None, output_dir: Path | None = None) -> None:
     write_candidate(
         key,
-        raw_dir or ROOT / "generated" / "all" / "raw",
-        output_dir or ROOT,
+        raw_dir or DEFAULT_RAW_DIR,
+        output_dir or DEFAULT_OUTPUT_DIR,
     )
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("document", choices=[*DOCUMENTS, "all"])
-    parser.add_argument("--raw-dir", type=Path, default=ROOT / "generated" / "firebolt-pdf")
-    parser.add_argument("--output-dir", type=Path, default=ROOT)
+    parser.add_argument("--raw-dir", type=Path, default=DEFAULT_RAW_DIR)
+    parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR)
     args = parser.parse_args()
     keys = list(DOCUMENTS) if args.document == "all" else [args.document]
     for key in keys:

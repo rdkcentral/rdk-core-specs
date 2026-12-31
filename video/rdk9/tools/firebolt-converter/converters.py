@@ -1396,6 +1396,13 @@ def _app_action_document(name: str, title: str, raw: dict[str, Any]) -> dict[str
         action_refs.append({"label": action_type, "ref": reference})
         definitions[reference] = {"type": "entry", "eyebrow": "App Action", "heading": label.strip(), "overview": f"App action type {action_type}.", "blocks": []}
     action_matches = list(re.finditer(r"([^\n(]+?)\s*\((org\.rdk\.[^)]+)\)", full_text))
+    for index, match in enumerate(action_matches):
+        end = action_matches[index + 1].start() if index + 1 < len(action_matches) else len(full_text)
+        section = full_text[match.end():end]
+        description, separator, _ = section.partition("Format of actionData")
+        if separator:
+            reference = f"app-action-{action_names.index(match.group(2))}"
+            definitions[reference]["overview"] = _clean(description)
     for index, reference in enumerate([f"app-action-{i}" for i in range(len(action_names))]):
         if index >= len(action_matches):
             continue
@@ -1418,17 +1425,15 @@ def _app_action_document(name: str, title: str, raw: dict[str, Any]) -> dict[str
         for example in _json_objects(snippet):
             if f'"actionType": "{action_type}"' in example:
                 definitions[f"app-action-{index}"]["blocks"].append({"type": "examples", "blocks": [{"type": "code", "body": example, "variant": "spec-example"}]})
-    action_tables: list[dict[str, Any]] = []
+    source_tables: list[list[list[Any]]] = []
     for table in _tables(raw):
-        if not table or _clean(table[0][0]) != "Part":
+        if not table:
             continue
-        rows = []
-        for row in table[1:]:
-            values = [_clean(value) for value in row]
-            if values and values[0]:
-                rows.append({"part": values[0], "type": values[1] if len(values) > 1 else "", "mandatory": values[2] if len(values) > 2 else "", "description": values[3] if len(values) > 3 else "", "allowedValues": values[4] if len(values) > 4 else ""})
-        if rows:
-            action_tables.append(_app_action_table(table))
+        if _clean(table[0][0]) == "Part":
+            source_tables.append(list(table))
+        elif source_tables and len(table[0]) >= 5 and _clean(table[0][2]).casefold() in {"yes", "no"}:
+            source_tables[-1].extend(table)
+    action_tables = [_app_action_table(table) for table in source_tables]
     table_targets = [None, *[f"app-action-{index}" for index in range(len(action_names))]]
     for index, table in enumerate(action_tables):
         if index >= len(table_targets) or not table_targets[index]:

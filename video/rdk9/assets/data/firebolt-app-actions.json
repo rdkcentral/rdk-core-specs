@@ -16,16 +16,7 @@
       "classes": "app-actions-section",
       "blocks": [
         {
-          "type": "toolbar",
-          "classes": "spec-toolbar",
-          "target": "app-action-params",
-          "search": {
-            "placeholder": "Search app action fields"
-          }
-        },
-        {
           "type": "table",
-          "id": "app-action-params",
           "columns": [
             {
               "key": "part",
@@ -78,8 +69,12 @@
                     "ref": "app-action-4"
                   },
                   {
-                    "label": "org.rdk.app.identifier.set",
+                    "label": "org.rdk.app.signedin.set",
                     "ref": "app-action-5"
+                  },
+                  {
+                    "label": "org.rdk.app.identifier.set",
+                    "ref": "app-action-6"
                   }
                 ]
               }
@@ -108,7 +103,7 @@
       "type": "entry",
       "eyebrow": "App Action",
       "heading": "Launch App",
-      "overview": "App action type org.rdk.app.launch.",
+      "overview": "This Action Type requests the Home App to launch an App",
       "blocks": [
         {
           "type": "heading",
@@ -175,7 +170,7 @@
       "type": "entry",
       "eyebrow": "App Action",
       "heading": "Send App Metrics",
-      "overview": "App action type org.rdk.app.metrics.send.",
+      "overview": "This Action Type requests the Home App to send an metrics to the back office for a particular app",
       "blocks": [
         {
           "type": "heading",
@@ -400,7 +395,7 @@
       "type": "entry",
       "eyebrow": "App Action",
       "heading": "Send App WatchHistory",
-      "overview": "App action type org.rdk.app.watchhistory.send.",
+      "overview": "This Action Type requests the Home App to send a watch history from an App to the back office",
       "blocks": [
         {
           "type": "heading",
@@ -444,6 +439,13 @@
               "mandatory": "yes",
               "description": "The entity Id of the watched content.",
               "allowedValues": "Any"
+            },
+            {
+              "part": "entityType",
+              "type": "string",
+              "mandatory": "no",
+              "description": "The type of entity",
+              "allowedValues": "channel program"
             },
             {
               "part": "progress",
@@ -495,7 +497,7 @@
       "type": "entry",
       "eyebrow": "App Action",
       "heading": "Send DAB Request",
-      "overview": "App action type org.rdk.dab.request.",
+      "overview": "This Action Type requests the Home App to process a DAB Request Operation",
       "blocks": [
         {
           "type": "heading",
@@ -579,7 +581,7 @@
       "type": "entry",
       "eyebrow": "App Action",
       "heading": "Set App API Token",
-      "overview": "App action type org.rdk.app.apitoken.set.",
+      "overview": "This Action Type requests the Home App to store the token and it type provided by the initiator app for future API usage. How these values are used by the Home app is app/platform specific.",
       "blocks": [
         {
           "type": "heading",
@@ -612,9 +614,90 @@
           "rows": [
             {
               "part": "token",
+              "type": "string object",
+              "mandatory": "yes",
+              "description": "The API token either provided as a string or an object, depending on the object type. An empty string indicates that the currently stored token should be deleted",
+              "allowedValues": "Any"
+            },
+            {
+              "part": "tokenType",
               "type": "string",
               "mandatory": "yes",
-              "description": "The token required for API calls",
+              "description": "The type of token. Some token types are predefined to allow app portability, but any type can be specified for platform specific usage",
+              "allowedValues": "Metada taAPI VoiceA PI <Any>"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "body": "Example"
+        },
+        {
+          "type": "examples",
+          "blocks": [
+            {
+              "type": "code",
+              "body": "{                                                                            \n          \"actionType\": \"org.rdk.app.apitoken.set\",                                 \n          \"actionData\": {                                                           \n            \"token\": \"<token>\",                                                     \n            \"tokenType\": \"MetadataAPI\"                                              \n          }                                                                         \n       }",
+              "variant": "spec-example"
+            }
+          ]
+        }
+      ]
+    },
+    "app-action-5": {
+      "type": "entry",
+      "eyebrow": "App Action",
+      "heading": "Set App SignedIn/Subscription state",
+      "overview": "This Action Type requests the Home App to store the signed in state and optionally the signed in users subscription Id and expiry. How these values are used by the Home app is app/platform specific.",
+      "blocks": [
+        {
+          "type": "heading",
+          "body": "Definition of action data"
+        },
+        {
+          "type": "table",
+          "columns": [
+            {
+              "key": "part",
+              "label": "Part"
+            },
+            {
+              "key": "type",
+              "label": "Type"
+            },
+            {
+              "key": "mandatory",
+              "label": "Mandatory"
+            },
+            {
+              "key": "description",
+              "label": "Description"
+            },
+            {
+              "key": "allowedValues",
+              "label": "Allowed values"
+            }
+          ],
+          "rows": [
+            {
+              "part": "signedIn",
+              "type": "boolean",
+              "mandatory": "yes",
+              "description": "Whether a user is currently signed in. If an app does not require a user to sign in, this value should be set to true",
+              "allowedValues": "true false"
+            },
+            {
+              "part": "subscriptionExpiry",
+              "type": "string",
+              "mandatory": "no",
+              "description": "The date/time that the currently signedIn users subscription expires. A date/time in the past indicates the signedIn user's subscription has expired.",
+              "allowedValues": "ISO 8601 Date/Time"
+            },
+            {
+              "part": "subscriptionId",
+              "type": "string",
+              "mandatory": "no",
+              "description": "The identifier of the subscription. The exact meaning of what the Id means in terms of content/functionality is app specific eg If an app has multiple levels of subscription they could have different identifiers (AppXBasic, AppXwithSports)",
               "allowedValues": "Any"
             }
           ]
@@ -628,18 +711,18 @@
           "blocks": [
             {
               "type": "code",
-              "body": "{                                                                            \n          \"actionType\": \"org.rdk.app.apitoken.set\",                                 \n          \"actionData\": {                                                           \n            \"token\": \"<token>\"                                                      \n          }                                                                         \n       }",
+              "body": "{                                                                            \n          \"actionType\": \"org.rdk.app.signedin.set\",                                 \n          \"actionData\": {                                                           \n            \"signedIn\": true,                                                       \n            \"subscriptionExpiry\": \"2021-04-23T18:25:43.511Z\",                       \n            \"subscriptionId\": \"Prime\"                                               \n          }                                                                         \n       }",
               "variant": "spec-example"
             }
           ]
         }
       ]
     },
-    "app-action-5": {
+    "app-action-6": {
       "type": "entry",
       "eyebrow": "App Action",
       "heading": "Set App Identifier",
-      "overview": "App action type org.rdk.app.identifier.set.",
+      "overview": "This Action Type requests the Home App to store the apps own device identifier and internal version provided by the initiator app for undefined usage by the Home App (eg Store the Netflix ESN to display in the setting screen)",
       "blocks": [
         {
           "type": "heading",
@@ -674,7 +757,7 @@
               "part": "deviceId",
               "type": "string",
               "mandatory": "no",
-              "description": "The device identifier as defined by the App",
+              "description": "The device identifier as defined by the App eg Netflix ESN",
               "allowedValues": "Any"
             },
             {
@@ -708,9 +791,9 @@
     "mode": "reference-or-new-candidate",
     "source": {
       "pdf": "Firebolt 9 App Actions.pdf",
-      "sha256": "7172a45034a143fa537730f35ed8af4be28b6e3902896002d083b39e5cad5c1e",
+      "sha256": "a9085c99a75dc6b94c55120d36b5699d0a172f052e0d6e457c460243aad6395a",
       "pageCount": 5,
-      "extractedAt": "2026-10-06T16:27:23.231630+00:00"
+      "extractedAt": "2026-12-31T16:04:42.635647+00:00"
     },
     "note": "Review PDF-derived content before replacing the curated file."
   }
