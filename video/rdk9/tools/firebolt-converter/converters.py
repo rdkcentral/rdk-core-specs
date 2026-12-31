@@ -480,10 +480,15 @@ def _api_reference_definitions(raw: dict[str, Any]) -> dict[str, Any]:
 # These cells are therefore rebuilt from the PDF geometry (bullets, indentation, line gaps).
 # --------------------------------------------------------------------------------------------------
 CRYPTO_METHOD_COLUMNS = 9
-CRYPTO_FIELD_COLUMNS = {"parameters": 3, "returns": 4, "errors": 5}
 CRYPTO_CPP_COLUMN = 6
 CRYPTO_JS_COLUMN = 7
 CRYPTO_DESCRIPTION_COLUMN = 8
+CRYPTO_FIELD_COLUMNS = {
+    "parameters": 3,
+    "returns": 4,
+    "errors": 5,
+    "description": CRYPTO_DESCRIPTION_COLUMN,
+}
 CRYPTO_BULLET_MIN_SIZE = 1.0
 CRYPTO_BULLET_MAX_SIZE = 4.5
 CRYPTO_BULLET_LINE_TOLERANCE = 3.0
@@ -758,6 +763,56 @@ def _crypto_render(entries: list[dict[str, Any]]) -> Any:
     return {"type": "list", "items": [item(node) for node in result]}
 
 
+def _crypto_render_description(entries: list[dict[str, Any]]) -> tuple[str, list[dict[str, Any]]]:
+    """Keep PDF description paragraphs and bullets separate in the page document."""
+    blocks: list[dict[str, Any]] = []
+    list_nodes: list[dict[str, Any]] = []
+    for entry in entries:
+        level = entry["level"]
+        text = entry["text"]
+        dash_bullet = re.match(r"^-\s+(.+)$", text) if level == 0 else None
+        if dash_bullet:
+            level = 1
+            text = dash_bullet.group(1)
+        if level == 0:
+            list_nodes = []
+            blocks.append({"type": "paragraph", "text": text})
+        elif level == 1 or not list_nodes:
+            node = {"text": text, "items": []}
+            list_nodes.append(node)
+            if not blocks or blocks[-1]["type"] != "list":
+                blocks.append({"type": "list", "items": []})
+            blocks[-1]["items"].append(node)
+        else:
+            list_nodes[-1]["items"].append({"text": text, "items": []})
+
+    overview = ""
+    trailing: list[dict[str, Any]] = []
+
+    def item(node: dict[str, Any]) -> Any:
+        if not node["items"]:
+            return node["text"]
+        return {"text": node["text"], "items": [item(child) for child in node["items"]]}
+
+    for index, block in enumerate(blocks):
+        if block["type"] == "paragraph":
+            if not overview and index == 0:
+                overview = block["text"]
+            else:
+                trailing.append({
+                    "type": "prose",
+                    "variant": "spec-entry-overview",
+                    "body": block["text"],
+                })
+        else:
+            trailing.append({
+                "type": "list",
+                "variant": "api-detail-list",
+                "items": [item(node) for node in block["items"]],
+            })
+    return overview, trailing
+
+
 def _crypto_reference_definitions(raw: dict[str, Any]) -> dict[str, Any]:
     interpretation_rows = []
     type_rows = []
@@ -909,12 +964,14 @@ def _crypto_document(name: str, title: str, raw: Any) -> dict[str, Any]:
             parameters = _crypto_render(cells["parameters"])
             returns = _crypto_render(cells["returns"])
             errors = _crypto_render(cells["errors"])
+            overview, trailing = _crypto_render_description(cells["description"])
         else:  # PDF not available / method not found in it: best effort from the raw table text
             if pdf_cells:
                 warnings.warn(f"crypto: method {method_id} ({method}) was not found in the PDF; using text-only parsing for it.")
             parameters = _value(row[3], nested=bool(re.search(r"\b(enum|list|object)\b", str(row[3]), re.I)))
             returns = _value(row[4])
             errors = _value(row[5], nested=False)
+            overview, trailing = _crypto_text(row[CRYPTO_DESCRIPTION_COLUMN]), []
         definitions[reference] = {
             "type": "apiMethod",
             "eyebrow": "Module",
@@ -926,8 +983,8 @@ def _crypto_document(name: str, title: str, raw: Any) -> dict[str, Any]:
                 {"label": "Returns", "value": returns or "None"},
                 {"label": "Specific errors", "value": errors or "None"},
             ],
-            "overview": _crypto_text(row[CRYPTO_DESCRIPTION_COLUMN]),
-            "trailing": [],
+            "overview": overview,
+            "trailing": trailing,
         }
     return {
         "schemaVersion": "1.0",

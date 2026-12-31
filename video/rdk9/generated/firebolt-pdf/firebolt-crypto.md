@@ -1,7 +1,7 @@
 # Extracted firebolt-crypto
 
 Source: `Firebolt 9 Crypto API Specifications.pdf`
-SHA-256: `61af48c8f06c4ec153c55ad4ddcd3f0b87848c47d25d54dc2f60f4339e08acdd`
+SHA-256: `e3b70b382edfc2b0d50e21e4ca0c74db131b690833e478d80eac537fc1d6e903`
 
 > This file is generated from the PDF for review. It is not a replacement for the curated JSON.
 
@@ -50,18 +50,18 @@ Firebolt 9 Crypto   API  Specification
        1  unsigned 32-bit unsigned integer                                          
        2  double 64-bit double-precision floating point number                      
                                                                                     
+       3  byte  8 bit integer                                                       
                                                                                     
        Errors                                                                       
                                                                                     
            Class ID Error              Notes                                        
+                                                                                    
        1  Generic - Authentication Failed Operation not permitted for specific app credentials - example, when an app tries to use
                xxxxh                  another apps credentials                      
        2       -  Invalid Parameters  Null or Invalid parameters                    
                xxxxg                                                                
        3       -  Operation failed    Includes any resourcing errors, operation not allowed / supported, any internal or hardware
-               xxxxa                  error                                         
-       4  Specific - File to be loaded is not available or                          
-               xxxxb corrupted
+               xxxxa                  error
 ```
 
 ### Table 1
@@ -107,6 +107,7 @@ Red | Not approved - not ready for development
  | Type | Definition
 1 | unsigned | 32-bit unsigned integer
 2 | double | 64-bit double-precision floating point number
+3 | byte | 8 bit integer
 ```
 
 ### Table 6
@@ -121,15 +122,14 @@ xxxxg | Invalid Parameters |  | Null or Invalid parameters
 3 |  | -
 xxxxa | Operation failed |  | Includes any resourcing errors, operation not allowed / supported, any internal or hardware
 error
-4 | Specific | -
-xxxxb | File to be loaded is not available or
-corrupted |  | 
 ```
 
 ## Page 2
 
 ```text
-5       -  File name does not represent valid                                
+4  Specific - File to be loaded is not available or                          
+               xxxxb corrupted                                                      
+       5       -  File name does not represent valid                                
                xxxxc key name                                                       
        6       -  Invalid key type xxx                                              
                xxxxd                                                                
@@ -147,42 +147,40 @@ corrupted |  |
                                                                                     
        Methods                                                                      
                                                                                     
-                                                                                    
            Module Method Parameters Returns Specific C++17 JS Description           
-                                      errors                                        
-       1  Crypto generateKey                Yes  No Generate symmetric algorithm key file, load it into key store and
-                      keyParam - enum keyId - -xxxxa - provide handle for further access. Generated key this way shall be
-                         AES128  unsigned Key       considered local to the application generating it - shall not be
-                         AES256         Creation    shared. Not persisted during this call. To use exportKey in case
-                         HMAC128        Error       persistence is required.        
-                         HMAC160        -xxxxe -                                    
-                         HMAC256        Invalid     If keyUsage is omitted, the platform will assume all keyUsages
-                      keyUsage - list of File name  corresponding to the keyParam.  
+                                       errors                                       
+       1  Crypto generateKey                 Yes  No Generate symmetric algorithm key file, load it into key store and
+                      keyParam - enum keyId - -xxxxa - provide handle for further access. Generated key this way shall
+                         AES128  unsigned Key        be considered local to the application generating it - shall not be
+                         AES256          Creation    shared. Not persisted during this call. To use exportKey in case
+                         HMAC128         Error       persistence is required.       
+                         HMAC160         -xxxxe -                                   
+                         HMAC256         Invalid     If keyUsage is omitted, the platform will assume all keyUsages
+                      keyUsage - list of File name   corresponding to the keyParam. 
                       enums, unordered - -xxxxd -                                   
-                      optional          Invalid                                     
-                         ENCRYPT        key type                                    
+                      optional           Invalid                                    
+                         ENCRYPT         key type                                   
                          DECRYPT                                                    
                          SIGN                                                       
                          VERIFY                                                     
                          DERIVE                                                     
                          WRAP                                                       
                          UNWRAP                                                     
-       2  Crypto generateKe          None   Yes  No Generates an ephemeral or application-scoped Diffie-Hellman public
-               yPair  algorithm - enum privateK     /private key pair for subsequent AUTH_DH derivation.
-                         AUTH_DH eyId -                                             
-                                 unsigned                                           
-                    Optional parameter for publicK                                  
-                    AUTH_DH algo: eyId -            Mapping from Netflix APIs:      
-                                 unsigned                                           
-                    {                               generatorG; // from base_buf    
-                      primePDataOffset -            primeP; // from modulus         
+       2  Crypto generateKe           None   Yes  No Generates an ephemeral or application-scoped Diffie-Hellman
+               yPair  algorithm - enum privateKeyId  public/private key pair. Can be used for subsequent AUTH_DH
+                         AUTH_DH - unsigned          derivation.                    
+                                 publicKeyId                                        
+                    Optional parameter for - unsigned                               
+                    DH algorithm(s):                                                
+                                                     Mapping from Netflix APIs:     
+                    {                                                               
+                                                     generatorG; // from base_buf   
+                      primeP - list of                                              
+                      bytes, ordered                 primeP; // from modulus        
+                      (most-significant                                             
+                      one first)                                                    
+                      generatorG -                                                  
                       unsigned                                                      
-                      primePDataLength -                                            
-                      unsigned                                                      
-                      generatorGDataOffs                                            
-                      et - unsigned                                                 
-                      generatorGDataLeng                                            
-                      th - unsigned                                                 
                     }                                                               
                     Optional parameter for                                          
                     RSA algo (not supported,                                        
@@ -198,6 +196,9 @@ corrupted |  |
 ### Table 1
 
 ```text
+4 | Specific | -
+xxxxb | File to be loaded is not available or
+corrupted |  | 
 5 |  | -
 xxxxc | File name does not represent valid
 key name |  | 
@@ -247,8 +248,8 @@ File name
 -xxxxd -
 Invalid
 key type | Yes | No | Generate symmetric algorithm key file, load it into key store and
-provide handle for further access. Generated key this way shall be
-considered local to the application generating it - shall not be
+provide handle for further access. Generated key this way shall
+be considered local to the application generating it - shall not be
 shared. Not persisted during this call. To use exportKey in case
 persistence is required.
 If keyUsage is omitted, the platform will assume all keyUsages
@@ -257,16 +258,14 @@ corresponding to the keyParam.
 yPair | algorithm - enum
 AUTH_DH
 Optional parameter for
-AUTH_DH algo:
+DH algorithm(s):
 {
-primePDataOffset -
+primeP - list of
+bytes, ordered
+(most-significant
+one first)
+generatorG -
 unsigned
-primePDataLength -
-unsigned
-generatorGDataOffs
-et - unsigned
-generatorGDataLeng
-th - unsigned
 }
 Optional parameter for
 RSA algo (not supported,
@@ -276,13 +275,12 @@ modulusBits -
 unsigned
 publicExponent
 - unsigned
-} | privateK
-eyId -
-unsigned
-publicK
-eyId -
-unsigned | None | Yes | No | Generates an ephemeral or application-scoped Diffie-Hellman public
-/private key pair for subsequent AUTH_DH derivation.
+} | privateKeyId
+- unsigned
+publicKeyId
+- unsigned | None | Yes | No | Generates an ephemeral or application-scoped Diffie-Hellman
+public/private key pair. Can be used for subsequent AUTH_DH
+derivation.
 Mapping from Netflix APIs:
 generatorG; // from base_buf
 primeP; // from modulus
@@ -291,44 +289,109 @@ primeP; // from modulus
 ## Page 3
 
 ```text
-3  Crypto loadKey                    Yes  No Load a pre-provisioned key by locator
-                      keyName - string, unsigne -xxxxb -                            
-                      locator that points to d Not                                  
-                      a key that is pre- - keyId available                          
-                      provisioned (Refere or                                        
-                      provisionType - nce to corrupted                              
-                      enum - optional the -xxxxc -                                  
-                         pre-    loaded Does not                                    
-                         provisioned key) represent                                 
-                         (global)       valid key                                   
-       4  Crypto unloadKey     None  None   Yes  No Delete key from key store (may mean unload key from TA if used).
-                      keyId - unsigned                                              
-       5  Crypto keyExists                  Yes  No Returns true if a valid key exists (loaded to be used) with the key
+3  Crypto loadKey                     Yes  No Load a pre-provisioned key by locator
+                      keyName - string, unsigned -xxxxb -                           
+                      locator that points - keyId Not                               
+                      to a key that is pre- (Reference available                    
+                      provisioned to the or                                         
+                      provisionType - loaded key) corrupted                         
+                      enum - optional    -xxxxc -                                   
+                         pre-            Does not                                   
+                         provisioned     represent                                  
+                         (global)        valid key                                  
+       4  Crypto unloadKey     None   None   Yes  No Delete key from key store (may mean unload key from TA if
+                      keyId - unsigned               used).                         
+       5  Crypto keyExists                   Yes  No Returns true if a valid key exists (loaded to be used) with the key
                       keyName - string bool -xxxxh - name. Returns false otherwise. 
-                                 unsigne Authentic                                  
-                                 d -    ation                                       
-                                 keyId  failure
+                                 unsigned - Authentic                               
+                                 keyId   ation                                      
+                                         failure                                    
+       6  Crypto getKeyInfo                  Yes  No Get key info / size from keystore
+                      keyId - unsigned keyType - -xxxxe -                           
+                                 enum    Invalid                                    
+                                   PUBL  key                                        
+                                   IC                                               
+                                   PRIV                                             
+                                   ATE                                              
+                                   SYM                                              
+                                   METR                                             
+                                   IC                                               
+                                 keyUsage -                                         
+                                 list of                                            
+                                 enums,                                             
+                                 unordered                                          
+                                   ENCR                                             
+                                   YPT                                              
+                                   DECR                                             
+                                   YPT                                              
+                                   SIGN                                             
+                                   VERI                                             
+                                   FY                                               
+                                   DERI                                             
+                                   VE                                               
+                                   WRAP                                             
+                                   UNW                                              
+                                   RAP                                              
+                                 keyAlgo -                                          
+                                 enum                                               
+                                   AES_                                             
+                                   CBC                                              
+                                   AES_                                             
+                                   CTR                                              
+                                   SHA2                                             
+                                   56                                               
+                                   SHA3                                             
+                                   84                                               
+                                   SHA5                                             
+                                   12                                               
+                                   AUTH                                             
+                                   _DH                                              
+                                   DH                                               
+       7  Crypto flushKeys None None  None   Yes  No Unloads all the keys loaded until now. They cannot be used
+                                                     again. Returns INVALID_KEY error on further key usage.
+       8  Crypto importKey                   Yes  No Load the exported key material from the same device / platform
+                      keyType - enum keyId - -xxxxk - into the key store.           
+                         PUBLIC  unsigned Key                                       
+                         PRIVATE (Reference Provision  Verifies integrity and device binding before creating a key
+                         SYMMETRIC to the Error        Rejects corrupted or foreign-device blobs
+                      Import/Export Type loaded key)   Does not create a partially usable key on failure
+                      - enum                           May return a different key ID from the original
+                         Protected                                                  
+                         Clear                                                      
+                      Key blob to be                                                
+                      imported - device-                                            
+                      bound, integrity-                                             
+                      protected,                                                    
+                      confidentiality-                                              
+                      protected blob                                                
+       9  Crypto exportKey                   Yes  No Exports the key material for usage by the platform after an import.
+                      keyId - unsigned keyBlob - -xxxxm -                           
+                      Import/Export Type list of bytes, Sealed Protected export shall preserve key material and all platform key
+                      - enum     ordered Key         metadata required to restore equivalent key behavior. The
+                         Protected (most- Cannot     returned blob shall be device-bound, integrity-protected, and
+                         Clear   significant Export  confidentiality-protected.     
+                                 one first) Error                                   
+                                         -xxxxe -                                   
+                                         Invalid                                    
+                                         key
 ```
 
 ### Table 1
 
 ```text
 3 | Crypto | loadKey | keyName - string,
-locator that points to
-a key that is pre-
+locator that points
+to a key that is pre-
 provisioned
 provisionType -
 enum - optional
 pre-
 provisioned
-(global) | unsigne
-d
+(global) | unsigned
 - keyId
-(Refere
-nce to
-the
-loaded
-key) | -xxxxb -
+(Reference
+to the
+loaded key) | -xxxxb -
 Not
 available
 or
@@ -337,304 +400,65 @@ corrupted
 Does not
 represent
 valid key | Yes | No | Load a pre-provisioned key by locator
-4 | Crypto | unloadKey | keyId - unsigned | None | None | Yes | No | Delete key from key store (may mean unload key from TA if used).
+4 | Crypto | unloadKey | keyId - unsigned | None | None | Yes | No | Delete key from key store (may mean unload key from TA if
+used).
 5 | Crypto | keyExists | keyName - string | bool
-unsigne
-d -
+unsigned -
 keyId | -xxxxh -
 Authentic
 ation
 failure | Yes | No | Returns true if a valid key exists (loaded to be used) with the key
 name. Returns false otherwise.
-```
-
-## Page 4
-
-```text
-6  Crypto getKeyInfo                 Yes  No Get key info / size from keystore
-                      keyId - unsigned keyType -xxxxe -                             
-                                 - enum Invalid                                     
-                                    P   key                                         
-                                    U                                               
-                                    B                                               
-                                    LIC                                             
-                                    P                                               
-                                    RI                                              
-                                    V                                               
-                                    A                                               
-                                    TE                                              
-                                    S                                               
-                                    Y                                               
-                                    M                                               
-                                    M                                               
-                                    E                                               
-                                    T                                               
-                                    RIC                                             
-                                 keyUsa                                             
-                                 ge -list                                           
-                                 of                                                 
-                                 enums,                                             
-                                 unorder                                            
-                                 ed                                                 
-                                    E                                               
-                                    N                                               
-                                    C                                               
-                                    R                                               
-                                    Y                                               
-                                    PT                                              
-                                    D                                               
-                                    E                                               
-                                    C                                               
-                                    R                                               
-                                    Y                                               
-                                    PT                                              
-                                    SI                                              
-                                    GN                                              
-                                    V                                               
-                                    E                                               
-                                    RI                                              
-                                    FY                                              
-                                    D                                               
-                                    E                                               
-                                    RI                                              
-                                    VE                                              
-                                    W                                               
-                                    R                                               
-                                    AP                                              
-                                    U                                               
-                                    N                                               
-                                    W                                               
-                                    R                                               
-                                    A                                               
-                                    P                                               
-                                 keyAlgo                                            
-                                 - enum                                             
-                                    A                                               
-                                    E                                               
-                                    S                                               
-                                    _                                               
-                                    C                                               
-                                    BC                                              
-                                    A                                               
-                                    E                                               
-                                    S                                               
-                                    _                                               
-                                    C                                               
-                                    TR                                              
-                                    S                                               
-                                    H                                               
-                                    A                                               
-                                    2                                               
-                                    56                                              
-                                    S                                               
-                                    H                                               
-                                    A                                               
-                                    3                                               
-                                    84                                              
-                                    S                                               
-                                    H                                               
-                                    A                                               
-                                    5                                               
-                                    12                                              
-                                    A                                               
-                                    U                                               
-                                    T                                               
-                                    H                                               
-                                    _                                               
-                                    DH                                              
-                                    DH                                              
-       7  Crypto flushKeys None None None   Yes  No Unloads all the keys loaded until now. They cannot be used again.
-                                                    Returns INVALID_KEY error on further key usage.
-```
-
-### Table 1
-
-```text
-6 | Crypto | getKeyInfo | keyId - unsigned | keyType
-- enum
-P
-U
-B
-LIC
-P
-RI
-V
-A
-TE
-S
-Y
-M
-M
-E
-T
-RIC
-keyUsa
-ge -list
-of
+6 | Crypto | getKeyInfo | keyId - unsigned | keyType -
+enum
+PUBL
+IC
+PRIV
+ATE
+SYM
+METR
+IC
+keyUsage -
+list of
 enums,
-unorder
-ed
-E
-N
-C
-R
-Y
-PT
-D
-E
-C
-R
-Y
-PT
-SI
-GN
-V
-E
-RI
+unordered
+ENCR
+YPT
+DECR
+YPT
+SIGN
+VERI
 FY
-D
-E
-RI
+DERI
 VE
-W
-R
-AP
-U
-N
-W
-R
-A
-P
-keyAlgo
-- enum
-A
-E
-S
-_
-C
-BC
-A
-E
-S
-_
-C
-TR
-S
-H
-A
-2
+WRAP
+UNW
+RAP
+keyAlgo -
+enum
+AES_
+CBC
+AES_
+CTR
+SHA2
 56
-S
-H
-A
-3
+SHA3
 84
-S
-H
-A
-5
+SHA5
 12
-A
-U
-T
-H
-_
-DH
+AUTH
+_DH
 DH | -xxxxe -
 Invalid
 key | Yes | No | Get key info / size from keystore
-7 | Crypto | flushKeys | None | None | None | Yes | No | Unloads all the keys loaded until now. They cannot be used again.
-Returns INVALID_KEY error on further key usage.
-```
-
-## Page 5
-
-```text
-8  Crypto importKey                  Yes  No Load the exported key material from the same device / platform into
-                      keyType - enum keyId - -xxxxk - the key store.                
-                         PUBLIC  unsigne Key                                        
-                         PRIVATE d      Provision     Verifies integrity and device binding before creating a key
-                         SYMMETRIC (Refere Error      Rejects corrupted or foreign-device blobs
-                      Import/Export Type nce to       Does not create a partially usable key on failure
-                         Protected the                May return a different key ID from the original
-                         Clear   loaded                                             
-                      Key blob to be key)                                           
-                      imported - device-                                            
-                      bound, integrity-                                             
-                      protected,                                                    
-                      confidentiality-                                              
-                      protected blob                                                
-       9  Crypto exportKey                  Yes  No Exports the key material for usage by the platform after an import.
-                      keyId - unsigned keyBlob -xxxxm -                             
-                      Import/Export Type - - list of Sealed Protected export shall preserve key material and all platform key
-                      enum       unsigne Key        metadata required to restore equivalent key behavior. The returned
-                         Protected d,   Cannot      blob shall be device-bound, integrity-protected, and confidentiality-
-                         Clear   ordered. Export    protected.                      
-                                        Error                                       
-                                        -xxxxe -                                    
-                                        Invalid                                     
-                                        key                                         
-       10 Crypto sign                       Yes  No Calculate the MAC / signature value and returns.
-                      algorithm - enum outputD -xxxxc /                             
-                         HMAC    ataOffse Invalid   keyId shall match with a loaded key compatible with the selected
-                      keyId - unsigned t - key      algorithm.                      
-                      (Reference to the unsigned -xxxxd /                           
-                      loaded key) outputD Invalid   Examples:                       
-                      digestAlgorithm - ataLeng key type                            
-                      enum       th -   -xxxxf /    - HMAC: secret symmetric key    
-                         SHA-256 unsigned Session                                   
-                      inputDataOffset - to be                                       
-                      unsigned          reinitialized                               
-                      inputDataLength - -xxxxl -                                    
-                      unsigned          Output                                      
-                                        buffer too                                  
-                                        small                                       
-       11 Crypto verify                     Yes  No Calculate the MAC / signature value and verifies if the expected
-                      algorithm - enum bool - -xxxxx / signature matches. Returns true if verification is successful or
-                         HMAC    verificati Invalid returns false.                  
-                      keyId - unsigned (Re on key                                   
-                      ference to the status -xxxxd / keyId shall match with a loaded key compatible with the selected
-                      loaded key)       Invalid     algorithm.                      
-                      digestAlgorithm - key type                                    
-                      enum              -xxxxy /    Examples:                       
-                         SHA256         Session                                     
-                      inputDataOffset - to be       - HMAC: secret symmetric key    
-                      unsigned          reinitialized                               
-                      inputDataLength -                                             
-                      unsigned                                                      
-                      expectedSignatureOf                                           
-                      fset - unsigned                                               
-                      expectedSignatureLe                                           
-                      ngth - unsigned                                               
-       12 Crypto encrypt                    Yes  No Returns the data after encryption. Input data to encrypt shall not
-                      cipherAlgorithm - encrypt -xxxxi - exceed 1 MB of size.       
-                      enum       DataOff Invalid                                    
-                         AES_CBC set -  Init Data   Length of encrypted data is returned as 0 on any errors.
-                      keyId - unsigned unsigned length                              
-                      (Reference to the encrypt -xxxxj - For AES_CBC algorithm:     
-                      loaded key) DataLen Input                                     
-                      initDataOffset - gth - data size Expects IV as initData of 16 bytes in length
-                      unsigned (optional) unsigned exceeded Null/missing IV: invalid
-                      InitDataLength -  the           All-zero 16-byte IV: syntactically valid, though generally
-                      unsigned (optional) supported   discouraged                   
-                      inputDataOffset - limits        inputData contains the buffer to be encrypted
-                      unsigned          -xxxxl -      Performs no padding. Input length must be a multiple of 16
-                      inputDataLength - Output                                      
-                      unsigned          buffer too  For other algorithms, in future:
-                                        small                                       
-                                        -xxxxe -    Nonce can be passed as initData as well.
-                                        Invalid                                     
-                                        key
-```
-
-### Table 1
-
-```text
+7 | Crypto | flushKeys | None | None | None | Yes | No | Unloads all the keys loaded until now. They cannot be used
+again. Returns INVALID_KEY error on further key usage.
 8 | Crypto | importKey | keyType - enum
 PUBLIC
 PRIVATE
 SYMMETRIC
 Import/Export Type
+- enum
 Protected
 Clear
 Key blob to be
@@ -643,30 +467,28 @@ bound, integrity-
 protected,
 confidentiality-
 protected blob | keyId -
-unsigne
-d
-(Refere
-nce to
-the
-loaded
-key) | -xxxxk -
+unsigned
+(Reference
+to the
+loaded key) | -xxxxk -
 Key
 Provision
-Error | Yes | No | Load the exported key material from the same device / platform into
-the key store.
+Error | Yes | No | Load the exported key material from the same device / platform
+into the key store.
 Verifies integrity and device binding before creating a key
 Rejects corrupted or foreign-device blobs
 Does not create a partially usable key on failure
 May return a different key ID from the original
 9 | Crypto | exportKey | keyId - unsigned
-Import/Export Type -
-enum
+Import/Export Type
+- enum
 Protected
-Clear | keyBlob
-- list of
-unsigne
-d,
-ordered. | -xxxxm -
+Clear | keyBlob -
+list of bytes,
+ordered
+(most-
+significant
+one first) | -xxxxm -
 Sealed
 Key
 Cannot
@@ -676,9 +498,103 @@ Error
 Invalid
 key | Yes | No | Exports the key material for usage by the platform after an import.
 Protected export shall preserve key material and all platform key
-metadata required to restore equivalent key behavior. The returned
-blob shall be device-bound, integrity-protected, and confidentiality-
-protected.
+metadata required to restore equivalent key behavior. The
+returned blob shall be device-bound, integrity-protected, and
+confidentiality-protected.
+```
+
+## Page 4
+
+```text
+10 Crypto sign                        Yes  No Calculate the MAC / signature value and returns.
+                      algorithm - enum outputData -xxxxc /                          
+                         HMAC    Offset - Invalid    keyId shall match with a loaded key compatible with the selected
+                      keyId - unsigned unsigned key  algorithm.                     
+                      (Reference to the outputDataL -xxxxd /                        
+                      loaded key) ength - Invalid    Examples:                      
+                      digestAlgorithm - unsigned key type                           
+                      enum               -xxxxf /    - HMAC: secret symmetric key   
+                         SHA-256         Session                                    
+                      inputDataOffset -  to be                                      
+                      unsigned           reinitializ                                
+                      inputDataLength -  ed                                         
+                      unsigned           -xxxxl -                                   
+                                         Output                                     
+                                         buffer                                     
+                                         too small                                  
+       11 Crypto verify                      Yes  No Calculate the MAC / signature value and verifies if the expected
+                      algorithm - enum bool - -xxxxx / signature matches. Returns true if verification is successful or
+                         HMAC    verification Invalid returns false.                
+                      keyId - unsigned (R status key                                
+                      eference to the    -xxxxd /    keyId shall match with a loaded key compatible with the selected
+                      loaded key)        Invalid     algorithm.                     
+                      digestAlgorithm -  key type                                   
+                      enum               -xxxxy /    Examples:                      
+                         SHA256          Session                                    
+                      inputDataOffset -  to be       - HMAC: secret symmetric key   
+                      unsigned           reinitializ                                
+                      inputDataLength -  ed                                         
+                      unsigned                                                      
+                      expectedSignature                                             
+                      Offset - unsigned                                             
+                      expectedSignatureL                                            
+                      ength - unsigned                                              
+       12 Crypto encrypt                     Yes  No Returns the data after encryption. Input data to encrypt shall not
+                      cipherAlgorithm - encryptData -xxxxi - exceed 1 MB of size.   
+                      enum       Offset - Invalid                                   
+                         AES_CBC unsigned Init Data  Length of encrypted data is returned as 0 on any errors.
+                      keyId - unsigned encryptData length                           
+                      (Reference to the Length - -xxxxj - For AES_CBC algorithm:    
+                      loaded key) unsigned Input                                    
+                      initDataOffset -   data size     Expects IV as initData of 16 bytes in length
+                      unsigned (optional) exceeded     Null/missing IV: invalid     
+                      InitDataLength -   the           All-zero 16-byte IV: syntactically valid, though generally
+                      unsigned (optional) supporte     discouraged                  
+                      inputDataOffset -  d limits      inputData contains the buffer to be encrypted
+                      unsigned           -xxxxl -      Performs no padding. Input length must be a multiple of 16
+                      inputDataLength -  Output                                     
+                      unsigned           buffer      For other algorithms, in future:
+                                         too small                                  
+                                         -xxxxe -    Nonce can be passed as initData as well.
+                                         Invalid                                    
+                                         key                                        
+       13 Crypto decrypt                     Yes  No Returns the decrypted clear data. Input data to decrypt shall not
+                      algorithm - enum outputData -xxxxj - exceed 1.5 MB of data.   
+                         AES_CBC Offset - Input                                     
+                      keyId - unsigned unsigned data size length of output data is returned as 0 on any errors
+                      (Reference to the outputDataL exceeded                        
+                      loaded key) ength - the        For AES_CBC algorithm:         
+                      initDataOffset - unsigned supporte                            
+                      unsigned           d limits      Expects IV as initData of 16 bytes in length
+                      initDataLength -   -xxxxl -      Null/missing IV: invalid     
+                      unsigned           Output        All-zero 16-byte IV: syntactically valid, though generally
+                      encryptDataOffset - buffer       discouraged                  
+                      unsigned           too small     inputData contains the buffer to be decrypted.
+                      encryptDataLength  -xxxxe -                                   
+                      - unsigned         Invalid                                    
+                                         key                                        
+       14 Crypto deriveSessi          None   Yes  No Performs authenticated DH key derivation (Authenticated Diffie-
+               onKeys algorithm - enum encryptionK   Hellman)                       
+                         AUTH_DH eyId -                                             
+                      privateKeyId - unsigned                                       
+                      unsigned   hmacKeyId                                          
+                      peerPublicKeyId - - unsigned                                  
+                      unsigned   wrappingKe                                         
+                      derivationKeyId - yId -                                       
+                      unsigned   unsigned                                           
+       15 Crypto generateRa                  Yes  No Returns cryptographically random data of specified length.
+               ndom   numOfBytes - randomValu -xxxxh - Random value encoded is of length passed in as parameter
+                      Number of bytes e - list of Authentic                         
+                                 bytes,  ation                                      
+                                 ordered failure                                    
+                                 (most-  -xxxxa -                                   
+                                 significant Operation                              
+                                 one first) failed
+```
+
+### Table 1
+
+```text
 10 | Crypto | sign | algorithm - enum
 HMAC
 keyId - unsigned
@@ -690,13 +606,11 @@ SHA-256
 inputDataOffset -
 unsigned
 inputDataLength -
-unsigned | outputD
-ataOffse
-t -
+unsigned | outputData
+Offset -
 unsigned
-outputD
-ataLeng
-th -
+outputDataL
+ength -
 unsigned | -xxxxc /
 Invalid
 key
@@ -706,19 +620,20 @@ key type
 -xxxxf /
 Session
 to be
-reinitialized
+reinitializ
+ed
 -xxxxl -
 Output
-buffer too
-small | Yes | No | Calculate the MAC / signature value and returns.
+buffer
+too small | Yes | No | Calculate the MAC / signature value and returns.
 keyId shall match with a loaded key compatible with the selected
 algorithm.
 Examples:
 - HMAC: secret symmetric key
 11 | Crypto | verify | algorithm - enum
 HMAC
-keyId - unsigned (Re
-ference to the
+keyId - unsigned (R
+eference to the
 loaded key)
 digestAlgorithm -
 enum
@@ -727,12 +642,11 @@ inputDataOffset -
 unsigned
 inputDataLength -
 unsigned
-expectedSignatureOf
-fset - unsigned
-expectedSignatureLe
-ngth - unsigned | bool -
-verificati
-on
+expectedSignature
+Offset - unsigned
+expectedSignatureL
+ength - unsigned | bool -
+verification
 status | -xxxxx /
 Invalid
 key
@@ -742,7 +656,8 @@ key type
 -xxxxy /
 Session
 to be
-reinitialized | Yes | No | Calculate the MAC / signature value and verifies if the expected
+reinitializ
+ed | Yes | No | Calculate the MAC / signature value and verifies if the expected
 signature matches. Returns true if verification is successful or
 returns false.
 keyId shall match with a loaded key compatible with the selected
@@ -762,13 +677,11 @@ unsigned (optional)
 inputDataOffset -
 unsigned
 inputDataLength -
-unsigned | encrypt
-DataOff
-set -
+unsigned | encryptData
+Offset -
 unsigned
-encrypt
-DataLen
-gth -
+encryptData
+Length -
 unsigned | -xxxxi -
 Invalid
 Init Data
@@ -778,12 +691,12 @@ Input
 data size
 exceeded
 the
-supported
-limits
+supporte
+d limits
 -xxxxl -
 Output
-buffer too
-small
+buffer
+too small
 -xxxxe -
 Invalid
 key | Yes | No | Returns the data after encryption. Input data to encrypt shall not
@@ -798,81 +711,34 @@ inputData contains the buffer to be encrypted
 Performs no padding. Input length must be a multiple of 16
 For other algorithms, in future:
 Nonce can be passed as initData as well.
-```
-
-## Page 6
-
-```text
-13 Crypto decrypt                    Yes  No Returns the decrypted clear data. Input data to decrypt shall not
-                      algorithm - enum outputD -xxxxj - exceed 1.5 MB of data.      
-                         AES_CBC ataOffse Input                                     
-                      keyId - unsigned t - data size length of output data is returned as 0 on any errors
-                      (Reference to the unsigned exceeded                           
-                      loaded key) outputD the       For AES_CBC algorithm:          
-                      initVectorOffset - ataLeng supported                          
-                      unsigned   th -   limits        Expects IV as initData of 16 bytes in length
-                      initVectorLength - unsigned -xxxxl - Null/missing IV: invalid 
-                      unsigned          Output        All-zero 16-byte IV: syntactically valid, though generally
-                      encryptDataOffset - buffer too  discouraged                   
-                      unsigned          small         inputData contains the buffer to be decrypted.
-                      encryptDataLength - -xxxxe -                                  
-                      unsigned          Invalid                                     
-                                        key                                         
-       14 Crypto deriveSessi         None   Yes  No Performs authenticated DH key derivation (Authenticated Diffie-
-               onKeys algorithm - enum encrypti     Hellman)                        
-                         AUTH_DH onKeyId                                            
-                      privateKeyId - -                                              
-                      unsigned   unsigned                                           
-                      peerPublicKeyData - hmacKe                                    
-                      list of unsigned, yId -                                       
-                      ordered.   unsigned                                           
-                      derivationKeyId - wrappin                                     
-                      unsigned   gKeyId                                             
-                                 -                                                  
-                                 unsigned                                           
-       15 Crypto generateRa                 Yes  No Returns cryptographically random data of specified length. Random
-               ndom   Number of bytes random -xxxxh - value encoded is of length passed in as parameter
-                                 Value - Authentic                                  
-                                 list of ation                                      
-                                 unsigne failure                                    
-                                 d,     -xxxxa -                                    
-                                 ordered. Operation                                 
-                                        failed
-```
-
-### Table 1
-
-```text
 13 | Crypto | decrypt | algorithm - enum
 AES_CBC
 keyId - unsigned
 (Reference to the
 loaded key)
-initVectorOffset -
+initDataOffset -
 unsigned
-initVectorLength -
+initDataLength -
 unsigned
 encryptDataOffset -
 unsigned
-encryptDataLength -
-unsigned | outputD
-ataOffse
-t -
+encryptDataLength
+- unsigned | outputData
+Offset -
 unsigned
-outputD
-ataLeng
-th -
+outputDataL
+ength -
 unsigned | -xxxxj -
 Input
 data size
 exceeded
 the
-supported
-limits
+supporte
+d limits
 -xxxxl -
 Output
-buffer too
-small
+buffer
+too small
 -xxxxe -
 Invalid
 key | Yes | No | Returns the decrypted clear data. Input data to decrypt shall not
@@ -889,34 +755,38 @@ onKeys | algorithm - enum
 AUTH_DH
 privateKeyId -
 unsigned
-peerPublicKeyData -
-list of unsigned,
-ordered.
+peerPublicKeyId -
+unsigned
 derivationKeyId -
-unsigned | encrypti
-onKeyId
--
+unsigned | encryptionK
+eyId -
 unsigned
-hmacKe
+hmacKeyId
+- unsigned
+wrappingKe
 yId -
-unsigned
-wrappin
-gKeyId
--
 unsigned | None | Yes | No | Performs authenticated DH key derivation (Authenticated Diffie-
 Hellman)
 15 | Crypto | generateRa
-ndom | Number of bytes | random
-Value -
-list of
-unsigne
-d,
-ordered. | -xxxxh -
+ndom | numOfBytes -
+Number of bytes | randomValu
+e - list of
+bytes,
+ordered
+(most-
+significant
+one first) | -xxxxh -
 Authentic
 ation
 failure
 -xxxxa -
 Operation
-failed | Yes | No | Returns cryptographically random data of specified length. Random
-value encoded is of length passed in as parameter
+failed | Yes | No | Returns cryptographically random data of specified length.
+Random value encoded is of length passed in as parameter
+```
+
+## Page 5
+
+```text
+
 ```

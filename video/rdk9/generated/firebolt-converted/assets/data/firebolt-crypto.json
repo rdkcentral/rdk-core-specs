@@ -1,0 +1,1402 @@
+{
+  "schemaVersion": "1.0",
+  "hero": {
+    "eyebrow": "Firebolt 9",
+    "title": "Firebolt 9 Crypto API Specification",
+    "description": "Standardized Firebolt 9 Crypto APIs.",
+    "status": "Draft"
+  },
+  "source": {
+    "label": "Firebolt 9 Crypto API Specifications.pdf",
+    "href": "assets/pdf/Firebolt 9 Crypto API Specifications.pdf"
+  },
+  "blocks": [
+    {
+      "type": "section",
+      "classes": "api-spec-content",
+      "blocks": [
+        {
+          "type": "toolbar",
+          "target": "api-methods",
+          "classes": "northbound-toolbar",
+          "search": {
+            "placeholder": "Search APIs"
+          },
+          "filters": [
+            {
+              "key": "module",
+              "column": 0,
+              "allLabel": "All modules",
+              "options": [
+                "Crypto"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "reference",
+          "title": "References",
+          "items": [
+            {
+              "label": "Interpretation",
+              "ref": "reference-interpretation"
+            },
+            {
+              "label": "Types",
+              "ref": "reference-types"
+            },
+            {
+              "label": "Error values",
+              "ref": "reference-error-values"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "id": "api-methods",
+          "columns": [
+            {
+              "key": "module",
+              "label": "Module"
+            },
+            {
+              "key": "methods",
+              "label": "Methods",
+              "wrap": "preline"
+            },
+            {
+              "key": "details",
+              "label": "View Details"
+            }
+          ],
+          "rows": [
+            {
+              "module": "Crypto",
+              "methods": "generateKey",
+              "details": {
+                "type": "actions",
+                "plain": true,
+                "items": [
+                  {
+                    "label": "View Details",
+                    "ref": "api-0"
+                  }
+                ]
+              }
+            },
+            {
+              "module": "Crypto",
+              "methods": "generateKeyPair",
+              "details": {
+                "type": "actions",
+                "plain": true,
+                "items": [
+                  {
+                    "label": "View Details",
+                    "ref": "api-1"
+                  }
+                ]
+              }
+            },
+            {
+              "module": "Crypto",
+              "methods": "loadKey",
+              "details": {
+                "type": "actions",
+                "plain": true,
+                "items": [
+                  {
+                    "label": "View Details",
+                    "ref": "api-2"
+                  }
+                ]
+              }
+            },
+            {
+              "module": "Crypto",
+              "methods": "unloadKey",
+              "details": {
+                "type": "actions",
+                "plain": true,
+                "items": [
+                  {
+                    "label": "View Details",
+                    "ref": "api-3"
+                  }
+                ]
+              }
+            },
+            {
+              "module": "Crypto",
+              "methods": "keyExists",
+              "details": {
+                "type": "actions",
+                "plain": true,
+                "items": [
+                  {
+                    "label": "View Details",
+                    "ref": "api-4"
+                  }
+                ]
+              }
+            },
+            {
+              "module": "Crypto",
+              "methods": "getKeyInfo",
+              "details": {
+                "type": "actions",
+                "plain": true,
+                "items": [
+                  {
+                    "label": "View Details",
+                    "ref": "api-5"
+                  }
+                ]
+              }
+            },
+            {
+              "module": "Crypto",
+              "methods": "flushKeys",
+              "details": {
+                "type": "actions",
+                "plain": true,
+                "items": [
+                  {
+                    "label": "View Details",
+                    "ref": "api-6"
+                  }
+                ]
+              }
+            },
+            {
+              "module": "Crypto",
+              "methods": "importKey",
+              "details": {
+                "type": "actions",
+                "plain": true,
+                "items": [
+                  {
+                    "label": "View Details",
+                    "ref": "api-7"
+                  }
+                ]
+              }
+            },
+            {
+              "module": "Crypto",
+              "methods": "exportKey",
+              "details": {
+                "type": "actions",
+                "plain": true,
+                "items": [
+                  {
+                    "label": "View Details",
+                    "ref": "api-8"
+                  }
+                ]
+              }
+            },
+            {
+              "module": "Crypto",
+              "methods": "sign",
+              "details": {
+                "type": "actions",
+                "plain": true,
+                "items": [
+                  {
+                    "label": "View Details",
+                    "ref": "api-9"
+                  }
+                ]
+              }
+            },
+            {
+              "module": "Crypto",
+              "methods": "verify",
+              "details": {
+                "type": "actions",
+                "plain": true,
+                "items": [
+                  {
+                    "label": "View Details",
+                    "ref": "api-10"
+                  }
+                ]
+              }
+            },
+            {
+              "module": "Crypto",
+              "methods": "encrypt",
+              "details": {
+                "type": "actions",
+                "plain": true,
+                "items": [
+                  {
+                    "label": "View Details",
+                    "ref": "api-11"
+                  }
+                ]
+              }
+            },
+            {
+              "module": "Crypto",
+              "methods": "decrypt",
+              "details": {
+                "type": "actions",
+                "plain": true,
+                "items": [
+                  {
+                    "label": "View Details",
+                    "ref": "api-12"
+                  }
+                ]
+              }
+            },
+            {
+              "module": "Crypto",
+              "methods": "deriveSessionKeys",
+              "details": {
+                "type": "actions",
+                "plain": true,
+                "items": [
+                  {
+                    "label": "View Details",
+                    "ref": "api-13"
+                  }
+                ]
+              }
+            },
+            {
+              "module": "Crypto",
+              "methods": "generateRandom",
+              "details": {
+                "type": "actions",
+                "plain": true,
+                "items": [
+                  {
+                    "label": "View Details",
+                    "ref": "api-14"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "definitions": {
+    "reference-interpretation": {
+      "type": "entry",
+      "heading": "Interpretation",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            {
+              "key": "term",
+              "label": "Term"
+            },
+            {
+              "key": "meaning",
+              "label": "Meaning"
+            }
+          ],
+          "rows": [
+            {
+              "term": "enum",
+              "meaning": "an instance of a type that can have one of a pre-defined set of values. Typically represented by a string in JSON-RPC, but an integer in C++"
+            },
+            {
+              "term": "list of",
+              "meaning": "an ordered collection of values"
+            },
+            {
+              "term": "list of... unordered",
+              "meaning": "an unordered collection of values"
+            },
+            {
+              "term": "one of",
+              "meaning": "an instance of a primitive type, such as unsigned or string, that can have one of a pre-defined set of values. Not an enum"
+            },
+            {
+              "term": "monotonic",
+              "meaning": "a numeric value that is greater than the last instance of that attribute"
+            },
+            {
+              "term": "generic error",
+              "meaning": "an error that can be returned by any method call, documented in the Errors section"
+            },
+            {
+              "term": "specific error",
+              "meaning": "an error that can be returned by specific methods, documented along with the method"
+            }
+          ]
+        }
+      ]
+    },
+    "reference-types": {
+      "type": "entry",
+      "heading": "Types",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            {
+              "key": "type",
+              "label": "Type"
+            },
+            {
+              "key": "definition",
+              "label": "Definition"
+            }
+          ],
+          "rows": [
+            {
+              "type": "unsigned",
+              "definition": "32-bit unsigned integer"
+            },
+            {
+              "type": "double",
+              "definition": "64-bit double-precision floating point number"
+            },
+            {
+              "type": "byte",
+              "definition": "8 bit integer"
+            }
+          ]
+        }
+      ]
+    },
+    "reference-error-values": {
+      "type": "entry",
+      "heading": "Error values",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            {
+              "key": "class",
+              "label": "Specific"
+            },
+            {
+              "key": "ID",
+              "label": "ID"
+            },
+            {
+              "key": "Error",
+              "label": "Error"
+            },
+            {
+              "key": "Notes",
+              "label": "Notes"
+            }
+          ],
+          "rows": [
+            {
+              "class": "Generic",
+              "ID": "-xxxxh",
+              "Error": "Authentication Failed",
+              "Notes": "Operation not permitted for specific app credentials - example, when an app tries to use another apps credentials"
+            },
+            {
+              "class": "Generic",
+              "ID": "-xxxxg",
+              "Error": "Invalid Parameters",
+              "Notes": "Null or Invalid parameters"
+            },
+            {
+              "class": "Generic",
+              "ID": "-xxxxa",
+              "Error": "Operation failed",
+              "Notes": "Includes any resourcing errors, operation not allowed / supported, any internal or hardware error"
+            },
+            {
+              "class": "Specific",
+              "ID": "-xxxxb",
+              "Error": "File to be loaded is not available or corrupted",
+              "Notes": ""
+            },
+            {
+              "class": "Specific",
+              "ID": "-xxxxc",
+              "Error": "File name does not represent valid key name",
+              "Notes": ""
+            },
+            {
+              "class": "Specific",
+              "ID": "-xxxxd",
+              "Error": "Invalid key type",
+              "Notes": ""
+            },
+            {
+              "class": "Specific",
+              "ID": "-xxxxe",
+              "Error": "Invalid key",
+              "Notes": ""
+            },
+            {
+              "class": "Specific",
+              "ID": "-xxxxf",
+              "Error": "Session to be reinitialized",
+              "Notes": "The vault session is invalidated. It needs to be reinitialized before next usage."
+            },
+            {
+              "class": "Specific",
+              "ID": "-xxxxi",
+              "Error": "Invalid Init Data",
+              "Notes": "Length of IV or nonce supplied as parameter is not equal to the expected length"
+            },
+            {
+              "class": "Specific",
+              "ID": "-xxxxj",
+              "Error": "Data size exceeded",
+              "Notes": ""
+            },
+            {
+              "class": "Specific",
+              "ID": "-xxxxk",
+              "Error": "Key Provision Error",
+              "Notes": ""
+            },
+            {
+              "class": "Specific",
+              "ID": "-xxxxl",
+              "Error": "Too small output buffer",
+              "Notes": ""
+            },
+            {
+              "class": "Specific",
+              "ID": "-xxxxm",
+              "Error": "Sealed Key Cannot Export Error",
+              "Notes": ""
+            }
+          ]
+        }
+      ]
+    },
+    "api-0": {
+      "type": "apiMethod",
+      "eyebrow": "Module",
+      "module": "Crypto",
+      "method": "generateKey",
+      "support": [
+        {
+          "label": "C++",
+          "state": "supported"
+        },
+        {
+          "label": "JS",
+          "state": "unsupported"
+        }
+      ],
+      "fields": [
+        {
+          "label": "Parameters",
+          "value": {
+            "type": "list",
+            "items": [
+              {
+                "text": "keyParam - enum",
+                "items": [
+                  "AES128",
+                  "AES256",
+                  "HMAC128",
+                  "HMAC160",
+                  "HMAC256"
+                ]
+              },
+              {
+                "text": "keyUsage - list of enums, unordered - optional",
+                "items": [
+                  "ENCRYPT",
+                  "DECRYPT",
+                  "SIGN",
+                  "VERIFY",
+                  "DERIVE",
+                  "WRAP",
+                  "UNWRAP"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "label": "Returns",
+          "value": "keyId - unsigned"
+        },
+        {
+          "label": "Specific errors",
+          "value": {
+            "type": "list",
+            "items": [
+              "-xxxxa - Key Creation Error",
+              "-xxxxe - Invalid File name",
+              "-xxxxd - Invalid key type"
+            ]
+          }
+        }
+      ],
+      "overview": "Generate symmetric algorithm key file, load it into key store and provide handle for further access. Generated key this way shall be considered local to the application generating it - shall not be shared. Not persisted during this call. To use exportKey in case persistence is required.",
+      "trailing": [
+        {
+          "type": "prose",
+          "variant": "spec-entry-overview",
+          "body": "If keyUsage is omitted, the platform will assume all keyUsages corresponding to the keyParam."
+        }
+      ]
+    },
+    "api-1": {
+      "type": "apiMethod",
+      "eyebrow": "Module",
+      "module": "Crypto",
+      "method": "generateKeyPair",
+      "support": [
+        {
+          "label": "C++",
+          "state": "supported"
+        },
+        {
+          "label": "JS",
+          "state": "unsupported"
+        }
+      ],
+      "fields": [
+        {
+          "label": "Parameters",
+          "value": {
+            "type": "list",
+            "items": [
+              {
+                "text": "algorithm - enum",
+                "items": [
+                  "AUTH_DH"
+                ]
+              },
+              {
+                "text": "Optional parameter for DH algorithm(s):",
+                "items": [
+                  "primeP - list of bytes, ordered (most-significant one first)",
+                  "generatorG - unsigned"
+                ]
+              },
+              {
+                "text": "Optional parameter for RSA algo (not supported, just for ex):",
+                "items": [
+                  "modulusBits - unsigned",
+                  "publicExponent - unsigned"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "label": "Returns",
+          "value": {
+            "type": "list",
+            "items": [
+              "privateKeyId - unsigned",
+              "publicKeyId - unsigned"
+            ]
+          }
+        },
+        {
+          "label": "Specific errors",
+          "value": "None"
+        }
+      ],
+      "overview": "Generates an ephemeral or application-scoped Diffie-Hellman public/private key pair. Can be used for subsequent AUTH_DH derivation.",
+      "trailing": [
+        {
+          "type": "prose",
+          "variant": "spec-entry-overview",
+          "body": "Mapping from Netflix APIs:"
+        },
+        {
+          "type": "prose",
+          "variant": "spec-entry-overview",
+          "body": "generatorG; // from base_buf"
+        },
+        {
+          "type": "prose",
+          "variant": "spec-entry-overview",
+          "body": "primeP; // from modulus"
+        }
+      ]
+    },
+    "api-2": {
+      "type": "apiMethod",
+      "eyebrow": "Module",
+      "module": "Crypto",
+      "method": "loadKey",
+      "support": [
+        {
+          "label": "C++",
+          "state": "supported"
+        },
+        {
+          "label": "JS",
+          "state": "unsupported"
+        }
+      ],
+      "fields": [
+        {
+          "label": "Parameters",
+          "value": {
+            "type": "list",
+            "items": [
+              "keyName - string, locator that points to a key that is pre-provisioned",
+              {
+                "text": "provisionType - enum - optional",
+                "items": [
+                  "pre-provisioned (global)"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "label": "Returns",
+          "value": "unsigned - keyId (Reference to the loaded key)"
+        },
+        {
+          "label": "Specific errors",
+          "value": {
+            "type": "list",
+            "items": [
+              "-xxxxb - Not available or corrupted",
+              "-xxxxc - Does not represent valid key"
+            ]
+          }
+        }
+      ],
+      "overview": "Load a pre-provisioned key by locator",
+      "trailing": []
+    },
+    "api-3": {
+      "type": "apiMethod",
+      "eyebrow": "Module",
+      "module": "Crypto",
+      "method": "unloadKey",
+      "support": [
+        {
+          "label": "C++",
+          "state": "supported"
+        },
+        {
+          "label": "JS",
+          "state": "unsupported"
+        }
+      ],
+      "fields": [
+        {
+          "label": "Parameters",
+          "value": "keyId - unsigned"
+        },
+        {
+          "label": "Returns",
+          "value": "None"
+        },
+        {
+          "label": "Specific errors",
+          "value": "None"
+        }
+      ],
+      "overview": "Delete key from key store (may mean unload key from TA if used).",
+      "trailing": []
+    },
+    "api-4": {
+      "type": "apiMethod",
+      "eyebrow": "Module",
+      "module": "Crypto",
+      "method": "keyExists",
+      "support": [
+        {
+          "label": "C++",
+          "state": "supported"
+        },
+        {
+          "label": "JS",
+          "state": "unsupported"
+        }
+      ],
+      "fields": [
+        {
+          "label": "Parameters",
+          "value": "keyName - string"
+        },
+        {
+          "label": "Returns",
+          "value": {
+            "type": "list",
+            "items": [
+              "bool",
+              "unsigned - keyId"
+            ]
+          }
+        },
+        {
+          "label": "Specific errors",
+          "value": "-xxxxh - Authentication failure"
+        }
+      ],
+      "overview": "Returns true if a valid key exists (loaded to be used) with the key name. Returns false otherwise.",
+      "trailing": []
+    },
+    "api-5": {
+      "type": "apiMethod",
+      "eyebrow": "Module",
+      "module": "Crypto",
+      "method": "getKeyInfo",
+      "support": [
+        {
+          "label": "C++",
+          "state": "supported"
+        },
+        {
+          "label": "JS",
+          "state": "unsupported"
+        }
+      ],
+      "fields": [
+        {
+          "label": "Parameters",
+          "value": "keyId - unsigned"
+        },
+        {
+          "label": "Returns",
+          "value": {
+            "type": "list",
+            "items": [
+              {
+                "text": "keyType - enum",
+                "items": [
+                  "PUBLIC",
+                  "PRIVATE",
+                  "SYMMETRIC"
+                ]
+              },
+              {
+                "text": "keyUsage - list of enums, unordered",
+                "items": [
+                  "ENCRYPT",
+                  "DECRYPT",
+                  "SIGN",
+                  "VERIFY",
+                  "DERIVE",
+                  "WRAP",
+                  "UNWRAP"
+                ]
+              },
+              {
+                "text": "keyAlgo - enum",
+                "items": [
+                  "AES_CBC",
+                  "AES_CTR",
+                  "SHA256",
+                  "SHA384",
+                  "SHA512",
+                  "AUTH_DH",
+                  "DH"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "label": "Specific errors",
+          "value": "-xxxxe - Invalid key"
+        }
+      ],
+      "overview": "Get key info / size from keystore",
+      "trailing": []
+    },
+    "api-6": {
+      "type": "apiMethod",
+      "eyebrow": "Module",
+      "module": "Crypto",
+      "method": "flushKeys",
+      "support": [
+        {
+          "label": "C++",
+          "state": "supported"
+        },
+        {
+          "label": "JS",
+          "state": "unsupported"
+        }
+      ],
+      "fields": [
+        {
+          "label": "Parameters",
+          "value": "None"
+        },
+        {
+          "label": "Returns",
+          "value": "None"
+        },
+        {
+          "label": "Specific errors",
+          "value": "None"
+        }
+      ],
+      "overview": "Unloads all the keys loaded until now. They cannot be used again. Returns INVALID_KEY error on further key usage.",
+      "trailing": []
+    },
+    "api-7": {
+      "type": "apiMethod",
+      "eyebrow": "Module",
+      "module": "Crypto",
+      "method": "importKey",
+      "support": [
+        {
+          "label": "C++",
+          "state": "supported"
+        },
+        {
+          "label": "JS",
+          "state": "unsupported"
+        }
+      ],
+      "fields": [
+        {
+          "label": "Parameters",
+          "value": {
+            "type": "list",
+            "items": [
+              {
+                "text": "keyType - enum",
+                "items": [
+                  "PUBLIC",
+                  "PRIVATE",
+                  "SYMMETRIC"
+                ]
+              },
+              {
+                "text": "Import/Export Type - enum",
+                "items": [
+                  "Protected",
+                  "Clear"
+                ]
+              },
+              "Key blob to be imported - device-bound, integrity-protected, confidentiality-protected blob"
+            ]
+          }
+        },
+        {
+          "label": "Returns",
+          "value": "keyId - unsigned (Reference to the loaded key)"
+        },
+        {
+          "label": "Specific errors",
+          "value": "-xxxxk - Key Provision Error"
+        }
+      ],
+      "overview": "Load the exported key material from the same device / platform into the key store.",
+      "trailing": [
+        {
+          "type": "list",
+          "variant": "api-detail-list",
+          "items": [
+            "Verifies integrity and device binding before creating a key",
+            "Rejects corrupted or foreign-device blobs",
+            "Does not create a partially usable key on failure",
+            "May return a different key ID from the original"
+          ]
+        }
+      ]
+    },
+    "api-8": {
+      "type": "apiMethod",
+      "eyebrow": "Module",
+      "module": "Crypto",
+      "method": "exportKey",
+      "support": [
+        {
+          "label": "C++",
+          "state": "supported"
+        },
+        {
+          "label": "JS",
+          "state": "unsupported"
+        }
+      ],
+      "fields": [
+        {
+          "label": "Parameters",
+          "value": {
+            "type": "list",
+            "items": [
+              "keyId - unsigned",
+              {
+                "text": "Import/Export Type - enum",
+                "items": [
+                  "Protected",
+                  "Clear"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "label": "Returns",
+          "value": "keyBlob - list of bytes, ordered (most-significant one first)"
+        },
+        {
+          "label": "Specific errors",
+          "value": {
+            "type": "list",
+            "items": [
+              "-xxxxm - Sealed Key Cannot Export Error",
+              "-xxxxe - Invalid key"
+            ]
+          }
+        }
+      ],
+      "overview": "Exports the key material for usage by the platform after an import.",
+      "trailing": [
+        {
+          "type": "prose",
+          "variant": "spec-entry-overview",
+          "body": "Protected export shall preserve key material and all platform key metadata required to restore equivalent key behavior. The returned blob shall be device-bound, integrity-protected, and confidentiality-protected."
+        }
+      ]
+    },
+    "api-9": {
+      "type": "apiMethod",
+      "eyebrow": "Module",
+      "module": "Crypto",
+      "method": "sign",
+      "support": [
+        {
+          "label": "C++",
+          "state": "supported"
+        },
+        {
+          "label": "JS",
+          "state": "unsupported"
+        }
+      ],
+      "fields": [
+        {
+          "label": "Parameters",
+          "value": {
+            "type": "list",
+            "items": [
+              {
+                "text": "algorithm - enum",
+                "items": [
+                  "HMAC"
+                ]
+              },
+              "keyId - unsigned (Reference to the loaded key)",
+              {
+                "text": "digestAlgorithm - enum",
+                "items": [
+                  "SHA-256"
+                ]
+              },
+              "inputDataOffset - unsigned",
+              "inputDataLength - unsigned"
+            ]
+          }
+        },
+        {
+          "label": "Returns",
+          "value": {
+            "type": "list",
+            "items": [
+              "outputDataOffset - unsigned",
+              "outputDataLength - unsigned"
+            ]
+          }
+        },
+        {
+          "label": "Specific errors",
+          "value": {
+            "type": "list",
+            "items": [
+              "-xxxxc / Invalid key",
+              "-xxxxd / Invalid key type",
+              "-xxxxf / Session to be reinitialized",
+              "-xxxxl - Output buffer too small"
+            ]
+          }
+        }
+      ],
+      "overview": "Calculate the MAC / signature value and returns.",
+      "trailing": [
+        {
+          "type": "prose",
+          "variant": "spec-entry-overview",
+          "body": "keyId shall match with a loaded key compatible with the selected algorithm."
+        },
+        {
+          "type": "prose",
+          "variant": "spec-entry-overview",
+          "body": "Examples:"
+        },
+        {
+          "type": "list",
+          "variant": "api-detail-list",
+          "items": [
+            "HMAC: secret symmetric key"
+          ]
+        }
+      ]
+    },
+    "api-10": {
+      "type": "apiMethod",
+      "eyebrow": "Module",
+      "module": "Crypto",
+      "method": "verify",
+      "support": [
+        {
+          "label": "C++",
+          "state": "supported"
+        },
+        {
+          "label": "JS",
+          "state": "unsupported"
+        }
+      ],
+      "fields": [
+        {
+          "label": "Parameters",
+          "value": {
+            "type": "list",
+            "items": [
+              {
+                "text": "algorithm - enum",
+                "items": [
+                  "HMAC"
+                ]
+              },
+              "keyId - unsigned (Reference to the loaded key)",
+              {
+                "text": "digestAlgorithm - enum",
+                "items": [
+                  "SHA256"
+                ]
+              },
+              "inputDataOffset - unsigned",
+              "inputDataLength - unsigned",
+              "expectedSignatureOffset - unsigned",
+              "expectedSignatureLength - unsigned"
+            ]
+          }
+        },
+        {
+          "label": "Returns",
+          "value": "bool - verification status"
+        },
+        {
+          "label": "Specific errors",
+          "value": {
+            "type": "list",
+            "items": [
+              "-xxxxx / Invalid key",
+              "-xxxxd / Invalid key type",
+              "-xxxxy / Session to be reinitialized"
+            ]
+          }
+        }
+      ],
+      "overview": "Calculate the MAC / signature value and verifies if the expected signature matches. Returns true if verification is successful or returns false.",
+      "trailing": [
+        {
+          "type": "prose",
+          "variant": "spec-entry-overview",
+          "body": "keyId shall match with a loaded key compatible with the selected algorithm."
+        },
+        {
+          "type": "prose",
+          "variant": "spec-entry-overview",
+          "body": "Examples:"
+        },
+        {
+          "type": "list",
+          "variant": "api-detail-list",
+          "items": [
+            "HMAC: secret symmetric key"
+          ]
+        }
+      ]
+    },
+    "api-11": {
+      "type": "apiMethod",
+      "eyebrow": "Module",
+      "module": "Crypto",
+      "method": "encrypt",
+      "support": [
+        {
+          "label": "C++",
+          "state": "supported"
+        },
+        {
+          "label": "JS",
+          "state": "unsupported"
+        }
+      ],
+      "fields": [
+        {
+          "label": "Parameters",
+          "value": {
+            "type": "list",
+            "items": [
+              {
+                "text": "cipherAlgorithm - enum",
+                "items": [
+                  "AES_CBC"
+                ]
+              },
+              "keyId - unsigned (Reference to the loaded key)",
+              "initDataOffset - unsigned (optional)",
+              "InitDataLength - unsigned (optional)",
+              "inputDataOffset - unsigned",
+              "inputDataLength - unsigned"
+            ]
+          }
+        },
+        {
+          "label": "Returns",
+          "value": {
+            "type": "list",
+            "items": [
+              "encryptDataOffset - unsigned",
+              "encryptDataLength - unsigned"
+            ]
+          }
+        },
+        {
+          "label": "Specific errors",
+          "value": {
+            "type": "list",
+            "items": [
+              "-xxxxi - Invalid Init Data length",
+              "-xxxxj - Input data size exceeded the supported limits",
+              "-xxxxl - Output buffer too small",
+              "-xxxxe - Invalid key"
+            ]
+          }
+        }
+      ],
+      "overview": "Returns the data after encryption. Input data to encrypt shall not exceed 1 MB of size.",
+      "trailing": [
+        {
+          "type": "prose",
+          "variant": "spec-entry-overview",
+          "body": "Length of encrypted data is returned as 0 on any errors."
+        },
+        {
+          "type": "prose",
+          "variant": "spec-entry-overview",
+          "body": "For AES_CBC algorithm:"
+        },
+        {
+          "type": "list",
+          "variant": "api-detail-list",
+          "items": [
+            "Expects IV as initData of 16 bytes in length",
+            "Null/missing IV: invalid",
+            "All-zero 16-byte IV: syntactically valid, though generally discouraged",
+            "inputData contains the buffer to be encrypted",
+            "Performs no padding. Input length must be a multiple of 16"
+          ]
+        },
+        {
+          "type": "prose",
+          "variant": "spec-entry-overview",
+          "body": "For other algorithms, in future:"
+        },
+        {
+          "type": "prose",
+          "variant": "spec-entry-overview",
+          "body": "Nonce can be passed as initData as well."
+        }
+      ]
+    },
+    "api-12": {
+      "type": "apiMethod",
+      "eyebrow": "Module",
+      "module": "Crypto",
+      "method": "decrypt",
+      "support": [
+        {
+          "label": "C++",
+          "state": "supported"
+        },
+        {
+          "label": "JS",
+          "state": "unsupported"
+        }
+      ],
+      "fields": [
+        {
+          "label": "Parameters",
+          "value": {
+            "type": "list",
+            "items": [
+              {
+                "text": "algorithm - enum",
+                "items": [
+                  "AES_CBC"
+                ]
+              },
+              "keyId - unsigned (Reference to the loaded key)",
+              "initDataOffset - unsigned",
+              "initDataLength - unsigned",
+              "encryptDataOffset - unsigned",
+              "encryptDataLength - unsigned"
+            ]
+          }
+        },
+        {
+          "label": "Returns",
+          "value": {
+            "type": "list",
+            "items": [
+              "outputDataOffset - unsigned",
+              "outputDataLength - unsigned"
+            ]
+          }
+        },
+        {
+          "label": "Specific errors",
+          "value": {
+            "type": "list",
+            "items": [
+              "-xxxxj - Input data size exceeded the supported limits",
+              "-xxxxl - Output buffer too small",
+              "-xxxxe - Invalid key"
+            ]
+          }
+        }
+      ],
+      "overview": "Returns the decrypted clear data. Input data to decrypt shall not exceed 1.5 MB of data.",
+      "trailing": [
+        {
+          "type": "prose",
+          "variant": "spec-entry-overview",
+          "body": "length of output data is returned as 0 on any errors"
+        },
+        {
+          "type": "prose",
+          "variant": "spec-entry-overview",
+          "body": "For AES_CBC algorithm:"
+        },
+        {
+          "type": "list",
+          "variant": "api-detail-list",
+          "items": [
+            "Expects IV as initData of 16 bytes in length",
+            "Null/missing IV: invalid",
+            "All-zero 16-byte IV: syntactically valid, though generally discouraged",
+            "inputData contains the buffer to be decrypted."
+          ]
+        }
+      ]
+    },
+    "api-13": {
+      "type": "apiMethod",
+      "eyebrow": "Module",
+      "module": "Crypto",
+      "method": "deriveSessionKeys",
+      "support": [
+        {
+          "label": "C++",
+          "state": "supported"
+        },
+        {
+          "label": "JS",
+          "state": "unsupported"
+        }
+      ],
+      "fields": [
+        {
+          "label": "Parameters",
+          "value": {
+            "type": "list",
+            "items": [
+              {
+                "text": "algorithm - enum",
+                "items": [
+                  "AUTH_DH"
+                ]
+              },
+              "privateKeyId - unsigned",
+              "peerPublicKeyId - unsigned",
+              "derivationKeyId - unsigned"
+            ]
+          }
+        },
+        {
+          "label": "Returns",
+          "value": {
+            "type": "list",
+            "items": [
+              "encryptionKeyId - unsigned",
+              "hmacKeyId - unsigned",
+              "wrappingKeyId - unsigned"
+            ]
+          }
+        },
+        {
+          "label": "Specific errors",
+          "value": "None"
+        }
+      ],
+      "overview": "Performs authenticated DH key derivation (Authenticated Diffie-Hellman)",
+      "trailing": []
+    },
+    "api-14": {
+      "type": "apiMethod",
+      "eyebrow": "Module",
+      "module": "Crypto",
+      "method": "generateRandom",
+      "support": [
+        {
+          "label": "C++",
+          "state": "supported"
+        },
+        {
+          "label": "JS",
+          "state": "unsupported"
+        }
+      ],
+      "fields": [
+        {
+          "label": "Parameters",
+          "value": "numOfBytes - Number of bytes"
+        },
+        {
+          "label": "Returns",
+          "value": "randomValue - list of bytes, ordered (most-significant one first)"
+        },
+        {
+          "label": "Specific errors",
+          "value": {
+            "type": "list",
+            "items": [
+              "-xxxxh - Authentication failure",
+              "-xxxxa - Operation failed"
+            ]
+          }
+        }
+      ],
+      "overview": "Returns cryptographically random data of specified length. Random value encoded is of length passed in as parameter",
+      "trailing": []
+    }
+  },
+  "generator": {
+    "name": "firebolt-converter",
+    "mode": "reference-or-new-candidate",
+    "source": {
+      "pdf": "Firebolt 9 Crypto API Specifications.pdf",
+      "sha256": "e3b70b382edfc2b0d50e21e4ca0c74db131b690833e478d80eac537fc1d6e903",
+      "pageCount": 5,
+      "extractedAt": "2026-12-30T20:41:11.318972+00:00"
+    },
+    "note": "Review PDF-derived content before replacing the curated file."
+  }
+}

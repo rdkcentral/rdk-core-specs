@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "pdf-extract-manifest-1.0",
+  "documents": [
+    {
+      "document": "firebolt-crypto",
+      "source": "Firebolt 9 Crypto API Specifications.pdf",
+      "sha256": "e3b70b382edfc2b0d50e21e4ca0c74db131b690833e478d80eac537fc1d6e903"
+    }
+  ]
+}
