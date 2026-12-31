@@ -17,14 +17,6 @@
       "heading": "Standard RCU keys",
       "blocks": [
         {
-          "type": "toolbar",
-          "classes": "spec-toolbar",
-          "target": "standard-keys",
-          "search": {
-            "placeholder": "Search standard RCU keys"
-          }
-        },
-        {
           "type": "table",
           "classes": "key-codes-table",
           "columns": [
@@ -38,7 +30,7 @@
             },
             {
               "key": "linuxCode",
-              "label": "Linux Key code (Sent via Wayland)"
+              "label": "Linux Key code name (Sent via Wayland)"
             },
             {
               "key": "details",
@@ -47,9 +39,9 @@
           ],
           "rows": [
             {
-              "button": "Number keys (0 9)",
+              "button": "Number keys (0 -> 9)",
               "mandatory": "No",
-              "linuxCode": "KEY_0 KEY_9",
+              "linuxCode": "KEY_0 -> KEY_9",
               "details": {
                 "type": "actions",
                 "items": [
@@ -326,14 +318,6 @@
           "body": "These are buttons on some RCU that are labelled Netflix, YouTube, etc. The key codes for these buttons are artificially generated within the window manager, based on the RCU type and the physical button pressed."
         },
         {
-          "type": "toolbar",
-          "classes": "spec-toolbar",
-          "target": "partner-keys",
-          "search": {
-            "placeholder": "Search partner buttons"
-          }
-        },
-        {
           "type": "table",
           "classes": "key-codes-table",
           "columns": [
@@ -347,7 +331,7 @@
             },
             {
               "key": "linuxCode",
-              "label": "Linux Key code (Sent via Wayland)"
+              "label": "Linux Key code name (Sent via Wayland)"
             },
             {
               "key": "details",
@@ -482,6 +466,14 @@
               }
             }
           ]
+        },
+        {
+          "type": "prose",
+          "body": "All Linux Function key codes (KEY_FN_F?) are reserved for RDK usage."
+        },
+        {
+          "type": "prose",
+          "body": "Mapping of Linux Key Code Name (eg KEY_ENTER) to Linux Key Code Value (28) is as per Linux kernel see [/include/uapi/linux/input-event-codes.h](https://github.com/torvalds/linux/blob/93f51579e7df248780214094418f205253383cc5/include/uapi/linux/input-event-codes.h#L66)"
         }
       ]
     }
@@ -490,47 +482,51 @@
     "standard-key-0": {
       "type": "fields",
       "eyebrow": "Key code",
-      "heading": "Number keys (0 9)",
+      "heading": "Number keys (0 -> 9)",
       "fields": [
         {
           "label": "RCU Button",
-          "value": "Number keys (0 9)"
+          "value": "Number keys (0 -> 9)"
         },
         {
-          "label": "Mandatory",
+          "label": "Key is mandatorily supported on a remote",
           "value": "No"
         },
         {
-          "label": "Linux key code",
-          "value": "KEY_0 KEY_9"
+          "label": "Linux Key code name (Sent via Wayland)",
+          "value": "KEY_0 -> KEY_9"
         },
         {
-          "label": "JS event key",
-          "value": "0 9"
+          "label": "Linux Key code value",
+          "value": "2 -> 11; Note: 0=11, 1=2, 9=10"
         },
         {
-          "label": "JS event code",
-          "value": "Digit0 Digit9"
+          "label": "JS event.key",
+          "value": "0 -> 9"
         },
         {
-          "label": "Deprecated keyCode/which",
-          "value": "48 57"
+          "label": "JS event.code",
+          "value": "Digit0 -> Digit9"
         },
         {
-          "label": "Flutter logical key",
+          "label": "JS event.keyCode /which (Deprecated)",
+          "value": "48 -> 57"
+        },
+        {
+          "label": "Flutter logical key mapping",
           "value": "LogicalKeyboardKey.digit0-9"
         },
         {
-          "label": "Flutter logical key (Hex)",
+          "label": "Flutter logical key mapping (Hex)",
           "value": "0x30-39"
         },
         {
-          "label": "System Key",
+          "label": "System Key (may be made available to an app)",
           "value": "no"
         },
         {
-          "label": "Manifest name",
-          "value": "0 9"
+          "label": "Name (as used in App Manifest File)",
+          "value": "0 -> 9"
         }
       ]
     },
@@ -544,39 +540,43 @@
           "value": "Dismiss"
         },
         {
-          "label": "Mandatory",
+          "label": "Key is mandatorily supported on a remote",
           "value": "Yes"
         },
         {
-          "label": "Linux key code",
+          "label": "Linux Key code name (Sent via Wayland)",
           "value": "KEY_ESC"
         },
         {
-          "label": "JS event key",
+          "label": "Linux Key code value",
+          "value": "1"
+        },
+        {
+          "label": "JS event.key",
           "value": "Escape"
         },
         {
-          "label": "JS event code",
+          "label": "JS event.code",
           "value": "Escape"
         },
         {
-          "label": "Deprecated keyCode/which",
+          "label": "JS event.keyCode /which (Deprecated)",
           "value": "27"
         },
         {
-          "label": "Flutter logical key",
+          "label": "Flutter logical key mapping",
           "value": "LogicalKeyboardKey.escape"
         },
         {
-          "label": "Flutter logical key (Hex)",
+          "label": "Flutter logical key mapping (Hex)",
           "value": "0x10000001b"
         },
         {
-          "label": "System Key",
+          "label": "System Key (may be made available to an app)",
           "value": "no"
         },
         {
-          "label": "Manifest name",
+          "label": "Name (as used in App Manifest File)",
           "value": "dismiss"
         }
       ]
@@ -591,39 +591,43 @@
           "value": "Voice"
         },
         {
-          "label": "Mandatory",
+          "label": "Key is mandatorily supported on a remote",
           "value": "No"
         },
         {
-          "label": "Linux key code",
+          "label": "Linux Key code name (Sent via Wayland)",
           "value": "KEY_F8"
         },
         {
-          "label": "JS event key",
+          "label": "Linux Key code value",
+          "value": "66"
+        },
+        {
+          "label": "JS event.key",
           "value": "n/a"
         },
         {
-          "label": "JS event code",
+          "label": "JS event.code",
           "value": "n/a"
         },
         {
-          "label": "Deprecated keyCode/which",
+          "label": "JS event.keyCode /which (Deprecated)",
           "value": "n/a"
         },
         {
-          "label": "Flutter logical key",
+          "label": "Flutter logical key mapping",
           "value": ""
         },
         {
-          "label": "Flutter logical key (Hex)",
+          "label": "Flutter logical key mapping (Hex)",
           "value": ""
         },
         {
-          "label": "System Key",
+          "label": "System Key (may be made available to an app)",
           "value": "yes"
         },
         {
-          "label": "Manifest name",
+          "label": "Name (as used in App Manifest File)",
           "value": "voice"
         }
       ]
@@ -638,39 +642,43 @@
           "value": "Option (4 coloured dots)"
         },
         {
-          "label": "Mandatory",
+          "label": "Key is mandatorily supported on a remote",
           "value": "No"
         },
         {
-          "label": "Linux key code",
+          "label": "Linux Key code name (Sent via Wayland)",
           "value": "KEY_F13"
         },
         {
-          "label": "JS event key",
+          "label": "Linux Key code value",
+          "value": "183"
+        },
+        {
+          "label": "JS event.key",
           "value": "ColorF0Red"
         },
         {
-          "label": "JS event code",
+          "label": "JS event.code",
           "value": "ColorF0Red"
         },
         {
-          "label": "Deprecated keyCode/which",
+          "label": "JS event.keyCode /which (Deprecated)",
           "value": "403"
         },
         {
-          "label": "Flutter logical key",
+          "label": "Flutter logical key mapping",
           "value": "LogicalKeyboardKey.colorF3Red"
         },
         {
-          "label": "Flutter logical key (Hex)",
+          "label": "Flutter logical key mapping (Hex)",
           "value": "0x100000d0c"
         },
         {
-          "label": "System Key",
+          "label": "System Key (may be made available to an app)",
           "value": "yes"
         },
         {
-          "label": "Manifest name",
+          "label": "Name (as used in App Manifest File)",
           "value": "option"
         }
       ]
@@ -685,39 +693,43 @@
           "value": "Select"
         },
         {
-          "label": "Mandatory",
+          "label": "Key is mandatorily supported on a remote",
           "value": "Yes"
         },
         {
-          "label": "Linux key code",
+          "label": "Linux Key code name (Sent via Wayland)",
           "value": "KEY_ENTER"
         },
         {
-          "label": "JS event key",
+          "label": "Linux Key code value",
+          "value": "28"
+        },
+        {
+          "label": "JS event.key",
           "value": "Enter"
         },
         {
-          "label": "JS event code",
+          "label": "JS event.code",
           "value": "Enter"
         },
         {
-          "label": "Deprecated keyCode/which",
+          "label": "JS event.keyCode /which (Deprecated)",
           "value": "13"
         },
         {
-          "label": "Flutter logical key",
+          "label": "Flutter logical key mapping",
           "value": "LogicalKeyboardKey.enter"
         },
         {
-          "label": "Flutter logical key (Hex)",
+          "label": "Flutter logical key mapping (Hex)",
           "value": "0x100070028"
         },
         {
-          "label": "System Key",
+          "label": "System Key (may be made available to an app)",
           "value": "no"
         },
         {
-          "label": "Manifest name",
+          "label": "Name (as used in App Manifest File)",
           "value": "select"
         }
       ]
@@ -732,39 +744,43 @@
           "value": "Down"
         },
         {
-          "label": "Mandatory",
+          "label": "Key is mandatorily supported on a remote",
           "value": "Yes"
         },
         {
-          "label": "Linux key code",
+          "label": "Linux Key code name (Sent via Wayland)",
           "value": "KEY_DOWN"
         },
         {
-          "label": "JS event key",
+          "label": "Linux Key code value",
+          "value": "108"
+        },
+        {
+          "label": "JS event.key",
           "value": "ArrowDown"
         },
         {
-          "label": "JS event code",
+          "label": "JS event.code",
           "value": "ArrowDown"
         },
         {
-          "label": "Deprecated keyCode/which",
+          "label": "JS event.keyCode /which (Deprecated)",
           "value": "40"
         },
         {
-          "label": "Flutter logical key",
+          "label": "Flutter logical key mapping",
           "value": "LogicalKeyboardKey.arrowDown"
         },
         {
-          "label": "Flutter logical key (Hex)",
+          "label": "Flutter logical key mapping (Hex)",
           "value": "0x100070051"
         },
         {
-          "label": "System Key",
+          "label": "System Key (may be made available to an app)",
           "value": "no"
         },
         {
-          "label": "Manifest name",
+          "label": "Name (as used in App Manifest File)",
           "value": "down"
         }
       ]
@@ -779,39 +795,43 @@
           "value": "Up"
         },
         {
-          "label": "Mandatory",
+          "label": "Key is mandatorily supported on a remote",
           "value": "Yes"
         },
         {
-          "label": "Linux key code",
+          "label": "Linux Key code name (Sent via Wayland)",
           "value": "KEY_UP"
         },
         {
-          "label": "JS event key",
+          "label": "Linux Key code value",
+          "value": "103"
+        },
+        {
+          "label": "JS event.key",
           "value": "ArrowUp"
         },
         {
-          "label": "JS event code",
+          "label": "JS event.code",
           "value": "ArrowUp"
         },
         {
-          "label": "Deprecated keyCode/which",
+          "label": "JS event.keyCode /which (Deprecated)",
           "value": "38"
         },
         {
-          "label": "Flutter logical key",
+          "label": "Flutter logical key mapping",
           "value": "LogicalKeyboardKey.arrowUp"
         },
         {
-          "label": "Flutter logical key (Hex)",
+          "label": "Flutter logical key mapping (Hex)",
           "value": "0x100070052"
         },
         {
-          "label": "System Key",
+          "label": "System Key (may be made available to an app)",
           "value": "no"
         },
         {
-          "label": "Manifest name",
+          "label": "Name (as used in App Manifest File)",
           "value": "up"
         }
       ]
@@ -826,39 +846,43 @@
           "value": "Left"
         },
         {
-          "label": "Mandatory",
+          "label": "Key is mandatorily supported on a remote",
           "value": "Yes"
         },
         {
-          "label": "Linux key code",
+          "label": "Linux Key code name (Sent via Wayland)",
           "value": "KEY_LEFT"
         },
         {
-          "label": "JS event key",
+          "label": "Linux Key code value",
+          "value": "105"
+        },
+        {
+          "label": "JS event.key",
           "value": "ArrowLeft"
         },
         {
-          "label": "JS event code",
+          "label": "JS event.code",
           "value": "ArrowLeft"
         },
         {
-          "label": "Deprecated keyCode/which",
+          "label": "JS event.keyCode /which (Deprecated)",
           "value": "37"
         },
         {
-          "label": "Flutter logical key",
+          "label": "Flutter logical key mapping",
           "value": "LogicalKeyboardKey.arrowLeft"
         },
         {
-          "label": "Flutter logical key (Hex)",
+          "label": "Flutter logical key mapping (Hex)",
           "value": "0x100070050"
         },
         {
-          "label": "System Key",
+          "label": "System Key (may be made available to an app)",
           "value": "no"
         },
         {
-          "label": "Manifest name",
+          "label": "Name (as used in App Manifest File)",
           "value": "left"
         }
       ]
@@ -873,39 +897,43 @@
           "value": "Right"
         },
         {
-          "label": "Mandatory",
+          "label": "Key is mandatorily supported on a remote",
           "value": "Yes"
         },
         {
-          "label": "Linux key code",
+          "label": "Linux Key code name (Sent via Wayland)",
           "value": "KEY_RIGHT"
         },
         {
-          "label": "JS event key",
+          "label": "Linux Key code value",
+          "value": "106"
+        },
+        {
+          "label": "JS event.key",
           "value": "ArrowRight"
         },
         {
-          "label": "JS event code",
+          "label": "JS event.code",
           "value": "ArrowRight"
         },
         {
-          "label": "Deprecated keyCode/which",
+          "label": "JS event.keyCode /which (Deprecated)",
           "value": "39"
         },
         {
-          "label": "Flutter logical key",
+          "label": "Flutter logical key mapping",
           "value": "LogicalKeyboardKey.arrowRight"
         },
         {
-          "label": "Flutter logical key (Hex)",
+          "label": "Flutter logical key mapping (Hex)",
           "value": "0x10007004F"
         },
         {
-          "label": "System Key",
+          "label": "System Key (may be made available to an app)",
           "value": "no"
         },
         {
-          "label": "Manifest name",
+          "label": "Name (as used in App Manifest File)",
           "value": "right"
         }
       ]
@@ -920,39 +948,43 @@
           "value": "Red"
         },
         {
-          "label": "Mandatory",
+          "label": "Key is mandatorily supported on a remote",
           "value": "No"
         },
         {
-          "label": "Linux key code",
+          "label": "Linux Key code name (Sent via Wayland)",
           "value": "KEY_RED"
         },
         {
-          "label": "JS event key",
+          "label": "Linux Key code value",
+          "value": "0x18e"
+        },
+        {
+          "label": "JS event.key",
           "value": "ColorF0Red"
         },
         {
-          "label": "JS event code",
+          "label": "JS event.code",
           "value": "ColorF0Red"
         },
         {
-          "label": "Deprecated keyCode/which",
+          "label": "JS event.keyCode /which (Deprecated)",
           "value": "403"
         },
         {
-          "label": "Flutter logical key",
+          "label": "Flutter logical key mapping",
           "value": "LogicalKeyboardKey.colorF3Red"
         },
         {
-          "label": "Flutter logical key (Hex)",
+          "label": "Flutter logical key mapping (Hex)",
           "value": "0x100000d0c"
         },
         {
-          "label": "System Key",
+          "label": "System Key (may be made available to an app)",
           "value": "no"
         },
         {
-          "label": "Manifest name",
+          "label": "Name (as used in App Manifest File)",
           "value": "red"
         }
       ]
@@ -967,39 +999,43 @@
           "value": "Green"
         },
         {
-          "label": "Mandatory",
+          "label": "Key is mandatorily supported on a remote",
           "value": "No"
         },
         {
-          "label": "Linux key code",
+          "label": "Linux Key code name (Sent via Wayland)",
           "value": "KEY_GREEN"
         },
         {
-          "label": "JS event key",
+          "label": "Linux Key code value",
+          "value": "0x18f"
+        },
+        {
+          "label": "JS event.key",
           "value": "ColorF1Green"
         },
         {
-          "label": "JS event code",
+          "label": "JS event.code",
           "value": "ColorF1Green"
         },
         {
-          "label": "Deprecated keyCode/which",
+          "label": "JS event.keyCode /which (Deprecated)",
           "value": "404"
         },
         {
-          "label": "Flutter logical key",
+          "label": "Flutter logical key mapping",
           "value": "LogicalKeyboardKey.colorF1Green"
         },
         {
-          "label": "Flutter logical key (Hex)",
+          "label": "Flutter logical key mapping (Hex)",
           "value": "0x100000d0d"
         },
         {
-          "label": "System Key",
+          "label": "System Key (may be made available to an app)",
           "value": "no"
         },
         {
-          "label": "Manifest name",
+          "label": "Name (as used in App Manifest File)",
           "value": "green"
         }
       ]
@@ -1014,39 +1050,43 @@
           "value": "Yellow"
         },
         {
-          "label": "Mandatory",
+          "label": "Key is mandatorily supported on a remote",
           "value": "No"
         },
         {
-          "label": "Linux key code",
+          "label": "Linux Key code name (Sent via Wayland)",
           "value": "KEY_YELLOW"
         },
         {
-          "label": "JS event key",
+          "label": "Linux Key code value",
+          "value": "0x190"
+        },
+        {
+          "label": "JS event.key",
           "value": "ColorF2Yellow"
         },
         {
-          "label": "JS event code",
+          "label": "JS event.code",
           "value": "ColorF2Yellow"
         },
         {
-          "label": "Deprecated keyCode/which",
+          "label": "JS event.keyCode /which (Deprecated)",
           "value": "405"
         },
         {
-          "label": "Flutter logical key",
+          "label": "Flutter logical key mapping",
           "value": "LogicalKeyboardKey.colorF2Yellow"
         },
         {
-          "label": "Flutter logical key (Hex)",
+          "label": "Flutter logical key mapping (Hex)",
           "value": "0x100000d0e"
         },
         {
-          "label": "System Key",
+          "label": "System Key (may be made available to an app)",
           "value": "no"
         },
         {
-          "label": "Manifest name",
+          "label": "Name (as used in App Manifest File)",
           "value": "yellow"
         }
       ]
@@ -1061,39 +1101,43 @@
           "value": "Blue"
         },
         {
-          "label": "Mandatory",
+          "label": "Key is mandatorily supported on a remote",
           "value": "No"
         },
         {
-          "label": "Linux key code",
+          "label": "Linux Key code name (Sent via Wayland)",
           "value": "KEY_BLUE"
         },
         {
-          "label": "JS event key",
+          "label": "Linux Key code value",
+          "value": "0x191"
+        },
+        {
+          "label": "JS event.key",
           "value": "ColorF3Blue"
         },
         {
-          "label": "JS event code",
+          "label": "JS event.code",
           "value": "ColorF3Blue"
         },
         {
-          "label": "Deprecated keyCode/which",
+          "label": "JS event.keyCode /which (Deprecated)",
           "value": "406"
         },
         {
-          "label": "Flutter logical key",
+          "label": "Flutter logical key mapping",
           "value": "LogicalKeyboardKey.colorF3Blue"
         },
         {
-          "label": "Flutter logical key (Hex)",
+          "label": "Flutter logical key mapping (Hex)",
           "value": "0x100000d0f"
         },
         {
-          "label": "System Key",
+          "label": "System Key (may be made available to an app)",
           "value": "no"
         },
         {
-          "label": "Manifest name",
+          "label": "Name (as used in App Manifest File)",
           "value": "blue"
         }
       ]
@@ -1108,39 +1152,43 @@
           "value": "Rewind"
         },
         {
-          "label": "Mandatory",
+          "label": "Key is mandatorily supported on a remote",
           "value": "No"
         },
         {
-          "label": "Linux key code",
+          "label": "Linux Key code name (Sent via Wayland)",
           "value": "KEY_REWIND"
         },
         {
-          "label": "JS event key",
+          "label": "Linux Key code value",
+          "value": "168"
+        },
+        {
+          "label": "JS event.key",
           "value": "MediaRewind"
         },
         {
-          "label": "JS event code",
+          "label": "JS event.code",
           "value": "Unidentified"
         },
         {
-          "label": "Deprecated keyCode/which",
+          "label": "JS event.keyCode /which (Deprecated)",
           "value": "227"
         },
         {
-          "label": "Flutter logical key",
+          "label": "Flutter logical key mapping",
           "value": "LogicalKeyboardKey.mediaRewind"
         },
         {
-          "label": "Flutter logical key (Hex)",
+          "label": "Flutter logical key mapping (Hex)",
           "value": "0x1000c00b4"
         },
         {
-          "label": "System Key",
+          "label": "System Key (may be made available to an app)",
           "value": "no"
         },
         {
-          "label": "Manifest name",
+          "label": "Name (as used in App Manifest File)",
           "value": "rewind"
         }
       ]
@@ -1155,39 +1203,43 @@
           "value": "Ffwd"
         },
         {
-          "label": "Mandatory",
+          "label": "Key is mandatorily supported on a remote",
           "value": "No"
         },
         {
-          "label": "Linux key code",
+          "label": "Linux Key code name (Sent via Wayland)",
           "value": "KEY_FASTFORWARD"
         },
         {
-          "label": "JS event key",
+          "label": "Linux Key code value",
+          "value": "208"
+        },
+        {
+          "label": "JS event.key",
           "value": "MediaFastForward"
         },
         {
-          "label": "JS event code",
+          "label": "JS event.code",
           "value": "Unidentified"
         },
         {
-          "label": "Deprecated keyCode/which",
+          "label": "JS event.keyCode /which (Deprecated)",
           "value": "228"
         },
         {
-          "label": "Flutter logical key",
+          "label": "Flutter logical key mapping",
           "value": "LogicalKeyboardKey.mediaFastForward"
         },
         {
-          "label": "Flutter logical key (Hex)",
+          "label": "Flutter logical key mapping (Hex)",
           "value": "0x1000c00b3"
         },
         {
-          "label": "System Key",
+          "label": "System Key (may be made available to an app)",
           "value": "no"
         },
         {
-          "label": "Manifest name",
+          "label": "Name (as used in App Manifest File)",
           "value": "ffwd"
         }
       ]
@@ -1202,39 +1254,43 @@
           "value": "PlayPause"
         },
         {
-          "label": "Mandatory",
+          "label": "Key is mandatorily supported on a remote",
           "value": "Yes"
         },
         {
-          "label": "Linux key code",
+          "label": "Linux Key code name (Sent via Wayland)",
           "value": "KEY_PLAYPAUSE"
         },
         {
-          "label": "JS event key",
+          "label": "Linux Key code value",
+          "value": "164"
+        },
+        {
+          "label": "JS event.key",
           "value": "MediaPlayPause"
         },
         {
-          "label": "JS event code",
+          "label": "JS event.code",
           "value": "MediaPlayPause"
         },
         {
-          "label": "Deprecated keyCode/which",
+          "label": "JS event.keyCode /which (Deprecated)",
           "value": "179"
         },
         {
-          "label": "Flutter logical key",
+          "label": "Flutter logical key mapping",
           "value": "LogicalKeyboardKey.mediaPlayPause"
         },
         {
-          "label": "Flutter logical key (Hex)",
+          "label": "Flutter logical key mapping (Hex)",
           "value": "0x100000a05"
         },
         {
-          "label": "System Key",
+          "label": "System Key (may be made available to an app)",
           "value": "no"
         },
         {
-          "label": "Manifest name",
+          "label": "Name (as used in App Manifest File)",
           "value": "play"
         }
       ]
@@ -1249,39 +1305,43 @@
           "value": "Mute"
         },
         {
-          "label": "Mandatory",
+          "label": "Key is mandatorily supported on a remote",
           "value": "No"
         },
         {
-          "label": "Linux key code",
+          "label": "Linux Key code name (Sent via Wayland)",
           "value": "KEY_MUTE"
         },
         {
-          "label": "JS event key",
+          "label": "Linux Key code value",
+          "value": "113"
+        },
+        {
+          "label": "JS event.key",
           "value": "n/a"
         },
         {
-          "label": "JS event code",
+          "label": "JS event.code",
           "value": "n/a"
         },
         {
-          "label": "Deprecated keyCode/which",
+          "label": "JS event.keyCode /which (Deprecated)",
           "value": "n/a"
         },
         {
-          "label": "Flutter logical key",
+          "label": "Flutter logical key mapping",
           "value": "n/a"
         },
         {
-          "label": "Flutter logical key (Hex)",
+          "label": "Flutter logical key mapping (Hex)",
           "value": "n/a"
         },
         {
-          "label": "System Key",
+          "label": "System Key (may be made available to an app)",
           "value": "yes"
         },
         {
-          "label": "Manifest name",
+          "label": "Name (as used in App Manifest File)",
           "value": "mute"
         }
       ]
@@ -1296,39 +1356,43 @@
           "value": "Volume+"
         },
         {
-          "label": "Mandatory",
+          "label": "Key is mandatorily supported on a remote",
           "value": "No"
         },
         {
-          "label": "Linux key code",
+          "label": "Linux Key code name (Sent via Wayland)",
           "value": "KEY_VOLUMEUP"
         },
         {
-          "label": "JS event key",
+          "label": "Linux Key code value",
+          "value": "115"
+        },
+        {
+          "label": "JS event.key",
           "value": "n/a"
         },
         {
-          "label": "JS event code",
+          "label": "JS event.code",
           "value": "n/a"
         },
         {
-          "label": "Deprecated keyCode/which",
+          "label": "JS event.keyCode /which (Deprecated)",
           "value": "n/a"
         },
         {
-          "label": "Flutter logical key",
+          "label": "Flutter logical key mapping",
           "value": "n/a"
         },
         {
-          "label": "Flutter logical key (Hex)",
+          "label": "Flutter logical key mapping (Hex)",
           "value": "n/a"
         },
         {
-          "label": "System Key",
+          "label": "System Key (may be made available to an app)",
           "value": "yes"
         },
         {
-          "label": "Manifest name",
+          "label": "Name (as used in App Manifest File)",
           "value": "volume+"
         }
       ]
@@ -1343,39 +1407,43 @@
           "value": "Volume-"
         },
         {
-          "label": "Mandatory",
+          "label": "Key is mandatorily supported on a remote",
           "value": "No"
         },
         {
-          "label": "Linux key code",
+          "label": "Linux Key code name (Sent via Wayland)",
           "value": "KEY_VOLUMEDOWN"
         },
         {
-          "label": "JS event key",
+          "label": "Linux Key code value",
+          "value": "114"
+        },
+        {
+          "label": "JS event.key",
           "value": "n/a"
         },
         {
-          "label": "JS event code",
+          "label": "JS event.code",
           "value": "n/a"
         },
         {
-          "label": "Deprecated keyCode/which",
+          "label": "JS event.keyCode /which (Deprecated)",
           "value": "n/a"
         },
         {
-          "label": "Flutter logical key",
+          "label": "Flutter logical key mapping",
           "value": "n/a"
         },
         {
-          "label": "Flutter logical key (Hex)",
+          "label": "Flutter logical key mapping (Hex)",
           "value": "n/a"
         },
         {
-          "label": "System Key",
+          "label": "System Key (may be made available to an app)",
           "value": "yes"
         },
         {
-          "label": "Manifest name",
+          "label": "Name (as used in App Manifest File)",
           "value": "volume-"
         }
       ]
@@ -1390,39 +1458,43 @@
           "value": "YouTube Button"
         },
         {
-          "label": "Mandatory",
+          "label": "Key is mandatorily supported on a remote",
           "value": "No"
         },
         {
-          "label": "Linux key code",
+          "label": "Linux Key code name (Sent via Wayland)",
           "value": "KEY_KPLEFTPAREN"
         },
         {
-          "label": "JS event key",
+          "label": "Linux Key code value",
+          "value": "179"
+        },
+        {
+          "label": "JS event.key",
           "value": "n/a"
         },
         {
-          "label": "JS event code",
+          "label": "JS event.code",
           "value": "n/a"
         },
         {
-          "label": "Deprecated keyCode/which",
+          "label": "JS event.keyCode /which (Deprecated)",
           "value": "n/a"
         },
         {
-          "label": "Flutter logical key",
-          "value": ""
+          "label": "Flutter logical key mapping",
+          "value": "n/a"
         },
         {
-          "label": "Flutter logical key (Hex)",
-          "value": ""
+          "label": "Flutter logical key mapping (Hex)",
+          "value": "n/a"
         },
         {
-          "label": "System Key",
+          "label": "System Key (may be made available to an app)",
           "value": "yes"
         },
         {
-          "label": "Manifest name",
+          "label": "Name (as used in App Manifest File)",
           "value": "youtube"
         }
       ]
@@ -1437,39 +1509,43 @@
           "value": "Netflix Button"
         },
         {
-          "label": "Mandatory",
+          "label": "Key is mandatorily supported on a remote",
           "value": "No"
         },
         {
-          "label": "Linux key code",
+          "label": "Linux Key code name (Sent via Wayland)",
           "value": "KEY_KPRIGHTPAREN"
         },
         {
-          "label": "JS event key",
+          "label": "Linux Key code value",
+          "value": "180"
+        },
+        {
+          "label": "JS event.key",
           "value": "n/a"
         },
         {
-          "label": "JS event code",
+          "label": "JS event.code",
           "value": "n/a"
         },
         {
-          "label": "Deprecated keyCode/which",
+          "label": "JS event.keyCode /which (Deprecated)",
           "value": "n/a"
         },
         {
-          "label": "Flutter logical key",
-          "value": ""
+          "label": "Flutter logical key mapping",
+          "value": "n/a"
         },
         {
-          "label": "Flutter logical key (Hex)",
-          "value": ""
+          "label": "Flutter logical key mapping (Hex)",
+          "value": "n/a"
         },
         {
-          "label": "System Key",
+          "label": "System Key (may be made available to an app)",
           "value": "yes"
         },
         {
-          "label": "Manifest name",
+          "label": "Name (as used in App Manifest File)",
           "value": "netflix"
         }
       ]
@@ -1484,39 +1560,43 @@
           "value": "Disney+ Button"
         },
         {
-          "label": "Mandatory",
+          "label": "Key is mandatorily supported on a remote",
           "value": "No"
         },
         {
-          "label": "Linux key code",
+          "label": "Linux Key code name (Sent via Wayland)",
           "value": "KEY_FN_F1"
         },
         {
-          "label": "JS event key",
+          "label": "Linux Key code value",
+          "value": "0x1d2"
+        },
+        {
+          "label": "JS event.key",
           "value": "n/a"
         },
         {
-          "label": "JS event code",
+          "label": "JS event.code",
           "value": "n/a"
         },
         {
-          "label": "Deprecated keyCode/which",
+          "label": "JS event.keyCode /which (Deprecated)",
           "value": "n/a"
         },
         {
-          "label": "Flutter logical key",
-          "value": ""
+          "label": "Flutter logical key mapping",
+          "value": "n/a"
         },
         {
-          "label": "Flutter logical key (Hex)",
-          "value": ""
+          "label": "Flutter logical key mapping (Hex)",
+          "value": "n/a"
         },
         {
-          "label": "System Key",
+          "label": "System Key (may be made available to an app)",
           "value": "yes"
         },
         {
-          "label": "Manifest name",
+          "label": "Name (as used in App Manifest File)",
           "value": "disney+"
         }
       ]
@@ -1531,39 +1611,43 @@
           "value": "Prime Video Button"
         },
         {
-          "label": "Mandatory",
+          "label": "Key is mandatorily supported on a remote",
           "value": "No"
         },
         {
-          "label": "Linux key code",
+          "label": "Linux Key code name (Sent via Wayland)",
           "value": "KEY_FN_F2"
         },
         {
-          "label": "JS event key",
+          "label": "Linux Key code value",
+          "value": "0x1d3"
+        },
+        {
+          "label": "JS event.key",
           "value": "n/a"
         },
         {
-          "label": "JS event code",
+          "label": "JS event.code",
           "value": "n/a"
         },
         {
-          "label": "Deprecated keyCode/which",
+          "label": "JS event.keyCode /which (Deprecated)",
           "value": "n/a"
         },
         {
-          "label": "Flutter logical key",
-          "value": ""
+          "label": "Flutter logical key mapping",
+          "value": "n/a"
         },
         {
-          "label": "Flutter logical key (Hex)",
-          "value": ""
+          "label": "Flutter logical key mapping (Hex)",
+          "value": "n/a"
         },
         {
-          "label": "System Key",
+          "label": "System Key (may be made available to an app)",
           "value": "yes"
         },
         {
-          "label": "Manifest name",
+          "label": "Name (as used in App Manifest File)",
           "value": "primevideo"
         }
       ]
@@ -1578,39 +1662,43 @@
           "value": "Peacock Button"
         },
         {
-          "label": "Mandatory",
+          "label": "Key is mandatorily supported on a remote",
           "value": "No"
         },
         {
-          "label": "Linux key code",
+          "label": "Linux Key code name (Sent via Wayland)",
           "value": "KEY_FN_F3"
         },
         {
-          "label": "JS event key",
+          "label": "Linux Key code value",
+          "value": "0x1d4"
+        },
+        {
+          "label": "JS event.key",
           "value": "n/a"
         },
         {
-          "label": "JS event code",
+          "label": "JS event.code",
           "value": "n/a"
         },
         {
-          "label": "Deprecated keyCode/which",
+          "label": "JS event.keyCode /which (Deprecated)",
           "value": "n/a"
         },
         {
-          "label": "Flutter logical key",
-          "value": ""
+          "label": "Flutter logical key mapping",
+          "value": "n/a"
         },
         {
-          "label": "Flutter logical key (Hex)",
-          "value": ""
+          "label": "Flutter logical key mapping (Hex)",
+          "value": "n/a"
         },
         {
-          "label": "System Key",
+          "label": "System Key (may be made available to an app)",
           "value": "yes"
         },
         {
-          "label": "Manifest name",
+          "label": "Name (as used in App Manifest File)",
           "value": "peacock"
         }
       ]
@@ -1625,39 +1713,43 @@
           "value": "Kayo Button"
         },
         {
-          "label": "Mandatory",
+          "label": "Key is mandatorily supported on a remote",
           "value": "No"
         },
         {
-          "label": "Linux key code",
+          "label": "Linux Key code name (Sent via Wayland)",
           "value": "KEY_FN_F4"
         },
         {
-          "label": "JS event key",
+          "label": "Linux Key code value",
+          "value": "0x1d5"
+        },
+        {
+          "label": "JS event.key",
           "value": "n/a"
         },
         {
-          "label": "JS event code",
+          "label": "JS event.code",
           "value": "n/a"
         },
         {
-          "label": "Deprecated keyCode/which",
+          "label": "JS event.keyCode /which (Deprecated)",
           "value": "n/a"
         },
         {
-          "label": "Flutter logical key",
-          "value": ""
+          "label": "Flutter logical key mapping",
+          "value": "n/a"
         },
         {
-          "label": "Flutter logical key (Hex)",
-          "value": ""
+          "label": "Flutter logical key mapping (Hex)",
+          "value": "n/a"
         },
         {
-          "label": "System Key",
+          "label": "System Key (may be made available to an app)",
           "value": "yes"
         },
         {
-          "label": "Manifest name",
+          "label": "Name (as used in App Manifest File)",
           "value": "kayo"
         }
       ]
@@ -1672,39 +1764,43 @@
           "value": "Binge Button"
         },
         {
-          "label": "Mandatory",
+          "label": "Key is mandatorily supported on a remote",
           "value": "No"
         },
         {
-          "label": "Linux key code",
+          "label": "Linux Key code name (Sent via Wayland)",
           "value": "KEY_FN_F5"
         },
         {
-          "label": "JS event key",
+          "label": "Linux Key code value",
+          "value": "0x1d6"
+        },
+        {
+          "label": "JS event.key",
           "value": "n/a"
         },
         {
-          "label": "JS event code",
+          "label": "JS event.code",
           "value": "n/a"
         },
         {
-          "label": "Deprecated keyCode/which",
+          "label": "JS event.keyCode /which (Deprecated)",
           "value": "n/a"
         },
         {
-          "label": "Flutter logical key",
-          "value": ""
+          "label": "Flutter logical key mapping",
+          "value": "n/a"
         },
         {
-          "label": "Flutter logical key (Hex)",
-          "value": ""
+          "label": "Flutter logical key mapping (Hex)",
+          "value": "n/a"
         },
         {
-          "label": "System Key",
+          "label": "System Key (may be made available to an app)",
           "value": "yes"
         },
         {
-          "label": "Manifest name",
+          "label": "Name (as used in App Manifest File)",
           "value": "binge"
         }
       ]
@@ -1719,39 +1815,43 @@
           "value": "Xumo Button"
         },
         {
-          "label": "Mandatory",
+          "label": "Key is mandatorily supported on a remote",
           "value": "No"
         },
         {
-          "label": "Linux key code",
+          "label": "Linux Key code name (Sent via Wayland)",
           "value": "KEY_FN_F6"
         },
         {
-          "label": "JS event key",
+          "label": "Linux Key code value",
+          "value": "0x1d7"
+        },
+        {
+          "label": "JS event.key",
           "value": "n/a"
         },
         {
-          "label": "JS event code",
+          "label": "JS event.code",
           "value": "n/a"
         },
         {
-          "label": "Deprecated keyCode/which",
+          "label": "JS event.keyCode /which (Deprecated)",
           "value": "n/a"
         },
         {
-          "label": "Flutter logical key",
-          "value": ""
+          "label": "Flutter logical key mapping",
+          "value": "n/a"
         },
         {
-          "label": "Flutter logical key (Hex)",
-          "value": ""
+          "label": "Flutter logical key mapping (Hex)",
+          "value": "n/a"
         },
         {
-          "label": "System Key",
+          "label": "System Key (may be made available to an app)",
           "value": "yes"
         },
         {
-          "label": "Manifest name",
+          "label": "Name (as used in App Manifest File)",
           "value": "xumo"
         }
       ]
@@ -1766,39 +1866,43 @@
           "value": "AMC+ Button"
         },
         {
-          "label": "Mandatory",
+          "label": "Key is mandatorily supported on a remote",
           "value": "No"
         },
         {
-          "label": "Linux key code",
+          "label": "Linux Key code name (Sent via Wayland)",
           "value": "KEY_FN_F7"
         },
         {
-          "label": "JS event key",
+          "label": "Linux Key code value",
+          "value": "0x1d8"
+        },
+        {
+          "label": "JS event.key",
           "value": "n/a"
         },
         {
-          "label": "JS event code",
+          "label": "JS event.code",
           "value": "n/a"
         },
         {
-          "label": "Deprecated keyCode/which",
+          "label": "JS event.keyCode /which (Deprecated)",
           "value": "n/a"
         },
         {
-          "label": "Flutter logical key",
-          "value": ""
+          "label": "Flutter logical key mapping",
+          "value": "n/a"
         },
         {
-          "label": "Flutter logical key (Hex)",
-          "value": ""
+          "label": "Flutter logical key mapping (Hex)",
+          "value": "n/a"
         },
         {
-          "label": "System Key",
+          "label": "System Key (may be made available to an app)",
           "value": "yes"
         },
         {
-          "label": "Manifest name",
+          "label": "Name (as used in App Manifest File)",
           "value": "amc+"
         }
       ]
@@ -1809,9 +1913,9 @@
     "mode": "reference-or-new-candidate",
     "source": {
       "pdf": "Firebolt 9 Key Codes Specification.pdf",
-      "sha256": "079c5d96c9a1e460aeb62b151e337e33a929d6bded2e150cee3dc727e75a9809",
+      "sha256": "0cc8dc02ae34d4a8f3a71cf663cbb34ba41034b6724e05f6567542309ff0e555",
       "pageCount": 2,
-      "extractedAt": "2026-10-06T16:27:22.794306+00:00"
+      "extractedAt": "2026-12-31T15:00:01.425692+00:00"
     },
     "note": "Review PDF-derived content before replacing the curated file."
   }

@@ -1005,20 +1005,68 @@ def _crypto_document(name: str, title: str, raw: Any) -> dict[str, Any]:
 
 def _key_cell(value: Any) -> str:
     """Code cells are wrapped by the PDF, sometimes in the middle of a value ("ArrowDo" / "wn").
-    Re-join those fragments; two real values on separate lines ("KEY_0" / "KEY_9") stay separate."""
+    Re-join wrapped fragments and show paired values as ranges ("KEY_0" -> "KEY_9")."""
     parts = [part.strip() for part in str(value or "").split("\n") if part.strip()]
     text = ""
     for part in parts:
         if not text:
-            text = part
+            pair = re.fullmatch(r"(\d+)\s+(\d+)", part)
+            text = f"{pair[1]} -> {pair[2]}" if pair else part
             continue
         previous = text.split(" ")[-1]
-        same_kind = part[:3] == previous[:3]  # "KEY_0"/"KEY_9", "Digit0"/"Digit9": a second value
-        if part[:1].islower() or previous.endswith(".") or not same_kind:
+        left_range = re.fullmatch(r"([A-Za-z_]+)(\d+)", previous)
+        right_range = re.fullmatch(r"([A-Za-z_]+)(\d+)", part)
+        is_range = (
+            bool(re.fullmatch(r"\d+", previous) and re.fullmatch(r"\d+", part))
+            or bool(left_range and right_range and left_range[1] == right_range[1])
+        )
+        if is_range:
+            text += " -> " + part
+        elif "Note:" in text:
+            text += " " + part
+        elif part.startswith("Note:"):
+            text += "; " + part
+        elif part[:1].islower() or previous.endswith("."):
+            text += part
+        elif part[:3] != previous[:3]:
             text += part
         else:
             text += " " + part
     return _clean(text)
+
+
+def _key_button(value: Any) -> str:
+    button = _clean(value)
+    return re.sub(r"\((\d+)\s+(\d+)\)", r"(\1 -> \2)", button)
+
+
+def _key_headers(raw: dict[str, Any]) -> list[str]:
+    for table in _tables(raw):
+        if table and _clean(table[0][0]).casefold() == "rcu button":
+            return [
+                re.sub(r"\bevent\.\s+", "event.", _clean(value), flags=re.I)
+                for value in table[0]
+            ]
+    raise ValueError("Key Codes table header was not found in the PDF extraction.")
+
+
+def _key_footer_blocks(raw: dict[str, Any]) -> list[dict[str, str]]:
+    text = _clean(" ".join(page.get("text", "") for page in raw.get("pages", []))).casefold()
+    blocks = []
+    if "all linux function key codes (key_fn_f?) are reserved for rdk usage." in text:
+        blocks.append({
+            "type": "prose",
+            "body": "All Linux Function key codes (KEY_FN_F?) are reserved for RDK usage.",
+        })
+    if (
+        "mapping of linux key code name (eg key_enter) to linux key code value (28) "
+        "is as per linux kernel see /include/uapi/linux/input-event-codes.h" in text
+    ):
+        blocks.append({
+            "type": "prose",
+            "body": "Mapping of Linux Key Code Name (eg KEY_ENTER) to Linux Key Code Value (28) is as per Linux kernel see [/include/uapi/linux/input-event-codes.h](https://github.com/torvalds/linux/blob/93f51579e7df248780214094418f205253383cc5/include/uapi/linux/input-event-codes.h#L66)",
+        })
+    return blocks
 
 
 def _key_sections(raw: dict[str, Any]) -> tuple[list[list[Any]], list[list[Any]]]:
@@ -1036,7 +1084,7 @@ def _key_sections(raw: dict[str, Any]) -> tuple[list[list[Any]], list[list[Any]]
         first = _clean(table[0][0])
         if first.casefold() in {"document status", "author"}:
             continue
-        rows = table[1:] if "RCU" in first else table
+        rows = table[1:] if first.casefold().startswith("rcu button") else table
         for row in rows:
             label = _clean(row[0])
             if not label:
@@ -1050,24 +1098,57 @@ def _key_sections(raw: dict[str, Any]) -> tuple[list[list[Any]], list[list[Any]]
 
 def _key_document(name: str, title: str, raw: dict[str, Any]) -> dict[str, Any]:
     standard_rows, partner_rows = _key_sections(raw)
+    header_labels = _key_headers(raw)
     rows = []
     partner_table_rows = []
     definitions = {}
     def convert_rows(source_rows: list[list[Any]], prefix: str, target_rows: list[dict[str, Any]]) -> None:
       for index, row in enumerate(source_rows):
         reference = f"{prefix}-{index}"
-        button = _clean(row[0])
-        target_rows.append({"button": button, "mandatory": _clean(row[1]), "linuxCode": _key_cell(row[2]), "details": {"type": "actions", "items": [{"label": "View Details", "ref": reference}]}})
-        labels = ["RCU Button", "Mandatory", "Linux key code", "JS event key", "JS event code", "Deprecated keyCode/which", "Flutter logical key", "Flutter logical key (Hex)", "System Key", "Manifest name"]
-        definitions[reference] = {"type": "fields", "eyebrow": "Key code", "heading": button, "fields": [{"label": label, "value": (_key_cell(row[pos]) if 2 <= pos <= 8 else _clean(row[pos])) if pos < len(row) else ""} for pos, label in enumerate(labels)]}
+        values = []
+        for pos in range(len(header_labels)):
+            if pos >= len(row):
+                values.append("")
+            elif pos == 0:
+                values.append(_key_button(row[pos]))
+            elif pos == 1:
+                values.append(_clean(row[pos]))
+            else:
+                values.append(_key_cell(row[pos]))
+        fields = [
+            {"label": label, "value": value}
+            for label, value in zip(header_labels, values)
+        ]
+        target_rows.append({
+            "button": values[0] if values else "",
+            "mandatory": values[1] if len(values) > 1 else "",
+            "linuxCode": values[2] if len(values) > 2 else "",
+            "details": {"type": "actions", "items": [{"label": "View Details", "ref": reference}]},
+        })
+        definitions[reference] = {
+            "type": "fields",
+            "eyebrow": "Key code",
+            "heading": values[0] if values else "",
+            "fields": fields,
+        }
     convert_rows(standard_rows, "standard-key", rows)
     convert_rows(partner_rows, "partner-key", partner_table_rows)
-    columns = [{"key": "button", "label": "RCU Button"}, {"key": "mandatory", "label": "Key is mandatorily supported on a remote"}, {"key": "linuxCode", "label": "Linux Key code (Sent via Wayland)"}, {"key": "details", "label": "View Details"}]
+    columns = [
+        {"key": "button", "label": header_labels[0]},
+        {"key": "mandatory", "label": header_labels[1]},
+        {"key": "linuxCode", "label": header_labels[2]},
+        {"key": "details", "label": "View Details"},
+    ]
+    partner_blocks = [
+        {"type": "prose", "body": "These are buttons on some RCU that are labelled Netflix, YouTube, etc. The key codes for these buttons are artificially generated within the window manager, based on the RCU type and the physical button pressed."},
+        {"type": "table", "classes": "key-codes-table", "columns": columns, "rows": partner_table_rows},
+        *_key_footer_blocks(raw),
+    ]
     return {
         "schemaVersion": "1.0",
         "hero": {"eyebrow": "Firebolt 9", "title": title, "description": "Key Codes made available to Firebolt applications.", "status": "Approved"},
         "source": {"label": raw.get("source", name), "href": f"assets/pdf/{raw.get('source', '')}"},
-        "blocks": [{"type": "section", "id": "standard-keys", "heading": "Standard RCU keys", "blocks": [{"type": "table", "classes": "key-codes-table", "columns": columns, "rows": rows}]}, {"type": "section", "id": "partner-keys", "heading": "Partner Buttons", "blocks": [{"type": "prose", "body": "These are buttons on some RCU that are labelled Netflix, YouTube, etc. The key codes for these buttons are artificially generated within the window manager, based on the RCU type and the physical button pressed."}, {"type": "table", "classes": "key-codes-table", "columns": columns, "rows": partner_table_rows}]}],
+        "blocks": [{"type": "section", "id": "standard-keys", "heading": "Standard RCU keys", "blocks": [{"type": "table", "classes": "key-codes-table", "columns": columns, "rows": rows}]}, {"type": "section", "id": "partner-keys", "heading": "Partner Buttons", "blocks": partner_blocks}],
         "definitions": definitions,
     }
 

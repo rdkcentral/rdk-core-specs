@@ -4,7 +4,7 @@
     "eyebrow": "Firebolt 9",
     "title": "Firebolt 9 Core API Specification",
     "description": "API reference converted from extracted Firebolt API data.",
-    "status": "Approved"
+    "status": "Approved by RTAB for RDK9"
   },
   "source": {
     "label": "Firebolt 9 API Specifications.pdf"

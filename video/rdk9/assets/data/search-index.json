@@ -835,8 +835,8 @@
       "url": "firebolt-key-codes.html"
     },
     {
-      "title": "Number keys (0 9)",
-      "text": "Number keys (0 9) · No · KEY_0 KEY_9",
+      "title": "Number keys (0 -> 9)",
+      "text": "Number keys (0 -> 9) · No · KEY_0 -> KEY_9",
       "category": "Firebolt 9 Key Codes Specification",
       "url": "firebolt-key-codes.html"
     },
